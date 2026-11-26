@@ -8,6 +8,7 @@
     "build:starters": "node scripts/generate-starters.mjs",
     "compile-sheet": "node cli/compile-sheet.mjs",
     "demo": "node scripts/demo.mjs",
+    "interactive": "node scripts/interactive.mjs",
     "studio": "node scripts/serve-studio.mjs"
   },
   "engines": {
