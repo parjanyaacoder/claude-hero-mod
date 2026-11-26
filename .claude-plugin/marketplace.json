@@ -1,0 +1,14 @@
+{
+  "name": "claude-hero-mod",
+  "owner": {
+    "name": "Parjanya Shukla",
+    "url": "https://github.com/parjanyaacoder"
+  },
+  "plugins": [
+    {
+      "name": "hero",
+      "source": "./",
+      "description": "Pixel hero & squad companion above your Claude Code prompt"
+    }
+  ]
+}

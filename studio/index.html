@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Hero Mod — Sprite Sheet Studio & Prompt Simulator</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --panel: #111827;
+      --panel-alt: #172033;
+      --border: #26334d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #ef4444;
+      --cyan: #38bdf8;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #131c31 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+    @media (max-width: 1024px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .card h2 {
+      margin: 0 0 6px 0;
+      font-size: 1.05rem;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 0 0 16px 0;
+    }
+    .dropzone {
+      border: 2px dashed #3b4f75;
+      background: rgba(23, 32, 51, 0.65);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      margin-bottom: 14px;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    button {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    button:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+    button.primary {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border-color: #f87171;
+      color: white;
+    }
+    button.success {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: #34d399;
+      color: white;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    input[type="text"], input[type="number"], select {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 9px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+    }
+    .sheet-viewport {
+      background: repeating-conic-gradient(#162032 0% 25%, #0f172a 0% 50%) 50% / 16px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: auto;
+      max-height: 360px;
+      padding: 12px;
+      text-align: center;
+    }
+    canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    #sheetCanvas {
+      cursor: crosshair;
+      max-width: 100%;
+    }
+    .strips-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-top: 14px;
+    }
+    .strip-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+    }
+    .strip-frames {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      overflow-x: auto;
+    }
+    .terminal-box {
+      background: #070a12;
+      border: 1px solid #28354f;
+      border-radius: 12px;
+      overflow: hidden;
+      font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
+      margin-bottom: 16px;
+    }
+    .term-header {
+      background: #111827;
+      padding: 8px 14px;
+      border-bottom: 1px solid #1f293d;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .term-transcript {
+      padding: 14px 16px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      min-height: 82px;
+      border-bottom: 1px solid #192236;
+    }
+    .above-prompt-band {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.4), rgba(30, 41, 59, 0.55));
+      padding: 10px 16px 8px 16px;
+      border-bottom: 1px solid #26334d;
+    }
+    .band-stage {
+      position: relative;
+      height: 74px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .band-hud {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.76rem;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .term-input {
+      padding: 11px 16px;
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .event-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .status-toast {
+      margin-top: 12px;
+      font-size: 0.83rem;
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: none;
+    }
+    .status-toast.show {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      <span>🦸 Claude Hero Mod — Sprite Studio</span>
+      <span class="badge">MVP Pipeline + Live AbovePrompt Simulator</span>
+    </h1>
+    <div style="font-size: 0.82rem; color: var(--muted);">
+      Drop any <strong>Spriters Resource</strong> PNG sheet → Auto-slice islands → Preview &amp; Install
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT: Sprite Sheet Compiler Studio -->
+    <section class="card">
+      <h2>1. Sprite Sheet Auto-Slicer &amp; Foot-Baseline Normalizer</h2>
+      <p class="sub">
+        Automatically removes chroma-key backgrounds, filters palette swatches &amp; banners, detects 2D sprite islands, and locks foot baselines. Click anywhere on the canvas to add an extra chroma-key color!
+      </p>
+
+      <div id="dropzone" class="dropzone">
+        <strong>📂 Drag &amp; drop any PNG sprite sheet here</strong> (e.g. Power Rangers / Avengers from Spriters Resource) or <u>click to browse</u>
+        <input id="fileInput" type="file" accept="image/png,image/gif,image/webp" style="display:none" />
+      </div>
+
+      <div class="preset-row">
+        <span style="font-size:0.78rem; color:var(--muted); align-self:center;">Load Starter Sheet:</span>
+        <button type="button" data-preset="crimson-ranger">🔴 Crimson Ranger</button>
+        <button type="button" data-preset="emerald-ranger">🟢 Dragon Ranger</button>
+        <button type="button" data-preset="iron-vanguard">🟡 Iron Vanguard</button>
+        <button type="button" data-preset="volt-beast">⚡ Volt Striker</button>
+      </div>
+
+      <div class="controls-grid">
+        <label>
+          Hero ID Slug
+          <input id="heroIdInput" type="text" value="crimson-ranger" />
+        </label>
+        <label>
+          Display Name
+          <input id="heroNameInput" type="text" value="Crimson Ranger" />
+        </label>
+        <label>
+          Chroma Tolerance (<span id="tolVal">12</span>)
+          <input id="toleranceInput" type="range" min="1" max="48" value="12" />
+        </label>
+        <label>
+          Island Dilation (<span id="dilVal">2</span>px)
+          <input id="dilationInput" type="range" min="0" max="6" value="2" />
+        </label>
+      </div>
+
+      <div class="sheet-viewport">
+        <canvas id="sheetCanvas"></canvas>
+      </div>
+      <div id="sheetStats" style="font-size:0.78rem; color:var(--muted); margin-top:8px;"></div>
+
+      <h2 style="margin-top:18px;">2. Detected Animation Strips → Claude State Mapping</h2>
+      <div id="stateSelectors" class="controls-grid" style="margin-top:10px;"></div>
+      <div id="stripsContainer" class="strips-list"></div>
+    </section>
+
+    <!-- RIGHT: Live Claude Code Prompt Band Simulator & Installer -->
+    <section class="card">
+      <h2>3. Live Claude Code <code>AbovePrompt</code> Band Simulator</h2>
+      <p class="sub">
+        Click simulated Claude Code events below to watch your sliced character patrol, morph, summon subagent squadmates, and fire finishers right above the prompt.
+      </p>
+
+      <div class="event-buttons">
+        <button type="button" data-evt="session_start">⚡ Session Start (Morph!)</button>
+        <button type="button" data-evt="file_read">🔍 Read File</button>
+        <button type="button" data-evt="file_edit">✏️ Edit Code</button>
+        <button type="button" data-evt="subagent_spawn">🦸 Spawn Subagent Squad!</button>
+        <button type="button" data-evt="permission_request">🛡️ Permission Prompt</button>
+        <button type="button" data-evt="git_commit" class="primary">💥 Git Commit Finisher!</button>
+        <button type="button" data-evt="error">💫 Tool Error / Oops</button>
+        <button type="button" id="clearSquadBtn">✨ Clear Squad</button>
+      </div>
+
+      <div class="terminal-box">
+        <div class="term-header">
+          <span class="dot" style="background:#ef4444"></span>
+          <span class="dot" style="background:#f59e0b"></span>
+          <span class="dot" style="background:#10b981"></span>
+          <span style="margin-left:6px;">claude — Ghostty / Claude Desktop (AbovePrompt Band)</span>
+        </div>
+        <div id="termTranscript" class="term-transcript">
+          <div style="color:#38bdf8;">⏺ Claude Code v2.1+ session initialized</div>
+          <div id="termLogLine" style="color:#94a3b8; margin-top:6px;">Watching workspace tools &amp; subagents...</div>
+        </div>
+        <div class="above-prompt-band">
+          <div class="band-stage">
+            <canvas id="bandCanvas" width="560" height="72"></canvas>
+          </div>
+          <div class="band-hud">
+            <strong id="hudName" style="color:#ef4444;">⚡ Crimson Ranger</strong>
+            <span id="hudLevel" style="color:#facc15;">Lv.1 [██░░░░░░]</span>
+            <span id="hudState" style="color:#94a3b8;">(IDLE)</span>
+            <span id="hudBubble" style="color:#f8fafc;">💬 Ready for orders</span>
+            <span id="hudSquad" style="color:#38bdf8;"></span>
+          </div>
+        </div>
+        <div class="term-input">
+          <span style="color:#38bdf8; font-weight:700;">❯</span>
+          <span style="color:#64748b;">/hero crimson-ranger</span>
+        </div>
+      </div>
+
+      <h2>4. One-Click Export / Install into Claude Code</h2>
+      <p class="sub">
+        Installs compiled PNGs, Desktop SVGs, and Unicode half-block frames directly to <code>~/.claude-heroes/packs/&lt;id&gt;</code> so <code>/hero &lt;id&gt;</code> works immediately.
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="installBtn" type="button" class="success">🚀 Install Pack to ~/.claude-heroes/packs</button>
+        <button id="downloadManifestBtn" type="button">⬇️ Download .hero JSON Bundle</button>
+      </div>
+      <div id="installToast" class="status-toast"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import {
+      removeBackground,
+      detectSpriteIslands,
+      clusterIntoStrips,
+      extractNormalizedFrame,
+      autoAssignCanonicalStates,
+      rgbToHex,
+    } from '../src/compiler/slicer.mjs'
+    import {
+      createCompanionState,
+      dispatchCompanionEvent,
+      completeSubagentSquadmate,
+      stepCompanionTick,
+      xpForNextLevel,
+    } from '../src/engine/state-machine.mjs'
+
+    const CANONICAL_STATES = ['idle', 'walk', 'morph', 'think', 'work', 'finisher', 'guard', 'ko']
+
+    let rawImageData = null
+    let extraBgColors = []
+    let currentStrips = []
+    let currentCleanRgba = null
+    let stateMapping = {}
+    let normalizedCache = {}
+    let canvasSize = { w: 28, h: 24 }
+
+    const simState = createCompanionState('crimson-ranger', 36)
+
+    const sheetCanvas = document.getElementById('sheetCanvas')
+    const sheetCtx = sheetCanvas.getContext('2d')
+    const bandCanvas = document.getElementById('bandCanvas')
+    const bandCtx = bandCanvas.getContext('2d')
+
+    async function loadFromImageElement(img, slugHint, displayHint) {
+      const off = document.createElement('canvas')
+      off.width = img.naturalWidth
+      off.height = img.naturalHeight
+      const octx = off.getContext('2d')
+      octx.drawImage(img, 0, 0)
+      rawImageData = octx.getImageData(0, 0, off.width, off.height)
+      extraBgColors = []
+      if (slugHint) document.getElementById('heroIdInput').value = slugHint
+      if (displayHint) document.getElementById('heroNameInput').value = displayHint
+      reprocessSheet()
+    }
+
+    function reprocessSheet() {
+      if (!rawImageData) return
+      const tolerance = Number(document.getElementById('toleranceInput').value)
+      const dilation = Number(document.getElementById('dilationInput').value)
+      document.getElementById('tolVal').textContent = tolerance
+      document.getElementById('dilVal').textContent = dilation
+
+      const { width, height, data } = rawImageData
+      const bgRes = removeBackground(width, height, data, {
+        tolerance,
+        bgColors: extraBgColors,
+      })
+      currentCleanRgba = bgRes.data
+
+      const islands = detectSpriteIslands(width, height, currentCleanRgba, { dilation })
+      currentStrips = clusterIntoStrips(islands)
+      stateMapping = autoAssignCanonicalStates(currentStrips)
+
+      if (islands.length > 0) {
+        const maxW = Math.max(...islands.map(b => b.w))
+        const maxH = Math.max(...islands.map(b => b.h))
+        canvasSize = {
+          w: Math.min(64, Math.max(20, maxW + 4)),
+          h: Math.min(56, Math.max(20, maxH + 4)),
+        }
+      }
+
+      // Render cleaned sheet + bounding boxes at 2x zoom
+      const zoom = width < 260 ? 2 : 1
+      sheetCanvas.width = width * zoom
+      sheetCanvas.height = height * zoom
+      const tmp = document.createElement('canvas')
+      tmp.width = width
+      tmp.height = height
+      tmp.getContext('2d').putImageData(
+        new ImageData(new Uint8ClampedArray(currentCleanRgba), width, height),
+        0,
+        0
+      )
+      sheetCtx.imageSmoothingEnabled = false
+      sheetCtx.clearRect(0, 0, sheetCanvas.width, sheetCanvas.height)
+      sheetCtx.drawImage(tmp, 0, 0, sheetCanvas.width, sheetCanvas.height)
+
+      const stripColors = ['#38bdf8', '#10b981', '#f59e0b', '#ec4899', '#a855f7', '#ef4444']
+      currentStrips.forEach((st, idx) => {
+        sheetCtx.strokeStyle = stripColors[idx % stripColors.length]
+        sheetCtx.lineWidth = 1
+        for (const box of st.frames) {
+          sheetCtx.strokeRect(box.x * zoom, box.y * zoom, box.w * zoom, box.h * zoom)
+        }
+      })
+
+      document.getElementById('sheetStats').textContent =
+        `Sheet: ${width}×${height}px | Removed BG: ${bgRes.detectedBgHex.join(', ') || 'alpha'} | Detected ${islands.length} sprites in ${currentStrips.length} animation strips | Normalized Canvas: ${canvasSize.w}×${canvasSize.h}px`
+
+      rebuildStateSelectors()
+      rebuildNormalizedCache()
+      renderStripsList()
+    }
+
+    function rebuildStateSelectors() {
+      const container = document.getElementById('stateSelectors')
+      container.innerHTML = ''
+      for (const stName of CANONICAL_STATES) {
+        const lbl = document.createElement('label')
+        lbl.textContent = `State: ${stName}`
+        const sel = document.createElement('select')
+        currentStrips.forEach(s => {
+          const opt = document.createElement('option')
+          opt.value = s.stripId
+          opt.textContent = `${s.stripId} (${s.frameCount}f)`
+          if (stateMapping[stName] === s.stripId) opt.selected = true
+          sel.appendChild(opt)
+        })
+        sel.addEventListener('change', () => {
+          stateMapping[stName] = sel.value
+          rebuildNormalizedCache()
+        })
+        lbl.appendChild(sel)
+        container.appendChild(lbl)
+      }
+    }
+
+    function makeFrameCanvas(rgba, w, h, scale = 2) {
+      const base = document.createElement('canvas')
+      base.width = w
+      base.height = h
+      base.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(rgba), w, h), 0, 0)
+      const scaled = document.createElement('canvas')
+      scaled.width = w * scale
+      scaled.height = h * scale
+      const sctx = scaled.getContext('2d')
+      sctx.imageSmoothingEnabled = false
+      sctx.drawImage(base, 0, 0, scaled.width, scaled.height)
+      return scaled
+    }
+
+    function rebuildNormalizedCache() {
+      normalizedCache = {}
+      if (!rawImageData || currentStrips.length === 0) return
+      const byId = new Map(currentStrips.map(s => [s.stripId, s]))
+      for (const stName of CANONICAL_STATES) {
+        const strip = byId.get(stateMapping[stName]) || currentStrips[0]
+        normalizedCache[stName] = strip.frames.map(box => {
+          const right = extractNormalizedFrame(rawImageData.width, currentCleanRgba, box, canvasSize.w, canvasSize.h)
+          const left = extractNormalizedFrame(rawImageData.width, currentCleanRgba, box, canvasSize.w, canvasSize.h, { flipX: true })
+          return {
+            rightCanvas: makeFrameCanvas(right, canvasSize.w, canvasSize.h, 3),
+            leftCanvas: makeFrameCanvas(left, canvasSize.w, canvasSize.h, 3),
+          }
+        })
+      }
+    }
+
+    function renderStripsList() {
+      const container = document.getElementById('stripsContainer')
+      container.innerHTML = ''
+      if (!rawImageData) return
+      for (const strip of currentStrips) {
+        const row = document.createElement('div')
+        row.className = 'strip-item'
+        const title = document.createElement('div')
+        title.innerHTML = `<strong style="font-size:0.84rem">${strip.stripId}</strong><div style="font-size:0.74rem;color:var(--muted)">${strip.frameCount} frames (Row ${strip.rowIndex + 1})</div>`
+        const framesWrap = document.createElement('div')
+        framesWrap.className = 'strip-frames'
+        for (const box of strip.frames) {
+          const norm = extractNormalizedFrame(rawImageData.width, currentCleanRgba, box, canvasSize.w, canvasSize.h)
+          framesWrap.appendChild(makeFrameCanvas(norm, canvasSize.w, canvasSize.h, 2))
+        }
+        row.appendChild(title)
+        row.appendChild(framesWrap)
+        container.appendChild(row)
+      }
+    }
+
+    // Eyedropper on sheet canvas to add extra background key colors (e.g. inner section boxes!)
+    sheetCanvas.addEventListener('click', ev => {
+      if (!rawImageData) return
+      const rect = sheetCanvas.getBoundingClientRect()
+      const sx = Math.floor(((ev.clientX - rect.left) / rect.width) * rawImageData.width)
+      const sy = Math.floor(((ev.clientY - rect.top) / rect.height) * rawImageData.height)
+      const idx = (sy * rawImageData.width + sx) * 4
+      const hex = rgbToHex(rawImageData.data[idx], rawImageData.data[idx + 1], rawImageData.data[idx + 2])
+      extraBgColors.push(hex)
+      reprocessSheet()
+    })
+
+    // Controls & File Drop
+    document.getElementById('toleranceInput').addEventListener('input', reprocessSheet)
+    document.getElementById('dilationInput').addEventListener('input', reprocessSheet)
+
+    const dropzone = document.getElementById('dropzone')
+    const fileInput = document.getElementById('fileInput')
+    dropzone.addEventListener('click', () => fileInput.click())
+    dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover') })
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'))
+    dropzone.addEventListener('drop', e => {
+      e.preventDefault()
+      dropzone.classList.remove('dragover')
+      const file = e.dataTransfer.files[0]
+      if (file) handleUploadedFile(file)
+    })
+    fileInput.addEventListener('change', e => {
+      if (e.target.files[0]) handleUploadedFile(e.target.files[0])
+    })
+
+    function handleUploadedFile(file) {
+      const url = URL.createObjectURL(file)
+      const img = new Image()
+      const slug = file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')
+      const name = slug.split('-').map(s => s ? s[0].toUpperCase() + s.slice(1) : '').join(' ')
+      img.onload = () => {
+        loadFromImageElement(img, slug, name)
+        URL.revokeObjectURL(url)
+      }
+      img.src = url
+    }
+
+    async function loadPreset(presetId) {
+      const names = {
+        'crimson-ranger': 'Crimson Ranger',
+        'emerald-ranger': 'Dragon Ranger',
+        'iron-vanguard': 'Iron Vanguard',
+        'volt-beast': 'Volt Striker',
+      }
+      const img = new Image()
+      img.onload = () => loadFromImageElement(img, presetId, names[presetId] || presetId)
+      img.src = `../examples/sheets/${presetId}-sheet.png`
+    }
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => loadPreset(btn.dataset.preset))
+    })
+
+    // Simulated Claude Code event triggers
+    document.querySelectorAll('[data-evt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const evt = btn.dataset.evt
+        dispatchCompanionEvent(simState, evt, {
+          availableHeroes: ['emerald-ranger', 'iron-vanguard', 'volt-beast'],
+          label: `Agent #${simState.squad.length + 1}`,
+        })
+        document.getElementById('termLogLine').textContent = `❯ Hook fired: ${evt} → Hero transitioned to [${simState.state.toUpperCase()}]`
+      })
+    })
+
+    document.getElementById('clearSquadBtn').addEventListener('click', () => {
+      while (simState.squad.length > 0) completeSubagentSquadmate(simState)
+      document.getElementById('termLogLine').textContent = '❯ Subagents finished — squad beamed out.'
+    })
+
+    // Live animation loop for the AbovePrompt Band Simulator
+    setInterval(() => {
+      stepCompanionTick(simState, (_id, stName) => normalizedCache[stName]?.length || 2)
+      bandCtx.clearRect(0, 0, bandCanvas.width, bandCanvas.height)
+      bandCtx.imageSmoothingEnabled = false
+
+      const frames = normalizedCache[simState.state] || normalizedCache.idle || []
+      if (frames.length > 0) {
+        const f = frames[simState.frameIndex % frames.length]
+        const sprite = simState.facing === 'left' ? f.leftCanvas : f.rightCanvas
+        const px = Math.min(bandCanvas.width - sprite.width - 8, simState.x * 12)
+        const py = bandCanvas.height - sprite.height
+        bandCtx.drawImage(sprite, px, py)
+
+        // Render squadmates alongside!
+        simState.squad.forEach((mate, idx) => {
+          const mFrames = normalizedCache[mate.state] || normalizedCache.work || frames
+          const mf = mFrames[mate.frameIndex % mFrames.length]
+          const msprite = mate.facing === 'left' ? mf.leftCanvas : mf.rightCanvas
+          bandCtx.globalAlpha = 0.92
+          bandCtx.filter = `hue-rotate(${(idx + 1) * 85}deg)`
+          bandCtx.drawImage(msprite, Math.min(bandCanvas.width - msprite.width, 210 + idx * 88), bandCanvas.height - msprite.height)
+          bandCtx.filter = 'none'
+          bandCtx.globalAlpha = 1
+        })
+      }
+
+      const heroName = document.getElementById('heroNameInput').value || 'Hero'
+      const needed = xpForNextLevel(simState.level)
+      const filled = Math.min(8, Math.round((simState.xp / needed) * 8))
+      document.getElementById('hudName').textContent = `⚡ ${heroName}`
+      document.getElementById('hudLevel').textContent = `Lv.${simState.level} [${'█'.repeat(filled)}${'░'.repeat(8 - filled)}]`
+      document.getElementById('hudState').textContent = `(${simState.state.toUpperCase()})`
+      document.getElementById('hudBubble').textContent = simState.bubble ? `💬 ${simState.bubble}` : ''
+      document.getElementById('hudSquad').textContent = simState.squad.length
+        ? `🦸 Squad (${simState.squad.length}): ${simState.squad.map(s => s.label).join(', ')}`
+        : ''
+    }, 200)
+
+    // One-click Install via local Studio API (`npm run studio`)
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (!rawImageData) return
+      const off = document.createElement('canvas')
+      off.width = rawImageData.width
+      off.height = rawImageData.height
+      off.getContext('2d').putImageData(rawImageData, 0, 0)
+      const dataUrl = off.toDataURL('image/png')
+
+      const payload = {
+        id: document.getElementById('heroIdInput').value.trim() || 'custom-hero',
+        name: document.getElementById('heroNameInput').value.trim() || 'Custom Hero',
+        pngBase64: dataUrl.split(',')[1],
+        stateMap: stateMapping,
+        slicerOptions: {
+          tolerance: Number(document.getElementById('toleranceInput').value),
+          dilation: Number(document.getElementById('dilationInput').value),
+          bgColors: extraBgColors,
+        },
+      }
+
+      const toast = document.getElementById('installToast')
+      try {
+        const res = await fetch('/api/install-pack', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        })
+        const json = await res.json()
+        if (!res.ok) throw new Error(json.error || 'Install failed')
+        toast.textContent = `✅ Installed "${json.manifest.name}" to ${json.outDir}! Run "/hero ${json.manifest.id}" inside Claude Code.`
+        toast.className = 'status-toast show'
+      } catch (err) {
+        toast.textContent = `ℹ️ Start the Studio server via "npm run studio" for direct disk install (${err.message}). Downloading JSON config instead.`
+        toast.className = 'status-toast show'
+      }
+    })
+
+    document.getElementById('downloadManifestBtn').addEventListener('click', () => {
+      const blob = new Blob(
+        [JSON.stringify({
+          id: document.getElementById('heroIdInput').value,
+          name: document.getElementById('heroNameInput').value,
+          canvasSize,
+          stateMapping,
+          strips: currentStrips,
+        }, null, 2)],
+        { type: 'application/json' }
+      )
+      const a = document.createElement('a')
+      a.href = URL.createObjectURL(blob)
+      a.download = `${document.getElementById('heroIdInput').value || 'hero'}-mapping.json`
+      a.click()
+    })
+
+    loadPreset('crimson-ranger')
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "claude-hero-mod",
+  "version": "0.1.0",
+  "description": "Custom pixel-hero companion mod for Claude Code — Spriters Resource sheet compiler, Squad Mode, and AbovePrompt renderer",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:starters": "node scripts/generate-starters.mjs",
+    "compile-sheet": "node cli/compile-sheet.mjs",
+    "demo": "node scripts/demo.mjs",
+    "studio": "node scripts/serve-studio.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

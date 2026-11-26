@@ -1,0 +1,9 @@
+{
+  "name": "claude-hero-mod",
+  "version": "0.1.0",
+  "description": "Pixel hero & squad companion mod for Claude Code — supports custom Spriters Resource sprite sheets, Subagent Squad Assemble, and AbovePrompt rendering",
+  "author": {
+    "name": "Parjanya Shukla",
+    "url": "https://github.com/parjanyaacoder"
+  }
+}
