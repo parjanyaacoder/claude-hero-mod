@@ -27,7 +27,7 @@ function getFrameCount(heroId, stateName) {
 function clearAndDraw() {
   process.stdout.write('\x1b[2J\x1b[H')
   console.log('\x1b[1m\x1b[38;2;56;189;248m=== 🦸 CLAUDE HERO MOD — TERMINAL PLAYGROUND ===\x1b[0m')
-  console.log('\x1b[90mCommands: edit | commit | agent | search | guard | morph | done | oops | hero <id> | squad-mode | quit\x1b[0m\n')
+  console.log('\x1b[90mCommands: edit | commit | agent | search | guard | morph | done | oops | list | hero <id> | squad-mode | quit\x1b[0m\n')
   console.log(renderAnsiStrip(st, getHeroPack))
   console.log('\n\x1b[90m' + '─'.repeat(74) + '\x1b[0m')
   process.stdout.write('\x1b[38;2;56;189;248mhero-cli ❯ \x1b[0m')
@@ -86,6 +86,9 @@ rl.on('line', line => {
     dispatchCompanionEvent(st, 'done', { availableHeroes: allHeroes })
   } else if (cmd === 'oops' || cmd === 'error') {
     dispatchCompanionEvent(st, cmd === 'oops' ? 'oops' : 'error', { availableHeroes: allHeroes })
+  } else if (cmd === 'list' || cmd === 'heroes') {
+    const roster = listHeroPacks().map(p => p.id).join(', ')
+    st.bubble = `🦸 21 Heroes: ${roster}`
   } else if (cmd === 'squad-mode') {
     st.squadMode = !st.squadMode
     st.bubble = st.squadMode ? '🦸 Squad Specialist Mode ON!' : '🦸 Solo Mode ON!'

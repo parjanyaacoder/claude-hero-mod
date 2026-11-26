@@ -79,15 +79,38 @@ test('wandering stays within band bounds', () => {
   }
 })
 
-test('built-in packs load and ANSI strip renders', () => {
+test('all 21 built-in hero packs load and ANSI strip renders', () => {
   const ids = listHeroPacks().map(p => p.id)
-  for (const id of ['crimson-ranger', 'emerald-ranger', 'iron-vanguard', 'volt-beast']) {
+  const expectedPacks = [
+    'crimson-ranger', 'emerald-ranger', 'cobalt-ranger', 'amber-ranger',
+    'rose-ranger', 'shadow-ranger', 'astral-ranger',
+    'deka-red', 'deka-blue', 'gokai-red', 'shinken-red',
+    'akaranger', 'bun-red', 'ginga-red', 'zyuoh-eagle', 'lupin-red',
+    'iron-vanguard', 'star-sentinel', 'thunder-god', 'arachnid-hero',
+    'volt-beast',
+  ]
+  for (const id of expectedPacks) {
     assert.ok(ids.includes(id), `missing pack ${id}`)
+    const st = createCompanionState(id)
+    const out = renderAnsiStrip(st, getHeroPack)
+    assert.ok(out.length > 50, `failed rendering strip for ${id}`)
+    assert.ok(out.includes('\x1b[38;2;'), `strip for ${id} missing Truecolor ANSI`)
   }
+})
+
+test('squad specialist mode switches to correct heroes including Deka Red', () => {
   const st = createCompanionState('crimson-ranger')
-  const out = renderAnsiStrip(st, getHeroPack)
-  assert.ok(out.includes('Crimson Ranger'))
-  assert.ok(out.includes('\x1b[38;2;'))
+  st.squadMode = true
+  dispatchCompanionEvent(st, 'mcp_tool_call', {}, 1000)
+  assert.equal(st.heroId, 'deka-red')
+
+  st.lockTicksRemaining = 0
+  dispatchCompanionEvent(st, 'permission_request', {}, 5000)
+  assert.equal(st.heroId, 'star-sentinel')
+
+  st.lockTicksRemaining = 0
+  dispatchCompanionEvent(st, 'terminal_command', {}, 10000)
+  assert.equal(st.heroId, 'bun-red')
 })
 
 test('AbovePrompt band renders on all three surfaces via $.ui.resolve', () => {

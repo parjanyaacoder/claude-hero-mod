@@ -281,12 +281,39 @@
         <input id="fileInput" type="file" accept="image/png,image/gif,image/webp" style="display:none" />
       </div>
 
-      <div class="preset-row">
-        <span style="font-size:0.78rem; color:var(--muted); align-self:center;">Load Starter Sheet:</span>
-        <button type="button" data-preset="crimson-ranger">🔴 Crimson Ranger</button>
-        <button type="button" data-preset="emerald-ranger">🟢 Dragon Ranger</button>
-        <button type="button" data-preset="iron-vanguard">🟡 Iron Vanguard</button>
-        <button type="button" data-preset="volt-beast">⚡ Volt Striker</button>
+      <div class="preset-row" style="flex-direction:column; align-items:flex-start; gap:8px;">
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:600;">🦖 Mighty Morphin / Zyuranger Squad:</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" data-preset="crimson-ranger">🔴 Crimson Ranger</button>
+          <button type="button" data-preset="emerald-ranger">🟢 Dragon Ranger</button>
+          <button type="button" data-preset="cobalt-ranger">🔵 Cobalt Ranger</button>
+          <button type="button" data-preset="amber-ranger">🟡 Amber Ranger</button>
+          <button type="button" data-preset="rose-ranger">🌸 Rose Ranger</button>
+          <button type="button" data-preset="shadow-ranger">⚫ Shadow Ranger</button>
+          <button type="button" data-preset="astral-ranger">⚪ Astral Ranger</button>
+        </div>
+
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-top:4px;">🚨 Spriters Resource Sentai Customs (incl. Asset #577612):</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" data-preset="deka-red" style="border-color:#ef4444;">🚨 Deka Red (#577612)</button>
+          <button type="button" data-preset="deka-blue">🎯 Deka Blue</button>
+          <button type="button" data-preset="gokai-red">🏴‍☠️ Gokai Red</button>
+          <button type="button" data-preset="shinken-red">⚔️ Shinken Red</button>
+          <button type="button" data-preset="akaranger">🦅 Akaranger (1975)</button>
+          <button type="button" data-preset="bun-red">🏎️ Bun Red</button>
+          <button type="button" data-preset="ginga-red">🦁 Ginga Red</button>
+          <button type="button" data-preset="zyuoh-eagle">🦅 Zyuoh Eagle</button>
+          <button type="button" data-preset="lupin-red">🎩 Lupin Red</button>
+        </div>
+
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-top:4px;">🛡️ Avengers &amp; Mascot Companions:</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" data-preset="iron-vanguard">🤖 Iron Vanguard</button>
+          <button type="button" data-preset="star-sentinel">🛡️ Star Sentinel</button>
+          <button type="button" data-preset="thunder-god">⚡ Thunder God</button>
+          <button type="button" data-preset="arachnid-hero">🕷️ Arachnid Hero</button>
+          <button type="button" data-preset="volt-beast">⚡ Volt Striker</button>
+        </div>
       </div>
 
       <div class="controls-grid">
@@ -606,13 +633,39 @@
       const names = {
         'crimson-ranger': 'Crimson Ranger',
         'emerald-ranger': 'Dragon Ranger',
+        'cobalt-ranger': 'Cobalt Ranger',
+        'amber-ranger': 'Amber Ranger',
+        'rose-ranger': 'Rose Ranger',
+        'shadow-ranger': 'Shadow Ranger',
+        'astral-ranger': 'Astral Ranger',
+        'deka-red': 'Deka Red (#577612)',
+        'deka-blue': 'Deka Blue',
+        'gokai-red': 'Gokai Red',
+        'shinken-red': 'Shinken Red',
+        'akaranger': 'Akaranger (1975)',
+        'bun-red': 'Bun Red',
+        'ginga-red': 'Ginga Red',
+        'zyuoh-eagle': 'Zyuoh Eagle',
+        'lupin-red': 'Lupin Red',
         'iron-vanguard': 'Iron Vanguard',
+        'star-sentinel': 'Star Sentinel',
+        'thunder-god': 'Thunder God',
+        'arachnid-hero': 'Arachnid Hero',
         'volt-beast': 'Volt Striker',
       }
       const img = new Image()
       img.onload = () => loadFromImageElement(img, presetId, names[presetId] || presetId)
       img.src = `../examples/sheets/${presetId}-sheet.png`
     }
+
+    const ALL_PRESET_IDS = [
+      'crimson-ranger', 'emerald-ranger', 'cobalt-ranger', 'amber-ranger',
+      'rose-ranger', 'shadow-ranger', 'astral-ranger',
+      'deka-red', 'deka-blue', 'gokai-red', 'shinken-red',
+      'akaranger', 'bun-red', 'ginga-red', 'zyuoh-eagle', 'lupin-red',
+      'iron-vanguard', 'star-sentinel', 'thunder-god', 'arachnid-hero',
+      'volt-beast',
+    ]
 
     document.querySelectorAll('[data-preset]').forEach(btn => {
       btn.addEventListener('click', () => loadPreset(btn.dataset.preset))
@@ -623,7 +676,7 @@
       btn.addEventListener('click', () => {
         const evt = btn.dataset.evt
         dispatchCompanionEvent(simState, evt, {
-          availableHeroes: ['emerald-ranger', 'iron-vanguard', 'volt-beast'],
+          availableHeroes: ALL_PRESET_IDS,
           label: `Agent #${simState.squad.length + 1}`,
         })
         document.getElementById('termLogLine').textContent = `❯ Hook fired: ${evt} → Hero transitioned to [${simState.state.toUpperCase()}]`

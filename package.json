@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "build:starters": "node scripts/generate-starters.mjs",
+    "build:starters": "node scripts/generate-all-heroes.mjs",
     "compile-sheet": "node cli/compile-sheet.mjs",
     "demo": "node scripts/demo.mjs",
     "interactive": "node scripts/interactive.mjs",
