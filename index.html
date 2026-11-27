@@ -133,7 +133,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-md">
       <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
         <div class="flex items-center gap-gutter-md">
           <a href="#top" class="flex items-center gap-gutter-sm">
@@ -170,8 +170,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </header>
 
     <!-- Hero Section (Claudetones Editorial Style) -->
-    <section id="top" class="border-b border-outline-variant bg-surface-container-lowest">
-      <div class="max-w-5xl mx-auto px-page-margin py-section text-center flex flex-col items-center gap-gutter-lg">
+    <section id="top" class="min-h-[calc(100vh-68px)] flex flex-col justify-center items-center bg-surface-container-lowest px-page-margin py-12 relative">
+      <div class="max-w-5xl w-full mx-auto text-center flex flex-col items-center gap-gutter-lg my-auto">
         <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
           <span class="w-2 h-2 rounded-full bg-success"></span>
           <span class="font-mono text-mono-sm text-on-surface-variant">v1.0 Plugin Release</span>
@@ -188,7 +188,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </p>
 
         <!-- CLI Install Command Bar -->
-        <div class="w-full max-w-2xl bg-surface-container border border-outline-variant rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="w-full max-w-2xl bg-surface-container border border-outline-variant rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md shadow-lg">
           <div class="flex items-center gap-gutter-sm min-w-0">
             <span class="font-mono text-mono-sm text-primary">$</span>
             <code class="font-mono text-mono-sm text-on-surface truncate" data-design-text-token="mono-sm">claude plugin marketplace add parjanyaacoder/claude-hero-mod &amp;&amp; claude plugin install claude-hero</code>
@@ -200,7 +200,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-gutter-md">
-          <a href="#claude-desktop-demo" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+          <a href="#claude-desktop-demo" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change shadow-md">
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_circle</span>
             <span data-design-text-token="label-lg">Audition Live Demo</span>
           </a>
@@ -209,6 +209,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-lg">Browse 66+ Spriters</span>
           </a>
         </div>
+      </div>
+
+      <div class="mt-auto pt-6 text-center">
+        <a href="#claude-desktop-demo" class="inline-flex flex-col items-center gap-1 text-outline hover:text-primary transition-colors duration-state-change text-xs font-mono">
+          <span>Explore Live Simulation</span>
+          <span class="material-symbols-outlined animate-bounce text-sm">keyboard_arrow_down</span>
+        </a>
       </div>
     </section>
 
@@ -537,7 +544,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- SECTION 2: THE 7 LIFECYCLE COMPANION EVENTS (Assign a Sprite per Event!) -->
-      <section id="event-loadout" class="border-t border-outline-variant bg-surface-container-lowest">
+      <section id="event-loadout" class="bg-surface-container-lowest">
         <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs">
@@ -883,7 +890,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- SECTION 4: INTEGRATED SLASH COMMANDS (Matching Claudetones CLI table) -->
-      <section id="slash-commands" class="border-t border-outline-variant bg-surface-container-lowest">
+      <section id="slash-commands" class="bg-surface-container-lowest">
         <div class="max-w-5xl mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
           <div class="text-center flex flex-col items-center gap-gutter-xs">
             <span class="font-mono text-mono-sm text-primary uppercase tracking-wider">CLI Command Palette</span>
@@ -939,7 +946,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-outline-variant bg-surface">
+    <footer class="bg-surface">
       <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-sm">
           <span class="font-display text-headline-md text-on-surface">claude hero</span>

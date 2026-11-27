@@ -422,6 +422,69 @@ if (scriptStartIdx !== -1) {
   finalHtml = rawHtml.replace('</body></html>', enhancedScript + '\n</body></html>')
 }
 
+// 4. Update Hero section to fill the entire screen (full viewport height) and remove dividing lines between sections
+finalHtml = finalHtml.replace(
+  '<header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">',
+  '<header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-md">'
+)
+
+// Make hero section take the entire viewport page
+finalHtml = finalHtml.replace(
+  /<section id="top" class="border-b border-outline-variant bg-surface-container-lowest">[\s\S]*?<\/section>/,
+  `<section id="top" class="min-h-[calc(100vh-68px)] flex flex-col justify-center items-center bg-surface-container-lowest px-page-margin py-12 relative">
+      <div class="max-w-5xl w-full mx-auto text-center flex flex-col items-center gap-gutter-lg my-auto">
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">v1.0 Plugin Release</span>
+          <span class="text-outline">•</span>
+          <span class="font-mono text-mono-sm text-primary">100% Free &amp; Open Source</span>
+        </div>
+
+        <h1 class="font-display text-display-lg text-on-surface text-balance max-w-3xl" data-design-text-token="display-lg">
+          Give your Claude Code a pixel companion on every <span class="text-primary italic">tool call.</span>
+        </h1>
+
+        <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-2xl" data-design-text-token="body-md">
+          Choose your favorite spriters from 66+ characters across 36 classic series and assign them to Claude Code lifecycle events — morph on session start, patrol while thinking, summon subagents, and fire victory finishers.
+        </p>
+
+        <!-- CLI Install Command Bar -->
+        <div class="w-full max-w-2xl bg-surface-container border border-outline-variant rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md shadow-lg">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="font-mono text-mono-sm text-primary">$</span>
+            <code class="font-mono text-mono-sm text-on-surface truncate" data-design-text-token="mono-sm">claude plugin marketplace add parjanyaacoder/claude-hero-mod &amp;&amp; claude plugin install claude-hero</code>
+          </div>
+          <button type="button" onclick="copyInstallCmd()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+            <span id="copy-hero-label">Copy</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="#claude-desktop-demo" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change shadow-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_circle</span>
+            <span data-design-text-token="label-lg">Audition Live Demo</span>
+          </a>
+          <a href="#sprite-gallery" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-highest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-lg">Browse 66+ Spriters</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-auto pt-6 text-center">
+        <a href="#claude-desktop-demo" class="inline-flex flex-col items-center gap-1 text-outline hover:text-primary transition-colors duration-state-change text-xs font-mono">
+          <span>Explore Live Simulation</span>
+          <span class="material-symbols-outlined animate-bounce text-sm">keyboard_arrow_down</span>
+        </a>
+      </div>
+    </section>`
+)
+
+// Remove dividing lines between all sections
+finalHtml = finalHtml.replaceAll('class="border-t border-outline-variant bg-surface-container-lowest"', 'class="bg-surface-container-lowest"')
+finalHtml = finalHtml.replaceAll('class="border-t border-outline-variant bg-surface"', 'class="bg-surface"')
+
 // Write to studio/index.html and root index.html
 writeFileSync(join(ROOT, 'studio', 'index.html'), finalHtml, 'utf8')
 writeFileSync(join(ROOT, 'index.html'), finalHtml, 'utf8')
