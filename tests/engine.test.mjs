@@ -79,9 +79,10 @@ test('wandering stays within band bounds', () => {
   }
 })
 
-test('all 21 built-in hero packs load and ANSI strip renders', () => {
+test('all 27 built-in hero packs load and ANSI strip renders', () => {
   const ids = listHeroPacks().map(p => p.id)
   const expectedPacks = [
+    'super-mario', 'luigi', 'sonic-speed', 'tails-flyer', 'mega-man', 'pyro-dragon',
     'crimson-ranger', 'emerald-ranger', 'cobalt-ranger', 'amber-ranger',
     'rose-ranger', 'shadow-ranger', 'astral-ranger',
     'deka-red', 'deka-blue', 'gokai-red', 'shinken-red',

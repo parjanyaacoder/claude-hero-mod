@@ -276,13 +276,45 @@
         Automatically removes chroma-key backgrounds, filters palette swatches &amp; banners, detects 2D sprite islands, and locks foot baselines. Click anywhere on the canvas to add an extra chroma-key color!
       </p>
 
+      <!-- 🌐 Universal Spriters Resource URL Importer -->
+      <div style="background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px; padding: 12px; margin-bottom: 14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 8px;">
+          <strong style="color:#38bdf8; font-size:0.86rem;">🌐 Import Any Character from The Spriters Resource</strong>
+          <span style="font-size:0.74rem; color:var(--muted);">323,000+ assets across 118 systems</span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input id="spritersUrlInput" type="text" placeholder="Paste any https://www.spriters-resource.com/... asset URL (e.g. /nes/supermariobros/asset/52569/ or ID)" style="flex:1; background:#0b1120; border:1px solid #334155; color:#f8fafc; padding:8px 10px; border-radius:7px; font-size:0.82rem;" />
+          <button id="spritersFetchBtn" type="button" class="primary" style="white-space:nowrap; padding:8px 14px;">⚡ Fetch &amp; Auto-Slice</button>
+        </div>
+        <div id="spritersFeedback" style="font-size:0.78rem; margin-top:7px; display:none;"></div>
+      </div>
+
       <div id="dropzone" class="dropzone">
-        <strong>📂 Drag &amp; drop any PNG sprite sheet here</strong> (e.g. Power Rangers / Avengers from Spriters Resource) or <u>click to browse</u>
+        <strong>📂 Or drag &amp; drop any PNG sprite sheet here</strong> (from Spriters Resource, DeviantArt, etc.) or <u>click to browse</u>
         <input id="fileInput" type="file" accept="image/png,image/gif,image/webp" style="display:none" />
       </div>
 
       <div class="preset-row" style="flex-direction:column; align-items:flex-start; gap:8px;">
-        <div style="font-size:0.78rem; color:var(--muted); font-weight:600;">🦖 Mighty Morphin / Zyuranger Squad:</div>
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:600;">🍄 Nintendo Classics (Spriters Resource Top Archive):</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" data-preset="super-mario">🍄 Super Mario (NES)</button>
+          <button type="button" data-preset="luigi">🟢 Luigi (SNES)</button>
+        </div>
+
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-top:4px;">🦔 Sega Genesis &amp; Capcom Classics:</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" data-preset="sonic-speed">🦔 Sonic Speedster</button>
+          <button type="button" data-preset="tails-flyer">🦊 Tails Flyer</button>
+          <button type="button" data-preset="mega-man">🤖 Mega Buster (Capcom)</button>
+        </div>
+
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-top:4px;">🔥 Pokémon Companions:</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" data-preset="volt-beast">⚡ Volt Striker</button>
+          <button type="button" data-preset="pyro-dragon">🔥 Pyro Dragon</button>
+        </div>
+
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-top:4px;">🦖 Mighty Morphin / Zyuranger Squad:</div>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
           <button type="button" data-preset="crimson-ranger">🔴 Crimson Ranger</button>
           <button type="button" data-preset="emerald-ranger">🟢 Dragon Ranger</button>
@@ -306,13 +338,12 @@
           <button type="button" data-preset="lupin-red">🎩 Lupin Red</button>
         </div>
 
-        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-top:4px;">🛡️ Avengers &amp; Mascot Companions:</div>
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-top:4px;">🛡️ Armored Avengers:</div>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
           <button type="button" data-preset="iron-vanguard">🤖 Iron Vanguard</button>
           <button type="button" data-preset="star-sentinel">🛡️ Star Sentinel</button>
           <button type="button" data-preset="thunder-god">⚡ Thunder God</button>
           <button type="button" data-preset="arachnid-hero">🕷️ Arachnid Hero</button>
-          <button type="button" data-preset="volt-beast">⚡ Volt Striker</button>
         </div>
       </div>
 
@@ -631,6 +662,12 @@
 
     async function loadPreset(presetId) {
       const names = {
+        'super-mario': 'Super Mario',
+        'luigi': 'Luigi',
+        'sonic-speed': 'Sonic Speedster',
+        'tails-flyer': 'Tails Flyer',
+        'mega-man': 'Mega Buster',
+        'pyro-dragon': 'Pyro Dragon',
         'crimson-ranger': 'Crimson Ranger',
         'emerald-ranger': 'Dragon Ranger',
         'cobalt-ranger': 'Cobalt Ranger',
@@ -659,6 +696,7 @@
     }
 
     const ALL_PRESET_IDS = [
+      'super-mario', 'luigi', 'sonic-speed', 'tails-flyer', 'mega-man', 'pyro-dragon',
       'crimson-ranger', 'emerald-ranger', 'cobalt-ranger', 'amber-ranger',
       'rose-ranger', 'shadow-ranger', 'astral-ranger',
       'deka-red', 'deka-blue', 'gokai-red', 'shinken-red',
@@ -670,6 +708,44 @@
     document.querySelectorAll('[data-preset]').forEach(btn => {
       btn.addEventListener('click', () => loadPreset(btn.dataset.preset))
     })
+
+    // Spriters Resource Universal URL Fetcher
+    const spritersUrlInput = document.getElementById('spritersUrlInput')
+    const spritersFetchBtn = document.getElementById('spritersFetchBtn')
+    const spritersFeedback = document.getElementById('spritersFeedback')
+
+    async function fetchSpritersUrl() {
+      const url = spritersUrlInput.value.trim()
+      if (!url) return
+      spritersFeedback.style.display = 'block'
+      spritersFeedback.style.color = '#38bdf8'
+      spritersFeedback.textContent = '⏳ Fetching asset metadata & sheet from The Spriters Resource...'
+
+      try {
+        const res = await fetch('/api/spriters-fetch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url }),
+        })
+        const json = await res.json()
+        if (!res.ok || !json.ok) throw new Error(json.error || 'Failed to fetch asset')
+
+        spritersFeedback.style.color = '#34d399'
+        spritersFeedback.textContent = `✓ Fetched "${json.metadata.title}" [${json.metadata.game} (${json.metadata.system})]! Auto-slicing now...`
+
+        const img = new Image()
+        img.onload = () => {
+          loadFromImageElement(img, json.metadata.slug, json.metadata.title)
+        }
+        img.src = 'data:image/png;base64,' + json.pngBase64
+      } catch (err) {
+        spritersFeedback.style.color = '#f87171'
+        spritersFeedback.textContent = `❌ ${err.message}. If site is challenge-protected, save the PNG in your browser and drop it below!`
+      }
+    }
+
+    spritersFetchBtn.addEventListener('click', fetchSpritersUrl)
+    spritersUrlInput.addEventListener('keydown', e => { if (e.key === 'Enter') fetchSpritersUrl() })
 
     // Simulated Claude Code event triggers
     document.querySelectorAll('[data-evt]').forEach(btn => {

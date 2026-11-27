@@ -1,51 +1,74 @@
-# Claude Hero Mod (MVP)
+# Claude Hero Mod
 
-An interactive pixel-hero companion & squad mod for **Claude Code** (`v2.1.287+`) that lives right above your prompt (`AbovePrompt` band) and lets you turn **any custom sprite sheet** (such as Power Rangers, Avengers, or anime sheets from [The Spriters Resource](https://www.spriters-resource.com/)) into a reactive coding companion.
+An interactive pixel-hero companion & squad mod for **Claude Code** (`v2.1.287+`) that lives right above your prompt (`AbovePrompt` band) and lets you turn **any character that exists on [The Spriters Resource](https://www.spriters-resource.com/)** (over 323,000+ sprite sheets across 118 systems) into a reactive coding companion.
 
-## Features in the MVP
+---
 
-1. **4-Stage Sprite-Sheet Compiler (`src/compiler/`):**
-   * **Zero dependencies** (pure Node/Browser JS PNG decoder + encoder supporting 8-bit Indexed Palette `PLTE`, RGB, and RGBA sheets).
-   * **Auto Chroma-Key Removal:** Detects neon sheet backgrounds (`#ff00ff`, `#00ff00`, `#008080`, etc.) and peels nested section boxes.
-   * **Connected-Component Island Slicer:** Finds variable-width frames (e.g. `14px` standing vs. `24px` beam finishers) while automatically discarding palette swatch grids and credit banners.
-   * **Foot-Baseline Normalization:** Plants every frame's feet on a shared baseline so characters never bounce vertically, and emits **PNGs** (Terminal image protocol), **crisp RLE SVGs** (Claude Desktop), and **24-bit Unicode half-blocks `▀`** (Universal terminal).
-2. **4 Built-In Chibi Starters (`packs/`):**
-   * `crimson-ranger` (*Crimson Ranger*)
-   * `emerald-ranger` (*Dragon Ranger*)
-   * `iron-vanguard` (*Iron Vanguard*)
-   * `volt-beast` (*Volt Striker*)
-3. **Claude Code `AbovePrompt` Engine + Subagent Squad Assemble (`hooks/register.ts`):**
-   * Reacts to 19 session & tool lifecycle events (`morph`, `think`, `work`, `guard`, `finisher`, `ko`) with priority collision arbitration.
-   * **Subagent Squad Mode:** Every spawned subagent teleports an extra squadmate onto your prompt strip until its task finishes!
-4. **Interactive Browser Sprite Studio (`studio/index.html`):**
-   * Drag-and-drop any PNG from Spriters Resource, map strips visually, test on a live simulated Claude Code prompt band, and install directly to `~/.claude-heroes/packs/<id>`.
+## 🌟 What Makes This Special
 
-## Quick Start
+1. **Universal Spriters Resource Ingestion Engine:**
+   * Fetch and slice **any character** across the entire Spriters Resource archive: Nintendo (NES/SNES/N64/GBA/DS), Sega (Genesis/Dreamcast), Sony (PS1/PS2), Capcom Arcade, Custom/Edited, and more.
+   * Direct CLI fetcher: `npm run spriters:fetch <url-or-asset-id>`
+   * In-Studio URL bar: Paste any Spriters Resource URL or numeric ID to auto-slice and install with 1 click.
+   * Drag-and-drop any PNG downloaded from the site.
+
+2. **4-Stage Sprite-Sheet Compiler (`src/compiler/`):**
+   * **Zero external dependencies** (pure Node & Browser JS).
+   * **Auto Chroma-Key Background Removal:** Cleans neon borders (`#ff00ff`, `#00ff00`, `#008080`, etc.) and inner section boxes.
+   * **Connected-Component Island Slicer:** Isolates variable-width animation frames (idle, walk, morph, work, finisher) while auto-filtering palette swatches and header banners.
+   * **Foot-Baseline Normalization:** Aligns character feet across all frames so animations stay anchored to the floor.
+   * **Multi-Surface Rendering:** Emits 3× PNGs for image-capable terminals, crisp vector SVGs for Claude Desktop, and 24-bit Truecolor Unicode Half-Blocks (`▀`) for universal terminals.
+
+3. **Multi-Franchise Built-in Catalog (27 Starter Packs):**
+   * **Nintendo Classics:** `super-mario` (Super Mario Bros), `luigi` (Super Mario World)
+   * **Sega Genesis:** `sonic-speed` (Sonic Speedster), `tails-flyer` (Tails)
+   * **Capcom Classics:** `mega-man` (Mega Buster)
+   * **Pokémon Mascots:** `volt-beast` (Volt Striker), `pyro-dragon` (Charizard)
+   * **Mighty Morphin / Zyuranger:** `crimson-ranger`, `emerald-ranger`, `cobalt-ranger`, `amber-ranger`, `rose-ranger`, `shadow-ranger`, `astral-ranger`
+   * **Spriters Resource Sentai Customs:** `deka-red` (Asset #577612), `deka-blue`, `gokai-red`, `shinken-red`, `akaranger`, `bun-red`, `ginga-red`, `zyuoh-eagle`, `lupin-red`
+   * **Armored Avengers:** `iron-vanguard`, `star-sentinel`, `thunder-god`, `arachnid-hero`
+
+4. **18-Event Lifecycle State Machine & Squad Specialist Mode:**
+   * Full priority collision arbitration inspired by Claudetones.
+   * **Solo Mode:** Your chosen hero reacts to all events and levels up.
+   * **Squad Specialist Mode (`/hero squad-mode on`):** Each of the 18 lifecycle events dispatches a dedicated specialist hero!
+   * **Subagent Squad Assemble:** Whenever Claude Code spawns a subagent or swarm worker, a squadmate teleports onto your prompt strip until the task completes!
+
+---
+
+## 🚀 Quick Start
 
 ```bash
-# 1. Preview the live animated AbovePrompt band right in your terminal
+# 1. Preview the animated AbovePrompt band in your terminal
 npm run demo
 
-# 2. Launch the visual Sprite Sheet Studio in your browser (http://localhost:4321)
+# 2. Test interactively in your terminal (no Claude Code required!)
+npm run interactive
+
+# 3. Launch the visual Sprite Sheet Studio in your browser (http://localhost:4321)
 npm run studio
 
-# 3. Compile any downloaded Spriters Resource PNG from the CLI
-npm run compile-sheet -- /path/to/powerrangers-sheet.png --id green-ranger --name "Green Ranger"
+# 4. Fetch and compile ANY sheet from The Spriters Resource
+npm run spriters:fetch -- https://www.spriters-resource.com/nes/supermariobros/asset/52569/
+# Or by asset ID:
+npm run spriters:fetch -- 577612 --name "Deka Red"
 
-# 4. Run the test suite
+# 5. Run the test suite (20/20 passing)
 npm test
 ```
 
-## Installing into Claude Code
+---
+
+## 💻 Installing into Claude Code
 
 ```bash
 claude plugin marketplace add /Users/parjanya-heaven/.gemini/antigravity/scratch/claude-hero-mod
 claude plugin install hero@claude-hero-mod
 ```
 
-Inside Claude Code:
-* `/hero list` — List built-in and imported heroes
-* `/hero iron-vanguard` — Switch active hero
-* `/hero import /path/to/sheet.png Red Ranger` — Slice & switch to any Spriters Resource sheet on the fly
-* `/hero squad` — Summon a wingman onto the prompt band
-* `/morph` — Trigger your hero's transformation animation
+### Slash Commands:
+* `/hero list` — List all built-in and imported heroes
+* `/hero <id>` — Switch active companion (e.g. `/hero deka-red`, `/hero super-mario`, `/hero sonic-speed`)
+* `/hero squad-mode on` — Enable Squad Specialist dispatch across 18 lifecycle events
+* `/hero import <url-or-path> [Name]` — Import & compile any Spriters Resource sheet on the fly
+* `/morph` — Trigger your hero's morph transformation animation

@@ -8,6 +8,11 @@ import { fileURLToPath } from 'node:url'
 import { decodePng } from '../src/compiler/png.mjs'
 import { compileSheetToHeroPack } from '../src/compiler/pack-builder.mjs'
 import { listHeroPacks } from '../src/engine/hero-registry.mjs'
+import {
+  parseSpritersResourceUrl,
+  parseAssetPageHtml,
+  getSpritersRequestHeaders,
+} from '../src/compiler/spriters-resource.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
@@ -29,6 +34,63 @@ export function handleStudioRequest(req, res) {
   if (req.method === 'GET' && url.pathname === '/api/packs') {
     res.writeHead(200, { 'Content-Type': 'application/json' })
     res.end(JSON.stringify({ packs: listHeroPacks() }))
+    return
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/spriters-fetch') {
+    let body = ''
+    req.on('data', chunk => { body += chunk })
+    req.on('end', async () => {
+      try {
+        const payload = JSON.parse(body)
+        const targetUrl = payload.url
+        const parsed = parseSpritersResourceUrl(targetUrl)
+        if (!parsed) {
+          res.writeHead(400, { 'Content-Type': 'application/json' })
+          res.end(JSON.stringify({ error: 'Invalid Spriters Resource URL' }))
+          return
+        }
+
+        let metadata = null
+        let dlUrl = null
+
+        if (parsed.type === 'media_direct') {
+          dlUrl = parsed.canonicalUrl
+          metadata = {
+            title: `Spriters Asset #${parsed.assetId}`,
+            game: 'Spriters Resource',
+            system: 'Custom',
+            slug: `spriters-${parsed.assetId}`,
+            downloadUrl: dlUrl,
+          }
+        } else {
+          const pageRes = await fetch(parsed.canonicalUrl, { headers: getSpritersRequestHeaders() })
+          if (!pageRes.ok) throw new Error(`HTTP ${pageRes.status} from Spriters Resource`)
+          const html = await pageRes.text()
+          metadata = parseAssetPageHtml(html, parsed.canonicalUrl)
+          dlUrl = metadata.downloadUrl
+        }
+
+        if (!dlUrl) {
+          throw new Error('Could not find image download link on asset page')
+        }
+
+        const imgRes = await fetch(dlUrl, { headers: getSpritersRequestHeaders() })
+        if (!imgRes.ok) throw new Error(`HTTP ${imgRes.status} downloading sheet image`)
+        const arr = await imgRes.arrayBuffer()
+        const buf = Buffer.from(arr)
+
+        res.writeHead(200, { 'Content-Type': 'application/json' })
+        res.end(JSON.stringify({
+          ok: true,
+          metadata,
+          pngBase64: buf.toString('base64'),
+        }))
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json' })
+        res.end(JSON.stringify({ error: err.message }))
+      }
+    })
     return
   }
 

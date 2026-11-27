@@ -306,6 +306,174 @@ function makeHumanoidFrames(opts = {}) {
   ]
 }
 
+function makePlatformerPlumberFrames(primaryCh = 'R', overallsCh = 'B') {
+  const capRow1 = `....${primaryCh}${primaryCh}${primaryCh}${primaryCh}${primaryCh}....`
+  const capRow2 = `...${primaryCh}${primaryCh}${primaryCh}${primaryCh}${primaryCh}${primaryCh}${primaryCh}${primaryCh}...`
+  const faceRow = '..SSOOOOOO....' // Skin & mustache
+  const body1 = `...${primaryCh}${primaryCh}${overallsCh}${overallsCh}${overallsCh}${primaryCh}${primaryCh}..`
+  const body2 = `..${primaryCh}${primaryCh}${primaryCh}${overallsCh}${overallsCh}${primaryCh}${primaryCh}${primaryCh}.`
+  const over1 = `...${overallsCh}${overallsCh}${overallsCh}${overallsCh}${overallsCh}${overallsCh}...`
+  const over2 = `...${overallsCh}${overallsCh}..${overallsCh}${overallsCh}...`
+
+  const idle1 = [
+    capRow1, capRow2, '..SSOSSSSO....', faceRow,
+    body1, body2, over1, over2,
+    '...OO....OO...',
+  ]
+  const idle2 = [
+    '..............',
+    capRow1, capRow2, '..SSOSSSSO....', faceRow,
+    body1, body2, over1, over2,
+    '...OO....OO...',
+  ]
+  const walk1 = [
+    capRow1, capRow2, '..SSOSSSSO....', faceRow,
+    body1, body2, over1,
+    '..OOO....OOO..',
+  ]
+  const walk2 = idle1.slice(1)
+  const morph1 = [
+    '..Y...YY...Y..',
+    capRow1, capRow2, faceRow,
+    '..YYYYYYYYYY..',
+    body1, over1, over2,
+    '...OO....OO...',
+  ]
+  const work1 = [
+    capRow1 + '....',
+    capRow2 + '.CC.',
+    '..SSOSSSSO..CC.',
+    faceRow + 'CCC.',
+    body1 + '....',
+    over1 + '....',
+    over2 + '....',
+    '...OO....OO...',
+  ]
+  const finisher1 = [
+    capRow1 + '............',
+    capRow2 + '..YYYYYY....',
+    faceRow + '.YCCCCCCY...',
+    body1 + 'YCCCCCCY....',
+    over1 + '..YYYYYY....',
+    over2 + '............',
+    '...OO....OO.........',
+  ]
+  const ko1 = [
+    '...OOOOOOOO...',
+    capRow2,
+    '..SSXSSSSXSS..',
+    over1, over2,
+  ]
+
+  return [
+    [idle1, idle2],
+    [walk1, walk2, walk1, walk2],
+    [morph1, idle1],
+    [work1, work1],
+    [finisher1, finisher1],
+    [ko1, idle2],
+  ]
+}
+
+function makeHedgehogFrames(bodyCh = 'B', shoeCh = 'R') {
+  const quill1 = `...${bodyCh}${bodyCh}${bodyCh}${bodyCh}${bodyCh}...`
+  const quill2 = `..${bodyCh}${bodyCh}${bodyCh}${bodyCh}${bodyCh}${bodyCh}${bodyCh}..`
+  const face1 = `..${bodyCh}WWOO...${bodyCh}.`
+  const belly = `...${bodyCh}SSSS${bodyCh}...`
+  const legs = `...${shoeCh}${shoeCh}..${shoeCh}${shoeCh}...`
+
+  const idle1 = [quill1, quill2, face1, belly, legs, '..WW....WW..']
+  const idle2 = ['............', quill1, quill2, face1, belly, legs, '..WW....WW..']
+  const walk1 = [quill1, quill2, face1, belly, '..WWWW..WWWW']
+  const morph1 = ['.Y..YYYY..Y.', quill1, quill2, face1, belly, legs]
+  const work1 = [quill1 + '..', quill2 + '.C', face1 + 'CC', belly + '..', legs + '..']
+  const finisher1 = [
+    quill1 + '............',
+    quill2 + '.YYCCCCYY...',
+    face1 + 'YCCCCCCCCY..',
+    belly + '..YYCCCCYY..',
+    legs + '............',
+  ]
+  const ko1 = ['...OOOOOO...', quill2, face1, belly]
+
+  return [
+    [idle1, idle2],
+    [walk1, idle1, walk1, idle2],
+    [morph1, idle1],
+    [work1, work1],
+    [finisher1, finisher1],
+    [ko1, idle2],
+  ]
+}
+
+function makeMegaManFrames() {
+  const helm1 = '....BBBBBB....'
+  const helm2 = '...BBCCCCBB...'
+  const face = '..BCSSOOSSBC..'
+  const chest = '...BBCCCCBB...'
+  const buster = '...BBBBBBBB.CC'
+  const legs = '...BB....BB...'
+  const boots = '..CCCC..CCCC..'
+
+  const idle1 = [helm1, helm2, face, chest, '..WWOOOOOOWW..', legs, boots]
+  const idle2 = ['..............', helm1, helm2, face, chest, '..WWOOOOOOWW..', legs, boots]
+  const walk1 = [helm1, helm2, face, chest, '...CCCC..CCCC.']
+  const morph1 = ['.C..YYYYYY..C.', helm1, helm2, face, chest, legs, boots]
+  const work1 = [helm1 + '....', helm2 + '....', face + '....', buster, legs + '....', boots + '....']
+  const finisher1 = [
+    helm1 + '............',
+    helm2 + '..YYYYYY....',
+    face + '.YCCCCCCY...',
+    buster + 'CCCCCCCCCCCC',
+    legs + '..YYYYYY....',
+    boots + '............',
+  ]
+  const ko1 = ['...BBBBBBBB...', helm2, face, chest]
+
+  return [
+    [idle1, idle2],
+    [walk1, idle1, walk1, idle2],
+    [morph1, idle1],
+    [work1, work1],
+    [finisher1, finisher1],
+    [ko1, idle2],
+  ]
+}
+
+function makeDragonFrames() {
+  const horns = '.O.OO....OO.O.'
+  const head = '..OOOOOOOOOO..'
+  const eyes = '..OORRGGGROO..'
+  const wings = 'OO..OOOOOO..OO'
+  const body = '.OOOOOYYOOOOO.'
+  const legs = '..OOOO..OOOO..'
+  const tail = '...OO....OO.Y.'
+
+  const idle1 = [horns, head, eyes, wings, body, legs, tail]
+  const idle2 = ['..............', horns, head, eyes, wings, body, legs, tail]
+  const walk1 = [horns, head, eyes, wings, body, '..OOOOOO..OOOO']
+  const morph1 = ['.Y.YYYYYYYY.Y.', horns, head, eyes, wings, body, legs]
+  const work1 = [horns + '..', head + '..', eyes + 'CC', wings + '..', body + '..', legs + '..']
+  const finisher1 = [
+    horns + '............',
+    head + '..YYYYYY....',
+    eyes + '.YCCCCCCY...',
+    wings + 'YCCCCCCCCCCY',
+    body + '..YYYYYY....',
+    legs + '............',
+  ]
+  const ko1 = ['...OOOOOOOO...', head, eyes, body]
+
+  return [
+    [idle1, idle2],
+    [walk1, idle1, walk1, idle2],
+    [morph1, idle1],
+    [work1, work1],
+    [finisher1, finisher1],
+    [ko1, idle2],
+  ]
+}
+
 function makeVoltBeastFrames() {
   const idle1 = [
     '..OO......OO..',
@@ -815,6 +983,86 @@ export const HERO_CATALOG = [
       O: '#1e1b4b', Y: '#facc15', P: '#ef4444', C: '#67e8f9', X: '#ca8a04',
     },
     strips: makeVoltBeastFrames(),
+  },
+
+  // --- 5. THE SPRITERS RESOURCE TITANS (CROSS-FRANCHISE PILLARS) ---
+  {
+    id: 'super-mario',
+    name: 'Super Mario',
+    team: 'Nintendo Classics',
+    tagline: 'The #1 retro gaming icon from Spriters Resource NES archive — fireball finisher & super mushroom power',
+    themeColor: '#ef4444',
+    bgHex: '#ff00ff',
+    palette: {
+      O: '#18181b', R: '#ef4444', B: '#2563eb', S: '#fcd34d',
+      Y: '#facc15', C: '#f97316', X: '#7f1d1d',
+    },
+    strips: makePlatformerPlumberFrames('R', 'B'),
+  },
+  {
+    id: 'luigi',
+    name: 'Luigi',
+    team: 'Nintendo Classics',
+    tagline: 'Super Mario World green plumber — high fluttering jumps & poltergust spirit hunter',
+    themeColor: '#10b981',
+    bgHex: '#ff00ff',
+    palette: {
+      O: '#18181b', R: '#10b981', B: '#1d4ed8', S: '#fcd34d',
+      Y: '#34d399', C: '#059669', X: '#064e3b',
+    },
+    strips: makePlatformerPlumberFrames('R', 'B'),
+  },
+  {
+    id: 'sonic-speed',
+    name: 'Sonic Speedster',
+    team: 'Sega Genesis Archive',
+    tagline: 'Sega supersonic hedgehog from Spriters Resource Genesis archive — spin-dash finisher & supersonic patrol',
+    themeColor: '#0284c7',
+    bgHex: '#ff00ff',
+    palette: {
+      O: '#0f172a', B: '#0284c7', R: '#dc2626', W: '#f8fafc',
+      S: '#fcd34d', Y: '#38bdf8', C: '#7dd3fc',
+    },
+    strips: makeHedgehogFrames('B', 'R'),
+  },
+  {
+    id: 'tails-flyer',
+    name: 'Tails Flyer',
+    team: 'Sega Genesis Archive',
+    tagline: 'Twin-tailed fox mechanic from Spriters Resource — helicopter flight & workshop inventor',
+    themeColor: '#f59e0b',
+    bgHex: '#ff00ff',
+    palette: {
+      O: '#0f172a', B: '#f59e0b', R: '#dc2626', W: '#f8fafc',
+      S: '#fef08a', Y: '#fbbf24', C: '#fde68a',
+    },
+    strips: makeHedgehogFrames('B', 'R'),
+  },
+  {
+    id: 'mega-man',
+    name: 'Mega Buster',
+    team: 'Capcom Classics',
+    tagline: 'Blue Bomber from Spriters Resource NES Capcom archive — charged plasma beam & weapon copier',
+    themeColor: '#0284c7',
+    bgHex: '#ff00ff',
+    palette: {
+      O: '#0f172a', B: '#1d4ed8', C: '#38bdf8', S: '#fed7aa',
+      W: '#f8fafc', Y: '#facc15',
+    },
+    strips: makeMegaManFrames(),
+  },
+  {
+    id: 'pyro-dragon',
+    name: 'Pyro Dragon',
+    team: 'Elemental Companions',
+    tagline: 'Flame-breathing dragon from Spriters Resource Pokémon GBA archive — seismic toss & flamethrower finisher',
+    themeColor: '#ea580c',
+    bgHex: '#ff00ff',
+    palette: {
+      O: '#1c1917', R: '#ea580c', G: '#10b981', Y: '#fde047',
+      C: '#fdba74',
+    },
+    strips: makeDragonFrames(),
   },
 ]
 

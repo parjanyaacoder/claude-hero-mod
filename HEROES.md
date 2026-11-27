@@ -1,10 +1,25 @@
 # claude-hero-mod — Heroes Roster
 
-The companion character catalog — 21 built-in heroes covering the entire Mighty Morphin / Zyuranger squad, iconic Spriters Resource Super Sentai customs (highlighting **Deka Red Asset #577612**), Armored Avengers, and elemental mascots. Plus unlimited user-imported custom sprite sheets.
+The companion character catalog — 27 built-in heroes representing the major pillars of [The Spriters Resource](https://www.spriters-resource.com/) (Nintendo, Sega, Capcom, Pokémon, Marvel Avengers, and Super Sentai/Power Rangers), plus universal on-demand import for any sheet across the entire 323,000+ asset archive.
 
 ---
 
-## 1. The Mighty Morphin / Zyuranger Squad
+## 1. The Spriters Resource Gaming Titans
+
+From the top-ranked console sections of [The Spriters Resource](https://www.spriters-resource.com/):
+
+| ID | Name | Franchise & Platform | Signature Gear & Finisher | Default Role |
+|---|---|---|---|---|
+| `super-mario` | **Super Mario** | *Super Mario Bros.* (NES) | Fireball launch, mushroom level-up, iconic red cap | Platformer Ace / Flagship |
+| `luigi` | **Luigi** | *Super Mario World* (SNES) | Flutter jump, green cap, Poltergust spirit hunter | High-jump Explorer |
+| `sonic-speed` | **Sonic Speedster** | *Sonic the Hedgehog* (Sega Genesis) | Supersonic spin-dash finisher, red sneakers, blue quills | Speed Optimizer |
+| `tails-flyer` | **Tails Flyer** | *Sonic the Hedgehog 2* (Sega Genesis) | Twin-tail propeller flight, workshop wrench | Tool Mechanic |
+| `mega-man` | **Mega Buster** | *Mega Man* (Capcom NES) | Charged plasma Mega Buster beam, blue robot armor | Code Refactorer |
+| `pyro-dragon` | **Pyro Dragon** | *Pokémon FireRed* (Game Boy Advance) | Seismic toss, flame wings, fiery breath finisher | Heavy Build Buster |
+
+---
+
+## 2. The Mighty Morphin / Zyuranger Squad
 
 | ID | Name | Role / Specialty | Signature Aesthetic | Default Specialist Event |
 |---|---|---|---|---|
