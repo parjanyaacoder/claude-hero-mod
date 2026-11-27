@@ -14,6 +14,7 @@ import { renderAnsiStrip } from '../src/engine/renderer.mjs'
 
 const STATE_DIR = join(homedir(), '.claude')
 const STATE_PATH = join(STATE_DIR, '.claude_heroes_state.json')
+const CONFIG_PATH = join(STATE_DIR, 'claude_hero_events.json')
 
 const modeOrEvent = process.argv[2] || 'status'
 
@@ -21,6 +22,11 @@ let state = createCompanionState('crimson-ranger', 36)
 try {
   if (existsSync(STATE_PATH)) {
     state = { ...state, ...JSON.parse(readFileSync(STATE_PATH, 'utf8')) }
+  }
+  if (existsSync(CONFIG_PATH)) {
+    const customConfig = JSON.parse(readFileSync(CONFIG_PATH, 'utf8'))
+    state.eventMap = customConfig.eventMap || customConfig
+    if (customConfig.baseHeroId) state.baseHeroId = customConfig.baseHeroId
   }
 } catch {}
 

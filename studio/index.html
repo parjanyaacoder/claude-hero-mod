@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Claude Hero Mod — Sprite Sheet Studio & Prompt Simulator</title>
+  <title>Claude Hero Mod — Companion Roster &amp; Event Configurator</title>
   <style>
     :root {
       --bg: #090d16;
@@ -15,980 +15,1396 @@
       --accent: #ef4444;
       --cyan: #38bdf8;
       --green: #10b981;
+      --purple: #a855f7;
+      --amber: #f59e0b;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #131c31 0%, var(--bg) 65%);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #152038 0%, var(--bg) 65%);
       color: var(--text);
       min-height: 100vh;
+      line-height: 1.5;
     }
     header {
-      padding: 20px 28px;
+      padding: 24px 32px 18px 32px;
       border-bottom: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
     }
-    header h1 {
-      margin: 0;
-      font-size: 1.25rem;
+    .brand {
       display: flex;
       align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #ef4444, #f59e0b);
+      border-radius: 12px;
+      padding: 6px 10px;
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.35);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+    .brand p {
+      margin: 2px 0 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
       gap: 10px;
+      align-items: center;
     }
     .badge {
       font-size: 0.72rem;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15);
+      background: rgba(56, 189, 248, 0.12);
       color: var(--cyan);
       border: 1px solid rgba(56, 189, 248, 0.35);
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    main {
-      max-width: 1360px;
+    a.btn-link, button.btn-link {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    a.btn-link:hover, button.btn-link:hover {
+      background: #1e293b;
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .hero-banner {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.8) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 32px;
+    }
+    .hero-banner-inner {
+      max-width: 1400px;
       margin: 0 auto;
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 24px;
     }
-    @media (max-width: 1024px) {
+    .hero-banner h2 {
+      margin: 0 0 6px 0;
+      font-size: 1.15rem;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-banner p {
+      margin: 0 0 16px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      max-width: 900px;
+    }
+    .preset-themes-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .preset-theme-btn {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .preset-theme-btn:hover {
+      border-color: var(--cyan);
+      background: #1e293b;
+      transform: translateY(-1px);
+    }
+    .preset-theme-btn.active {
+      border-color: var(--accent);
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+    }
+
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+    }
+    @media (max-width: 1100px) {
       main { grid-template-columns: 1fr; }
     }
+
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
     }
-    .card h2 {
-      margin: 0 0 6px 0;
-      font-size: 1.05rem;
-    }
-    .sub {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin: 0 0 16px 0;
-    }
-    .dropzone {
-      border: 2px dashed #3b4f75;
-      background: rgba(23, 32, 51, 0.65);
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-      margin-bottom: 14px;
-    }
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.08);
-    }
-    .preset-row {
+    .card-title {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 12px;
+    }
+    .card-title h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
     }
-    button {
-      background: var(--panel-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.14s;
-    }
-    button:hover {
-      border-color: var(--cyan);
-      transform: translateY(-1px);
-    }
-    button.primary {
-      background: linear-gradient(135deg, #ef4444, #dc2626);
-      border-color: #f87171;
-      color: white;
-    }
-    button.success {
-      background: linear-gradient(135deg, #059669, #10b981);
-      border-color: #34d399;
-      color: white;
-    }
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    label {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+    .card-title .subtext {
       font-size: 0.78rem;
       color: var(--muted);
     }
-    input[type="text"], input[type="number"], select {
-      background: #0b1120;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 9px;
-      border-radius: 7px;
-      font-size: 0.84rem;
-    }
-    .sheet-viewport {
-      background: repeating-conic-gradient(#162032 0% 25%, #0f172a 0% 50%) 50% / 16px 16px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: auto;
-      max-height: 360px;
-      padding: 12px;
-      text-align: center;
-    }
-    canvas {
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
-    }
-    #sheetCanvas {
-      cursor: crosshair;
-      max-width: 100%;
-    }
-    .strips-list {
+
+    /* Event Configurator Matrix */
+    .events-grid {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 280px;
-      overflow-y: auto;
-      margin-top: 14px;
     }
-    .strip-item {
+    .event-row {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 14px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .event-row:hover {
+      border-color: #3b4f75;
+      background: #0d1322;
+    }
+    .event-info {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      padding: 8px 12px;
-      border-radius: 9px;
-      background: var(--panel-alt);
-      border: 1px solid var(--border);
     }
-    .strip-frames {
+    .event-badge-icon {
+      font-size: 1.35rem;
+      width: 40px;
+      height: 40px;
       display: flex;
-      gap: 6px;
       align-items: center;
-      overflow-x: auto;
+      justify-content: center;
+      background: #172033;
+      border-radius: 10px;
+      border: 1px solid #26334d;
+      flex-shrink: 0;
     }
-    .terminal-box {
-      background: #070a12;
-      border: 1px solid #28354f;
+    .event-details strong {
+      display: block;
+      color: #f8fafc;
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+    }
+    .event-details span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.74rem;
+      line-height: 1.3;
+    }
+    .event-select-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #111827;
+      border: 1px solid #26334d;
+      border-radius: 8px;
+      padding: 5px 8px;
+    }
+    .event-select-wrapper select {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .event-select-wrapper select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .mini-sprite-preview {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      image-rendering: pixelated;
+    }
+
+    /* Terminal Simulator */
+    .terminal-window {
+      background: #050811;
+      border: 1px solid #1e293b;
       border-radius: 12px;
       overflow: hidden;
-      font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
-      margin-bottom: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      margin-bottom: 18px;
     }
-    .term-header {
-      background: #111827;
+    .terminal-header {
+      background: #0d1322;
       padding: 8px 14px;
-      border-bottom: 1px solid #1f293d;
+      border-bottom: 1px solid #1e293b;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 10px;
       font-size: 0.76rem;
       color: var(--muted);
     }
-    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-    .term-transcript {
-      padding: 14px 16px;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      min-height: 82px;
-      border-bottom: 1px solid #192236;
-    }
-    .above-prompt-band {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.4), rgba(30, 41, 59, 0.55));
-      padding: 10px 16px 8px 16px;
-      border-bottom: 1px solid #26334d;
-    }
-    .band-stage {
-      position: relative;
-      height: 74px;
+    .terminal-dots {
       display: flex;
-      align-items: flex-end;
+      gap: 6px;
     }
-    .band-hud {
+    .terminal-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .terminal-dots .red { background: #ef4444; }
+    .terminal-dots .yellow { background: #f59e0b; }
+    .terminal-dots .green { background: #10b981; }
+
+    .terminal-body {
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .terminal-session-info {
+      color: var(--cyan);
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+    }
+    .terminal-band-canvas-container {
+      background: #080d1a;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    canvas#abovePromptCanvas {
+      width: 100%;
+      height: 52px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      display: block;
+    }
+    .terminal-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .hud-hero {
+      font-weight: 700;
+      color: #f87171;
+    }
+    .hud-level {
+      color: var(--cyan);
+    }
+    .hud-bubble {
+      color: #fef08a;
+      font-style: italic;
+    }
+    .terminal-prompt-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .terminal-prompt-line strong {
+      color: #38bdf8;
+    }
+
+    /* Event Testing Bar */
+    .event-test-bench {
+      margin-bottom: 20px;
+    }
+    .event-test-bench h4 {
+      margin: 0 0 8px 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .test-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+    }
+    .test-btn {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .test-btn:hover {
+      background: #1e293b;
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+    .test-btn.finisher {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+    .test-btn.finisher:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    /* Export & Actions */
+    .export-box {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .action-btn-primary {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border: none;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: filter 0.15s ease;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+    }
+    .action-btn-primary:hover {
+      filter: brightness(1.1);
+    }
+    .action-btn-secondary {
+      background: #172033;
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .action-btn-secondary:hover {
+      background: #1e293b;
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .cli-copy-box {
+      background: #050811;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: #38bdf8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cli-copy-box button {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .cli-copy-box button:hover {
+      background: var(--cyan);
+      color: #000;
+    }
+
+    /* Hero Multiverse Gallery */
+    .roster-section {
+      max-width: 1400px;
+      margin: 0 auto 40px auto;
+      padding: 0 32px;
+    }
+    .roster-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .roster-header h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .roster-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill:hover, .filter-pill.active {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: var(--cyan);
+    }
+    .roster-search-input {
+      background: #0b1120;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      min-width: 240px;
+      outline: none;
+    }
+    .roster-search-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .hero-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .hero-card:hover {
+      border-color: #3b4f75;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .hero-card-header {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 0.76rem;
-      margin-top: 6px;
-      flex-wrap: wrap;
     }
-    .term-input {
-      padding: 11px 16px;
-      color: #e2e8f0;
-      font-size: 0.84rem;
+    .hero-avatar-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      image-rendering: pixelated;
     }
-    .event-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
+    .hero-avatar-box canvas {
+      width: 38px;
+      height: 38px;
+      image-rendering: pixelated;
     }
-    .status-toast {
-      margin-top: 12px;
-      font-size: 0.83rem;
-      padding: 10px 12px;
-      border-radius: 8px;
-      display: none;
-    }
-    .status-toast.show {
+    .hero-card-info strong {
       display: block;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
+      color: #f8fafc;
+      font-size: 0.92rem;
+      margin-bottom: 2px;
+    }
+    .hero-card-info .hero-team {
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: block;
+    }
+    .hero-card-tagline {
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+      flex: 1;
+    }
+    .hero-assigned-badge {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-weight: 600;
+      align-self: flex-start;
+    }
+    .hero-card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .hero-card-actions select {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Collapsible Importer Drawer */
+    .importer-drawer {
+      max-width: 1400px;
+      margin: 0 auto 60px auto;
+      padding: 0 32px;
+    }
+    .importer-drawer details {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .importer-drawer summary {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .importer-drawer summary:hover {
+      color: #f8fafc;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #10b981;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.2s ease;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
 <body>
+
+  <!-- Top Sticky Navigation -->
   <header>
-    <h1>
-      <span>🦸 Claude Hero Mod — Sprite Studio</span>
-      <span class="badge">MVP Pipeline + Live AbovePrompt Simulator</span>
-    </h1>
-    <div style="font-size: 0.82rem; color: var(--muted);">
-      Drop any <strong>Spriters Resource</strong> PNG sheet → Auto-slice islands → Preview &amp; Install
+    <div class="brand">
+      <div class="brand-icon">🦸</div>
+      <div>
+        <h1>Claude Hero Mod — Companion Portal</h1>
+        <p>Choose pixel companions from The Spriters Resource for every Claude Code developer event</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="badge">🎮 31+ Heroes &amp; Villains</span>
+      <span class="badge">⚡ AbovePrompt Mod v2.1+</span>
+      <a class="btn-link" href="https://github.com/parjanyaacoder/claude-hero-mod" target="_blank">
+        <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+        GitHub
+      </a>
     </div>
   </header>
 
+  <!-- Preset Squad Themes Banner -->
+  <section class="hero-banner">
+    <div class="hero-banner-inner">
+      <h2>✨ 1-Click Squad Themes</h2>
+      <p>In Claude Code, companions react dynamically as you work. Click any theme below to instantly configure your whole team across all developer events, or customize each event manually:</p>
+      <div class="preset-themes-bar">
+        <button type="button" class="preset-theme-btn active" data-theme="sentai">🚨 Super Sentai All-Stars</button>
+        <button type="button" class="preset-theme-btn" data-theme="rangers">🦖 Mighty Morphin Power Rangers</button>
+        <button type="button" class="preset-theme-btn" data-theme="retro">🍄 90s Retro Legends (Mario &amp; Sonic)</button>
+        <button type="button" class="preset-theme-btn" data-theme="villains">🦹 Villains Syndicate (Lord Zedd &amp; Rita)</button>
+        <button type="button" class="preset-theme-btn" data-theme="avengers">🛡️ Avengers Assemble</button>
+        <button type="button" class="preset-theme-btn" data-theme="pokemon">🔥 Pokémon Champions</button>
+        <button type="button" class="preset-theme-btn" data-theme="random">🎲 Surprise Random Mix</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Work Area: Event Configurator & Terminal Simulator -->
   <main>
-    <!-- LEFT: Sprite Sheet Compiler Studio -->
-    <section class="card">
-      <h2>1. Sprite Sheet Auto-Slicer &amp; Foot-Baseline Normalizer</h2>
-      <p class="sub">
-        Automatically removes chroma-key backgrounds, filters palette swatches &amp; banners, detects 2D sprite islands, and locks foot baselines. Click anywhere on the canvas to add an extra chroma-key color!
-      </p>
 
-      <!-- 🌐 Universal Spriters Resource URL Importer -->
-      <div style="background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px; padding: 12px; margin-bottom: 14px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 8px;">
-          <strong style="color:#38bdf8; font-size:0.86rem;">🌐 Import Any Character from The Spriters Resource</strong>
-          <span style="font-size:0.74rem; color:var(--muted);">323,000+ assets across 118 systems</span>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <input id="spritersUrlInput" type="text" placeholder="Paste any https://www.spriters-resource.com/... asset URL (e.g. /nes/supermariobros/asset/52569/ or ID)" style="flex:1; background:#0b1120; border:1px solid #334155; color:#f8fafc; padding:8px 10px; border-radius:7px; font-size:0.82rem;" />
-          <button id="spritersFetchBtn" type="button" class="primary" style="white-space:nowrap; padding:8px 14px;">⚡ Fetch &amp; Auto-Slice</button>
-        </div>
-        <div id="spritersFeedback" style="font-size:0.78rem; margin-top:7px; display:none;"></div>
+    <!-- LEFT COLUMN: Event-to-Companion Mapping Station -->
+    <div class="card">
+      <div class="card-title">
+        <h3>🎯 Claude Code Event Assignments</h3>
+        <span class="subtext">Select which companion responds to each action</span>
       </div>
 
-      <!-- 📚 Full Spriters Resource Archive Browser (66 Assets across 36 Series) -->
-      <details open style="background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px;">
-        <summary style="cursor:pointer; font-weight:700; font-size:0.84rem; color:#f8fafc; display:flex; align-items:center; justify-content:space-between;">
-          <span>📚 Complete Spriters Resource Catalog (All 66 Assets across 36 Series)</span>
-          <span style="font-size:0.74rem; color:#38bdf8;">66 assets found ▾</span>
-        </summary>
-        <div style="margin-top:10px;">
-          <div style="display:flex; gap:8px; margin-bottom:8px;">
-            <input id="catalogSearchInput" type="text" placeholder="Search 66 assets: e.g. Deka, 577612, Zedd, Rita, Gao, Gokai..." style="flex:1; background:#0b1120; border:1px solid #334155; color:#f8fafc; padding:6px 10px; border-radius:6px; font-size:0.8rem;" />
-            <select id="catalogFilterCategory" style="background:#0b1120; border:1px solid #334155; color:#f8fafc; border-radius:6px; font-size:0.8rem;">
-              <option value="all">All Categories (66)</option>
-              <option value="hero">Heroes / Rangers</option>
-              <option value="villain">Villains</option>
-              <option value="zord">Zords &amp; Megazords</option>
-            </select>
+      <div id="eventsContainer" class="events-grid">
+        <!-- Rendered via JavaScript for all 9 canonical events -->
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: AbovePrompt Terminal Simulator & Event Test Bench -->
+    <div style="display:flex; flex-direction:column; gap:20px;">
+
+      <!-- Live Terminal Simulator -->
+      <div class="card">
+        <div class="card-title">
+          <h3>💻 Live AbovePrompt Simulator</h3>
+          <span class="subtext">How your companions look inside Claude Code</span>
+        </div>
+
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="red"></span>
+              <span class="yellow"></span>
+              <span class="green"></span>
+            </div>
+            <span>claude — AbovePrompt Companion Band</span>
           </div>
-          <div id="catalogListContainer" style="max-height: 200px; overflow-y:auto; display:flex; flex-direction:column; gap:4px; font-size:0.78rem;"></div>
-        </div>
-      </details>
 
-      <div id="dropzone" class="dropzone">
-        <strong>📂 Or drag &amp; drop any PNG sprite sheet here</strong> (from Spriters Resource, DeviantArt, etc.) or <u>click to browse</u>
-        <input id="fileInput" type="file" accept="image/png,image/gif,image/webp" style="display:none" />
-      </div>
+          <div class="terminal-body">
+            <div>
+              <div class="terminal-session-info">● Claude Code v2.1+ active session · Event dispatcher linked</div>
+              <div style="color:var(--muted); font-size:0.75rem;">Watching workspace files, tool calls, and background subagents...</div>
+            </div>
 
-      <div class="preset-row" style="flex-direction:column; align-items:flex-start; gap:8px;">
-        <div style="font-size:0.78rem; color:var(--muted); font-weight:600;">🍄 Nintendo Classics (Spriters Resource Top Archive):</div>
-        <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button type="button" data-preset="super-mario">🍄 Super Mario (NES)</button>
-          <button type="button" data-preset="luigi">🟢 Luigi (SNES)</button>
-        </div>
+            <!-- Companion Band Canvas -->
+            <div class="terminal-band-canvas-container">
+              <canvas id="abovePromptCanvas" width="480" height="52"></canvas>
+              <div class="terminal-hud">
+                <span id="hudName" class="hud-hero">⚡ Crimson Ranger</span>
+                <span id="hudLevel" class="hud-level">Lv.1 [░░░░░░░░]</span>
+                <span id="hudBubble" class="hud-bubble">⚡ Ready for orders</span>
+              </div>
+            </div>
 
-        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-top:4px;">🦔 Sega Genesis &amp; Capcom Classics:</div>
-        <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button type="button" data-preset="sonic-speed">🦔 Sonic Speedster</button>
-          <button type="button" data-preset="tails-flyer">🦊 Tails Flyer</button>
-          <button type="button" data-preset="mega-man">🤖 Mega Buster (Capcom)</button>
-        </div>
-
-        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-top:4px;">🔥 Pokémon Companions:</div>
-        <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button type="button" data-preset="volt-beast">⚡ Volt Striker</button>
-          <button type="button" data-preset="pyro-dragon">🔥 Pyro Dragon</button>
-        </div>
-
-        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-top:4px;">🦖 Mighty Morphin / Zyuranger Squad:</div>
-        <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button type="button" data-preset="crimson-ranger">🔴 Crimson Ranger</button>
-          <button type="button" data-preset="emerald-ranger">🟢 Dragon Ranger</button>
-          <button type="button" data-preset="cobalt-ranger">🔵 Cobalt Ranger</button>
-          <button type="button" data-preset="amber-ranger">🟡 Amber Ranger</button>
-          <button type="button" data-preset="rose-ranger">🌸 Rose Ranger</button>
-          <button type="button" data-preset="shadow-ranger">⚫ Shadow Ranger</button>
-          <button type="button" data-preset="astral-ranger">⚪ Astral Ranger</button>
-        </div>
-
-        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-top:4px;">🚨 Spriters Resource Sentai Customs (incl. Asset #577612):</div>
-        <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button type="button" data-preset="deka-red" style="border-color:#ef4444;">🚨 Deka Red (#577612)</button>
-          <button type="button" data-preset="deka-blue">🎯 Deka Blue</button>
-          <button type="button" data-preset="gokai-red">🏴‍☠️ Gokai Red</button>
-          <button type="button" data-preset="shinken-red">⚔️ Shinken Red</button>
-          <button type="button" data-preset="akaranger">🦅 Akaranger (1975)</button>
-          <button type="button" data-preset="bun-red">🏎️ Bun Red</button>
-          <button type="button" data-preset="ginga-red">🦁 Ginga Red</button>
-          <button type="button" data-preset="zyuoh-eagle">🦅 Zyuoh Eagle</button>
-          <button type="button" data-preset="lupin-red">🎩 Lupin Red</button>
-        </div>
-
-        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-top:4px;">🦹 Spriters Resource Villains &amp; Megazords:</div>
-        <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button type="button" data-preset="lord-zedd" style="border-color:#ef4444;">🦹 Lord Zedd (#577096)</button>
-          <button type="button" data-preset="rita-repulsa" style="border-color:#10b981;">🧙 Rita Repulsa (#577106)</button>
-          <button type="button" data-preset="ivan-ooze" style="border-color:#a855f7;">🟣 Ivan Ooze (#577088)</button>
-          <button type="button" data-preset="tyrannosaurus-dinozord" style="border-color:#f59e0b;">🦖 Tyrannosaurus Dinozord (#597278)</button>
-        </div>
-
-        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-top:4px;">🛡️ Armored Avengers:</div>
-        <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button type="button" data-preset="iron-vanguard">🤖 Iron Vanguard</button>
-          <button type="button" data-preset="star-sentinel">🛡️ Star Sentinel</button>
-          <button type="button" data-preset="thunder-god">⚡ Thunder God</button>
-          <button type="button" data-preset="arachnid-hero">🕷️ Arachnid Hero</button>
-        </div>
-      </div>
-
-      <div class="controls-grid">
-        <label>
-          Hero ID Slug
-          <input id="heroIdInput" type="text" value="crimson-ranger" />
-        </label>
-        <label>
-          Display Name
-          <input id="heroNameInput" type="text" value="Crimson Ranger" />
-        </label>
-        <label>
-          Chroma Tolerance (<span id="tolVal">12</span>)
-          <input id="toleranceInput" type="range" min="1" max="48" value="12" />
-        </label>
-        <label>
-          Island Dilation (<span id="dilVal">2</span>px)
-          <input id="dilationInput" type="range" min="0" max="6" value="2" />
-        </label>
-      </div>
-
-      <div class="sheet-viewport">
-        <canvas id="sheetCanvas"></canvas>
-      </div>
-      <div id="sheetStats" style="font-size:0.78rem; color:var(--muted); margin-top:8px;"></div>
-
-      <h2 style="margin-top:18px;">2. Detected Animation Strips → Claude State Mapping</h2>
-      <div id="stateSelectors" class="controls-grid" style="margin-top:10px;"></div>
-      <div id="stripsContainer" class="strips-list"></div>
-    </section>
-
-    <!-- RIGHT: Live Claude Code Prompt Band Simulator & Installer -->
-    <section class="card">
-      <h2>3. Live Claude Code <code>AbovePrompt</code> Band Simulator</h2>
-      <p class="sub">
-        Click simulated Claude Code events below to watch your sliced character patrol, morph, summon subagent squadmates, and fire finishers right above the prompt.
-      </p>
-
-      <div class="event-buttons">
-        <button type="button" data-evt="session_start">⚡ Session Start (Morph!)</button>
-        <button type="button" data-evt="file_read">🔍 Read File</button>
-        <button type="button" data-evt="file_edit">✏️ Edit Code</button>
-        <button type="button" data-evt="subagent_spawn">🦸 Spawn Subagent Squad!</button>
-        <button type="button" data-evt="permission_request">🛡️ Permission Prompt</button>
-        <button type="button" data-evt="git_commit" class="primary">💥 Git Commit Finisher!</button>
-        <button type="button" data-evt="error">💫 Tool Error / Oops</button>
-        <button type="button" id="clearSquadBtn">✨ Clear Squad</button>
-      </div>
-
-      <div class="terminal-box">
-        <div class="term-header">
-          <span class="dot" style="background:#ef4444"></span>
-          <span class="dot" style="background:#f59e0b"></span>
-          <span class="dot" style="background:#10b981"></span>
-          <span style="margin-left:6px;">claude — Ghostty / Claude Desktop (AbovePrompt Band)</span>
-        </div>
-        <div id="termTranscript" class="term-transcript">
-          <div style="color:#38bdf8;">⏺ Claude Code v2.1+ session initialized</div>
-          <div id="termLogLine" style="color:#94a3b8; margin-top:6px;">Watching workspace tools &amp; subagents...</div>
-        </div>
-        <div class="above-prompt-band">
-          <div class="band-stage">
-            <canvas id="bandCanvas" width="560" height="72"></canvas>
-          </div>
-          <div class="band-hud">
-            <strong id="hudName" style="color:#ef4444;">⚡ Crimson Ranger</strong>
-            <span id="hudLevel" style="color:#facc15;">Lv.1 [██░░░░░░]</span>
-            <span id="hudState" style="color:#94a3b8;">(IDLE)</span>
-            <span id="hudBubble" style="color:#f8fafc;">💬 Ready for orders</span>
-            <span id="hudSquad" style="color:#38bdf8;"></span>
+            <div class="terminal-prompt-line">
+              <strong>&gt;</strong>
+              <span>Waiting for prompt / tool execution...</span>
+            </div>
           </div>
         </div>
-        <div class="term-input">
-          <span style="color:#38bdf8; font-weight:700;">❯</span>
-          <span style="color:#64748b;">/hero crimson-ranger</span>
+
+        <!-- Interactive Event Test Buttons -->
+        <div class="event-test-bench">
+          <h4>Test Live Event Reactions (Click to trigger):</h4>
+          <div class="test-buttons-grid">
+            <button type="button" class="test-btn" data-test-evt="session_start">⚡ Session Start</button>
+            <button type="button" class="test-btn" data-test-evt="reasoning">💭 Thinking</button>
+            <button type="button" class="test-btn" data-test-evt="file_edit">✏️ Edit Code</button>
+            <button type="button" class="test-btn" data-test-evt="terminal_command">&gt;_ Run Bash</button>
+            <button type="button" class="test-btn" data-test-evt="permission_request">🛡️ Permission</button>
+            <button type="button" class="test-btn" data-test-evt="subagent_spawn">🦸 Squadmate</button>
+            <button type="button" class="test-btn" data-test-evt="error">⚠️ Tool Error</button>
+            <button type="button" class="test-btn finisher" data-test-evt="git_commit">💥 Commit Finisher!</button>
+          </div>
         </div>
+
+        <!-- Export & Save Actions -->
+        <div class="export-box">
+          <button id="saveLocalBtn" class="action-btn-primary">
+            ⚡ Apply Team to Local Claude Code
+          </button>
+          <button id="downloadConfigBtn" class="action-btn-secondary">
+            ⬇️ Download companion-events.json
+          </button>
+          
+          <div style="font-size:0.74rem; color:var(--muted); margin-top:4px;">Install in Claude Code via terminal:</div>
+          <div class="cli-copy-box">
+            <code>claude plugin marketplace add parjanyaacoder/claude-hero-mod</code>
+            <button type="button" id="copyCmdBtn">Copy</button>
+          </div>
+        </div>
+
       </div>
 
-      <h2>4. One-Click Export / Install into Claude Code</h2>
-      <p class="sub">
-        Installs compiled PNGs, Desktop SVGs, and Unicode half-block frames directly to <code>~/.claude-heroes/packs/&lt;id&gt;</code> so <code>/hero &lt;id&gt;</code> works immediately.
-      </p>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button id="installBtn" type="button" class="success">🚀 Install Pack to ~/.claude-heroes/packs</button>
-        <button id="downloadManifestBtn" type="button">⬇️ Download .hero JSON Bundle</button>
-      </div>
-      <div id="installToast" class="status-toast"></div>
-    </section>
+    </div>
+
   </main>
 
+  <!-- BOTTOM: Full Hero Multiverse Gallery -->
+  <section class="roster-section">
+    <div class="roster-header">
+      <div>
+        <h3>📚 Spriters Multiverse Gallery (All 31 Characters)</h3>
+        <span style="font-size:0.8rem; color:var(--muted);">Click any hero to inspect, or use the dropdown to assign them directly to an event:</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <input id="gallerySearchInput" type="text" class="roster-search-input" placeholder="Search 31 heroes: Deka, Zedd, Mario, Sonic, 577612..." />
+        <div class="roster-filters">
+          <button type="button" class="filter-pill active" data-filter="all">All (31)</button>
+          <button type="button" class="filter-pill" data-filter="sentai">Super Sentai</button>
+          <button type="button" class="filter-pill" data-filter="rangers">Power Rangers</button>
+          <button type="button" class="filter-pill" data-filter="nintendo">Nintendo</button>
+          <button type="button" class="filter-pill" data-filter="sega_capcom">Sega &amp; Capcom</button>
+          <button type="button" class="filter-pill" data-filter="pokemon">Pokémon</button>
+          <button type="button" class="filter-pill" data-filter="villains">Villains &amp; Zords</button>
+          <button type="button" class="filter-pill" data-filter="avengers">Avengers</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="galleryGrid" class="roster-grid">
+      <!-- Generated via JavaScript -->
+    </div>
+  </section>
+
+  <!-- Advanced Importer Drawer -->
+  <section class="importer-drawer">
+    <details>
+      <summary>
+        <span>🛠️ Advanced: Import Custom Sprite Sheets from The Spriters Resource</span>
+        <span style="font-size:0.76rem; color:var(--cyan);">Add more sprites ▾</span>
+      </summary>
+      <div style="margin-top:14px; font-size:0.82rem; color:var(--muted);">
+        <p>Want to add your own custom sprite sheet beyond the 31 built-in heroes? Drop a PNG sprite sheet into the studio or download sheets directly from <a href="https://www.spriters-resource.com/" target="_blank" style="color:var(--cyan);">The Spriters Resource</a>.</p>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <input id="customSheetInput" type="file" accept="image/png" style="font-size:0.8rem;" />
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <div id="toast" class="toast">Event mapping saved!</div>
+
+  <!-- SCRIPT LOGIC -->
   <script type="module">
-    import {
-      removeBackground,
-      detectSpriteIslands,
-      clusterIntoStrips,
-      extractNormalizedFrame,
-      autoAssignCanonicalStates,
-      rgbToHex,
-    } from '../src/compiler/slicer.mjs'
     import {
       createCompanionState,
       dispatchCompanionEvent,
-      completeSubagentSquadmate,
       stepCompanionTick,
       xpForNextLevel,
     } from '../src/engine/state-machine.mjs'
 
-    const CANONICAL_STATES = ['idle', 'walk', 'morph', 'think', 'work', 'finisher', 'guard', 'ko']
-
-    let rawImageData = null
-    let extraBgColors = []
-    let currentStrips = []
-    let currentCleanRgba = null
-    let stateMapping = {}
-    let normalizedCache = {}
-    let canvasSize = { w: 28, h: 24 }
-
-    const simState = createCompanionState('crimson-ranger', 36)
-
-    const sheetCanvas = document.getElementById('sheetCanvas')
-    const sheetCtx = sheetCanvas.getContext('2d')
-    const bandCanvas = document.getElementById('bandCanvas')
-    const bandCtx = bandCanvas.getContext('2d')
-
-    async function loadFromImageElement(img, slugHint, displayHint) {
-      const off = document.createElement('canvas')
-      off.width = img.naturalWidth
-      off.height = img.naturalHeight
-      const octx = off.getContext('2d')
-      octx.drawImage(img, 0, 0)
-      rawImageData = octx.getImageData(0, 0, off.width, off.height)
-      extraBgColors = []
-      if (slugHint) document.getElementById('heroIdInput').value = slugHint
-      if (displayHint) document.getElementById('heroNameInput').value = displayHint
-      reprocessSheet()
-    }
-
-    function reprocessSheet() {
-      if (!rawImageData) return
-      const tolerance = Number(document.getElementById('toleranceInput').value)
-      const dilation = Number(document.getElementById('dilationInput').value)
-      document.getElementById('tolVal').textContent = tolerance
-      document.getElementById('dilVal').textContent = dilation
-
-      const { width, height, data } = rawImageData
-      const bgRes = removeBackground(width, height, data, {
-        tolerance,
-        bgColors: extraBgColors,
-      })
-      currentCleanRgba = bgRes.data
-
-      const islands = detectSpriteIslands(width, height, currentCleanRgba, { dilation })
-      currentStrips = clusterIntoStrips(islands)
-      stateMapping = autoAssignCanonicalStates(currentStrips)
-
-      if (islands.length > 0) {
-        const maxW = Math.max(...islands.map(b => b.w))
-        const maxH = Math.max(...islands.map(b => b.h))
-        canvasSize = {
-          w: Math.min(64, Math.max(20, maxW + 4)),
-          h: Math.min(56, Math.max(20, maxH + 4)),
-        }
-      }
-
-      // Render cleaned sheet + bounding boxes at 2x zoom
-      const zoom = width < 260 ? 2 : 1
-      sheetCanvas.width = width * zoom
-      sheetCanvas.height = height * zoom
-      const tmp = document.createElement('canvas')
-      tmp.width = width
-      tmp.height = height
-      tmp.getContext('2d').putImageData(
-        new ImageData(new Uint8ClampedArray(currentCleanRgba), width, height),
-        0,
-        0
-      )
-      sheetCtx.imageSmoothingEnabled = false
-      sheetCtx.clearRect(0, 0, sheetCanvas.width, sheetCanvas.height)
-      sheetCtx.drawImage(tmp, 0, 0, sheetCanvas.width, sheetCanvas.height)
-
-      const stripColors = ['#38bdf8', '#10b981', '#f59e0b', '#ec4899', '#a855f7', '#ef4444']
-      currentStrips.forEach((st, idx) => {
-        sheetCtx.strokeStyle = stripColors[idx % stripColors.length]
-        sheetCtx.lineWidth = 1
-        for (const box of st.frames) {
-          sheetCtx.strokeRect(box.x * zoom, box.y * zoom, box.w * zoom, box.h * zoom)
-        }
-      })
-
-      document.getElementById('sheetStats').textContent =
-        `Sheet: ${width}×${height}px | Removed BG: ${bgRes.detectedBgHex.join(', ') || 'alpha'} | Detected ${islands.length} sprites in ${currentStrips.length} animation strips | Normalized Canvas: ${canvasSize.w}×${canvasSize.h}px`
-
-      rebuildStateSelectors()
-      rebuildNormalizedCache()
-      renderStripsList()
-    }
-
-    function rebuildStateSelectors() {
-      const container = document.getElementById('stateSelectors')
-      container.innerHTML = ''
-      for (const stName of CANONICAL_STATES) {
-        const lbl = document.createElement('label')
-        lbl.textContent = `State: ${stName}`
-        const sel = document.createElement('select')
-        currentStrips.forEach(s => {
-          const opt = document.createElement('option')
-          opt.value = s.stripId
-          opt.textContent = `${s.stripId} (${s.frameCount}f)`
-          if (stateMapping[stName] === s.stripId) opt.selected = true
-          sel.appendChild(opt)
-        })
-        sel.addEventListener('change', () => {
-          stateMapping[stName] = sel.value
-          rebuildNormalizedCache()
-        })
-        lbl.appendChild(sel)
-        container.appendChild(lbl)
-      }
-    }
-
-    function makeFrameCanvas(rgba, w, h, scale = 2) {
-      const base = document.createElement('canvas')
-      base.width = w
-      base.height = h
-      base.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(rgba), w, h), 0, 0)
-      const scaled = document.createElement('canvas')
-      scaled.width = w * scale
-      scaled.height = h * scale
-      const sctx = scaled.getContext('2d')
-      sctx.imageSmoothingEnabled = false
-      sctx.drawImage(base, 0, 0, scaled.width, scaled.height)
-      return scaled
-    }
-
-    function rebuildNormalizedCache() {
-      normalizedCache = {}
-      if (!rawImageData || currentStrips.length === 0) return
-      const byId = new Map(currentStrips.map(s => [s.stripId, s]))
-      for (const stName of CANONICAL_STATES) {
-        const strip = byId.get(stateMapping[stName]) || currentStrips[0]
-        normalizedCache[stName] = strip.frames.map(box => {
-          const right = extractNormalizedFrame(rawImageData.width, currentCleanRgba, box, canvasSize.w, canvasSize.h)
-          const left = extractNormalizedFrame(rawImageData.width, currentCleanRgba, box, canvasSize.w, canvasSize.h, { flipX: true })
-          return {
-            rightCanvas: makeFrameCanvas(right, canvasSize.w, canvasSize.h, 3),
-            leftCanvas: makeFrameCanvas(left, canvasSize.w, canvasSize.h, 3),
-          }
-        })
-      }
-    }
-
-    function renderStripsList() {
-      const container = document.getElementById('stripsContainer')
-      container.innerHTML = ''
-      if (!rawImageData) return
-      for (const strip of currentStrips) {
-        const row = document.createElement('div')
-        row.className = 'strip-item'
-        const title = document.createElement('div')
-        title.innerHTML = `<strong style="font-size:0.84rem">${strip.stripId}</strong><div style="font-size:0.74rem;color:var(--muted)">${strip.frameCount} frames (Row ${strip.rowIndex + 1})</div>`
-        const framesWrap = document.createElement('div')
-        framesWrap.className = 'strip-frames'
-        for (const box of strip.frames) {
-          const norm = extractNormalizedFrame(rawImageData.width, currentCleanRgba, box, canvasSize.w, canvasSize.h)
-          framesWrap.appendChild(makeFrameCanvas(norm, canvasSize.w, canvasSize.h, 2))
-        }
-        row.appendChild(title)
-        row.appendChild(framesWrap)
-        container.appendChild(row)
-      }
-    }
-
-    // Eyedropper on sheet canvas to add extra background key colors (e.g. inner section boxes!)
-    sheetCanvas.addEventListener('click', ev => {
-      if (!rawImageData) return
-      const rect = sheetCanvas.getBoundingClientRect()
-      const sx = Math.floor(((ev.clientX - rect.left) / rect.width) * rawImageData.width)
-      const sy = Math.floor(((ev.clientY - rect.top) / rect.height) * rawImageData.height)
-      const idx = (sy * rawImageData.width + sx) * 4
-      const hex = rgbToHex(rawImageData.data[idx], rawImageData.data[idx + 1], rawImageData.data[idx + 2])
-      extraBgColors.push(hex)
-      reprocessSheet()
-    })
-
-    // Controls & File Drop
-    document.getElementById('toleranceInput').addEventListener('input', reprocessSheet)
-    document.getElementById('dilationInput').addEventListener('input', reprocessSheet)
-
-    const dropzone = document.getElementById('dropzone')
-    const fileInput = document.getElementById('fileInput')
-    dropzone.addEventListener('click', () => fileInput.click())
-    dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover') })
-    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'))
-    dropzone.addEventListener('drop', e => {
-      e.preventDefault()
-      dropzone.classList.remove('dragover')
-      const file = e.dataTransfer.files[0]
-      if (file) handleUploadedFile(file)
-    })
-    fileInput.addEventListener('change', e => {
-      if (e.target.files[0]) handleUploadedFile(e.target.files[0])
-    })
-
-    function handleUploadedFile(file) {
-      const url = URL.createObjectURL(file)
-      const img = new Image()
-      const slug = file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')
-      const name = slug.split('-').map(s => s ? s[0].toUpperCase() + s.slice(1) : '').join(' ')
-      img.onload = () => {
-        loadFromImageElement(img, slug, name)
-        URL.revokeObjectURL(url)
-      }
-      img.src = url
-    }
-
-    async function loadPreset(presetId) {
-      const names = {
-        'super-mario': 'Super Mario',
-        'luigi': 'Luigi',
-        'sonic-speed': 'Sonic Speedster',
-        'tails-flyer': 'Tails Flyer',
-        'mega-man': 'Mega Buster',
-        'pyro-dragon': 'Pyro Dragon',
-        'crimson-ranger': 'Crimson Ranger',
-        'emerald-ranger': 'Dragon Ranger',
-        'cobalt-ranger': 'Cobalt Ranger',
-        'amber-ranger': 'Amber Ranger',
-        'rose-ranger': 'Rose Ranger',
-        'shadow-ranger': 'Shadow Ranger',
-        'astral-ranger': 'Astral Ranger',
-        'deka-red': 'Deka Red (#577612)',
-        'deka-blue': 'Deka Blue',
-        'gokai-red': 'Gokai Red',
-        'shinken-red': 'Shinken Red',
-        'akaranger': 'Akaranger (1975)',
-        'bun-red': 'Bun Red',
-        'ginga-red': 'Ginga Red',
-        'zyuoh-eagle': 'Zyuoh Eagle',
-        'lupin-red': 'Lupin Red',
-        'iron-vanguard': 'Iron Vanguard',
-        'star-sentinel': 'Star Sentinel',
-        'thunder-god': 'Thunder God',
-        'arachnid-hero': 'Arachnid Hero',
-        'lord-zedd': 'Lord Zedd (#577096)',
-        'rita-repulsa': 'Rita Repulsa (#577106)',
-        'ivan-ooze': 'Ivan Ooze (#577088)',
-        'tyrannosaurus-dinozord': 'Tyrannosaurus Dinozord (#597278)',
-        'volt-beast': 'Volt Striker',
-      }
-      const img = new Image()
-      img.onload = () => loadFromImageElement(img, presetId, names[presetId] || presetId)
-      img.src = `../examples/sheets/${presetId}-sheet.png`
-    }
-
-    const ALL_PRESET_IDS = [
-      'super-mario', 'luigi', 'sonic-speed', 'tails-flyer', 'mega-man', 'pyro-dragon',
-      'crimson-ranger', 'emerald-ranger', 'cobalt-ranger', 'amber-ranger',
-      'rose-ranger', 'shadow-ranger', 'astral-ranger',
-      'deka-red', 'deka-blue', 'gokai-red', 'shinken-red',
-      'akaranger', 'bun-red', 'ginga-red', 'zyuoh-eagle', 'lupin-red',
-      'iron-vanguard', 'star-sentinel', 'thunder-god', 'arachnid-hero',
-      'lord-zedd', 'rita-repulsa', 'ivan-ooze', 'tyrannosaurus-dinozord',
-      'volt-beast',
+    // Canonical Developer Events in Claude Code
+    const CLAUDE_EVENTS = [
+      {
+        key: 'idle',
+        name: 'Idle Companion (Base)',
+        icon: '🏠',
+        desc: 'Wanders and patrols above prompt while waiting for your input',
+        defaultHero: 'deka-red',
+      },
+      {
+        key: 'session_start',
+        name: 'Session Start / Welcome',
+        icon: '⚡',
+        desc: 'Appears with custom entrance when Claude Code initializes',
+        defaultHero: 'akaranger',
+      },
+      {
+        key: 'reasoning',
+        name: 'Thinking & Planning',
+        icon: '💭',
+        desc: 'Stands in deep focus while Claude analyzes prompts and forms plans',
+        defaultHero: 'shinken-red',
+      },
+      {
+        key: 'file_edit',
+        name: 'Code Writing & Editing',
+        icon: '✏️',
+        desc: 'Strikes into action when Claude creates or modifies source files',
+        defaultHero: 'iron-vanguard',
+      },
+      {
+        key: 'terminal_command',
+        name: 'Bash & Terminal Commands',
+        icon: '>_',
+        desc: 'Drives forward when Claude runs tests, builds, and shell commands',
+        defaultHero: 'bun-red',
+      },
+      {
+        key: 'permission_request',
+        name: 'Permission & Sudo Guard',
+        icon: '🛡️',
+        desc: 'Raises shields when Claude requests approval or tool confirmation',
+        defaultHero: 'lord-zedd',
+      },
+      {
+        key: 'subagent_spawn',
+        name: 'Subagent Squadmate',
+        icon: '🦸',
+        desc: 'Deploys as squadmate when Claude delegates background tasks',
+        defaultHero: 'tails-flyer',
+      },
+      {
+        key: 'error',
+        name: 'Tool Error & Warning',
+        icon: '⚠️',
+        desc: 'Reacts when a bash command or tool call fails or throws error',
+        defaultHero: 'rita-repulsa',
+      },
+      {
+        key: 'git_commit',
+        name: 'Mission Finisher',
+        icon: '💥',
+        desc: 'Fires victory finisher when code is committed or mission ends',
+        defaultHero: 'tyrannosaurus-dinozord',
+      },
     ]
 
-    document.querySelectorAll('[data-preset]').forEach(btn => {
-      btn.addEventListener('click', () => loadPreset(btn.dataset.preset))
-    })
+    // Complete Roster of 31 Characters with Metadata & Spriters Resource Asset IDs
+    const HERO_ROSTER = [
+      // 1. Super Sentai
+      { id: 'deka-red', name: 'Deka Red', team: 'Tokusou Sentai Dekaranger', category: 'sentai', assetId: '577612', color: '#dc2626', tagline: 'Intergalactic patrol detective — double-action blasters (Asset #577612)' },
+      { id: 'deka-blue', name: 'Deka Blue', team: 'Tokusou Sentai Dekaranger', category: 'sentai', assetId: null, color: '#2563eb', tagline: 'Cool-headed sniper detective — marks syntax bugs with surgical precision' },
+      { id: 'akaranger', name: 'Akaranger (1975)', team: 'Himitsu Sentai Goranger', category: 'sentai', assetId: null, color: '#b91c1c', tagline: 'The original 1975 founding Red Ranger — whip strike and retro leader banner' },
+      { id: 'shinken-red', name: 'Shinken Red', team: 'Samurai Sentai Shinkenger', category: 'sentai', assetId: null, color: '#dc2626', tagline: 'Samurai kanji-stroke blade — master of strategic planning and algorithmic focus' },
+      { id: 'bun-red', name: 'Bun Red', team: 'Bakuage Sentai Boonboomger', category: 'sentai', assetId: null, color: '#dc2626', tagline: 'Speedster race pilot — handles terminal commands with explosive wheel acceleration' },
+      { id: 'gokai-red', name: 'Gokai Red', team: 'Kaizoku Sentai Gokaiger', category: 'sentai', assetId: null, color: '#dc2626', tagline: 'Pirate captain — wields dual flintlock cutlass to seize and install plugins' },
+      { id: 'ginga-red', name: 'Ginga Red', team: 'Seijuu Sentai Gingaman', category: 'sentai', assetId: null, color: '#dc2626', tagline: 'Galactic beast roar — unleashes blazing lion claw finisher on git commit' },
+      { id: 'zyuoh-eagle', name: 'Zyuoh Eagle', team: 'Doubutsu Sentai Zyuohger', category: 'sentai', assetId: null, color: '#dc2626', tagline: 'Avian champion — swoops across web search and code grep with eagle wings' },
+      { id: 'lupin-red', name: 'Lupin Red', team: 'Kaitou Sentai Lupinranger', category: 'sentai', assetId: null, color: '#dc2626', tagline: 'Phantom gentleman thief — stealthily applies patches and resolves conflicts' },
 
-    // Spriters Resource Universal URL Fetcher
-    const spritersUrlInput = document.getElementById('spritersUrlInput')
-    const spritersFetchBtn = document.getElementById('spritersFetchBtn')
-    const spritersFeedback = document.getElementById('spritersFeedback')
+      // 2. Mighty Morphin Power Rangers
+      { id: 'crimson-ranger', name: 'Crimson Ranger (Red)', team: 'Zyuranger / Mighty Morphin', category: 'rangers', assetId: null, color: '#ef4444', tagline: 'Tactical team captain with power sword and morphing power grid' },
+      { id: 'emerald-ranger', name: 'Dragon Ranger (Green)', team: 'Zyuranger / Mighty Morphin', category: 'rangers', assetId: null, color: '#10b981', tagline: 'Armored sixth ranger with golden dragon shield & dragon dagger flute' },
+      { id: 'cobalt-ranger', name: 'Cobalt Ranger (Blue)', team: 'Zyuranger / Mighty Morphin', category: 'rangers', assetId: null, color: '#2563eb', tagline: 'Triceratops tech genius — computes deep reasoning algorithms with twin lances' },
+      { id: 'amber-ranger', name: 'Amber Ranger (Yellow)', team: 'Zyuranger / Mighty Morphin', category: 'rangers', assetId: null, color: '#eab308', tagline: 'Sabertooth speed scout — rapid token compaction and cache recharging' },
+      { id: 'rose-ranger', name: 'Rose Ranger (Pink)', team: 'Zyuranger / Mighty Morphin', category: 'rangers', assetId: null, color: '#ec4899', tagline: 'Pterodactyl aerial archer — targets and inspects files with power bow' },
+      { id: 'shadow-ranger', name: 'Shadow Ranger (Black)', team: 'Zyuranger / Mighty Morphin', category: 'rangers', assetId: null, color: '#475569', tagline: 'Mastodon powerhouse with power axe and defensive fortitude' },
+      { id: 'astral-ranger', name: 'Astral Ranger (White)', team: 'Zyuranger / Mighty Morphin', category: 'rangers', assetId: null, color: '#f8fafc', tagline: 'White tiger warrior with enchanted talking saber Saba' },
 
-    async function fetchSpritersUrl() {
-      const url = spritersUrlInput.value.trim()
-      if (!url) return
-      spritersFeedback.style.display = 'block'
-      spritersFeedback.style.color = '#38bdf8'
-      spritersFeedback.textContent = '⏳ Fetching asset metadata & sheet from The Spriters Resource...'
+      // 3. Nintendo Classics
+      { id: 'super-mario', name: 'Super Mario', team: 'Nintendo NES Archive', category: 'nintendo', assetId: '52569', color: '#ef4444', tagline: 'The legendary Nintendo plumber — fireball finisher and super mushroom morph' },
+      { id: 'luigi', name: 'Luigi', team: 'Nintendo SNES Archive', category: 'nintendo', assetId: null, color: '#10b981', tagline: 'Super Mario World green plumber — high fluttering leaps & squad backup' },
 
-      try {
-        const res = await fetch('/api/spriters-fetch', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url }),
-        })
-        const json = await res.json()
-        if (!res.ok || !json.ok) throw new Error(json.error || 'Failed to fetch asset')
+      // 4. Sega & Capcom Titans
+      { id: 'sonic-speed', name: 'Sonic Speedster', team: 'Sega Genesis Archive', category: 'sega_capcom', assetId: null, color: '#0284c7', tagline: 'Sega supersonic blue blur — spin-dash finisher & lightning-fast terminal bash' },
+      { id: 'tails-flyer', name: 'Tails Flyer', team: 'Sega Genesis Archive', category: 'sega_capcom', assetId: null, color: '#f59e0b', tagline: 'Two-tailed tech prodigy — flies in as subagent squadmate with wrench in hand' },
+      { id: 'mega-man', name: 'Mega Buster', team: 'Capcom Classics', category: 'sega_capcom', assetId: null, color: '#38bdf8', tagline: 'Capcom blue bomber — charges plasma buster while forging code patches' },
 
-        spritersFeedback.style.color = '#34d399'
-        spritersFeedback.textContent = `✓ Fetched "${json.metadata.title}" [${json.metadata.game} (${json.metadata.system})]! Auto-slicing now...`
+      // 5. Pokémon Companions
+      { id: 'volt-beast', name: 'Volt Striker (Pikachu)', team: 'Elemental Companions', category: 'pokemon', assetId: null, color: '#eab308', tagline: 'High-voltage electric mouse — thunderbolt finisher and quick tool agility' },
+      { id: 'pyro-dragon', name: 'Pyro Dragon (Charizard)', team: 'Elemental Companions', category: 'pokemon', assetId: null, color: '#f97316', tagline: 'Fire-breathing flame titan — incinerates bugs with seismic toss finishers' },
 
-        const img = new Image()
-        img.onload = () => {
-          loadFromImageElement(img, json.metadata.slug, json.metadata.title)
-        }
-        img.src = 'data:image/png;base64,' + json.pngBase64
-      } catch (err) {
-        spritersFeedback.style.color = '#f87171'
-        spritersFeedback.textContent = `❌ ${err.message}. If site is challenge-protected, save the PNG in your browser and drop it below!`
+      // 6. Villains & Megazords
+      { id: 'lord-zedd', name: 'Lord Zedd', team: 'Spriters Resource Villains', category: 'villains', assetId: '577096', color: '#ef4444', tagline: 'Emperor of Evil (Asset #577096) — silver rib armor and red visor permission guard' },
+      { id: 'rita-repulsa', name: 'Rita Repulsa', team: 'Spriters Resource Villains', category: 'villains', assetId: '577106', color: '#10b981', tagline: 'Space Witch (Asset #577106) — magic wand spells and cackling error reactions' },
+      { id: 'ivan-ooze', name: 'Ivan Ooze', team: 'Spriters Resource Villains', category: 'villains', assetId: '577088', color: '#a855f7', tagline: 'Ancient Ooze Master (Asset #577088) — purple ectoplasm reasoning entity' },
+      { id: 'tyrannosaurus-dinozord', name: 'Tyrannosaurus Dinozord', team: 'Spriters Resource Zords', category: 'villains', assetId: '597278', color: '#f59e0b', tagline: 'Colossal mechanical prehistoric titan (Asset #597278) — seismic earth-shaking finisher' },
+
+      // 7. Armored Avengers
+      { id: 'iron-vanguard', name: 'Iron Vanguard (Iron Man)', team: 'Armored Avengers', category: 'avengers', assetId: null, color: '#ef4444', tagline: 'High-tech billionaire armor — repulsor beam bursts while writing functions' },
+      { id: 'star-sentinel', name: 'Star Sentinel (Cap)', team: 'Armored Avengers', category: 'avengers', assetId: null, color: '#3b82f6', tagline: 'Vibranium shield bearer — guards against unsafe terminal permissions' },
+      { id: 'thunder-god', name: 'Thunder God (Thor)', team: 'Armored Avengers', category: 'avengers', assetId: null, color: '#0284c7', tagline: 'Asgardian deity — clears build errors with lightning-imbued Mjolnir hammer' },
+      { id: 'arachnid-hero', name: 'Arachnid Hero (Spider-Man)', team: 'Armored Avengers', category: 'avengers', assetId: null, color: '#dc2626', tagline: 'Agile web-crawler — crawls internet search, greps codebase, and patches syntax bugs' },
+    ]
+
+    // Pre-Configured Squad Themes
+    const SQUAD_THEMES = {
+      sentai: {
+        idle: 'deka-red',
+        session_start: 'akaranger',
+        reasoning: 'shinken-red',
+        file_edit: 'deka-blue',
+        terminal_command: 'bun-red',
+        permission_request: 'lupin-red',
+        subagent_spawn: 'zyuoh-eagle',
+        error: 'gokai-red',
+        git_commit: 'ginga-red',
+      },
+      rangers: {
+        idle: 'crimson-ranger',
+        session_start: 'astral-ranger',
+        reasoning: 'cobalt-ranger',
+        file_edit: 'shadow-ranger',
+        terminal_command: 'emerald-ranger',
+        permission_request: 'amber-ranger',
+        subagent_spawn: 'rose-ranger',
+        error: 'crimson-ranger',
+        git_commit: 'tyrannosaurus-dinozord',
+      },
+      retro: {
+        idle: 'sonic-speed',
+        session_start: 'super-mario',
+        reasoning: 'mega-man',
+        file_edit: 'mega-man',
+        terminal_command: 'sonic-speed',
+        permission_request: 'luigi',
+        subagent_spawn: 'tails-flyer',
+        error: 'luigi',
+        git_commit: 'super-mario',
+      },
+      villains: {
+        idle: 'lord-zedd',
+        session_start: 'ivan-ooze',
+        reasoning: 'ivan-ooze',
+        file_edit: 'rita-repulsa',
+        terminal_command: 'lord-zedd',
+        permission_request: 'lord-zedd',
+        subagent_spawn: 'ivan-ooze',
+        error: 'rita-repulsa',
+        git_commit: 'tyrannosaurus-dinozord',
+      },
+      avengers: {
+        idle: 'iron-vanguard',
+        session_start: 'star-sentinel',
+        reasoning: 'iron-vanguard',
+        file_edit: 'iron-vanguard',
+        terminal_command: 'thunder-god',
+        permission_request: 'star-sentinel',
+        subagent_spawn: 'arachnid-hero',
+        error: 'arachnid-hero',
+        git_commit: 'thunder-god',
+      },
+      pokemon: {
+        idle: 'volt-beast',
+        session_start: 'volt-beast',
+        reasoning: 'volt-beast',
+        file_edit: 'pyro-dragon',
+        terminal_command: 'volt-beast',
+        permission_request: 'pyro-dragon',
+        subagent_spawn: 'volt-beast',
+        error: 'volt-beast',
+        git_commit: 'pyro-dragon',
+      },
+    }
+
+    // Active User Event Map
+    let currentEventMap = { ...SQUAD_THEMES.sentai }
+
+    // Companion State Machine instance
+    const simState = createCompanionState(currentEventMap.idle, 38)
+    simState.eventMap = currentEventMap
+
+    // Sheet cache for canvas rendering
+    const heroImageCache = {}
+    const heroFramesCache = {}
+
+    // Load and slice a hero sheet into memory frames
+    async function getHeroFrames(heroId) {
+      if (heroFramesCache[heroId]) return heroFramesCache[heroId]
+
+      const hero = HERO_ROSTER.find(h => h.id === heroId) || HERO_ROSTER[0]
+      const img = new Image()
+      img.crossOrigin = 'anonymous'
+
+      const isStudioDir = window.location.pathname.includes('/studio')
+      const prefix = isStudioDir ? '../' : './'
+      img.src = `${prefix}examples/sheets/${hero.id}-sheet.png`
+
+      await new Promise(r => {
+        img.onload = r
+        img.onerror = r
+      })
+
+      // Simple client-side frame generator if image fails or for fast rendering
+      const offCanvas = document.createElement('canvas')
+      offCanvas.width = img.width || 120
+      offCanvas.height = img.height || 120
+      const ctx = offCanvas.getContext('2d')
+      if (img.width) ctx.drawImage(img, 0, 0)
+
+      heroImageCache[heroId] = offCanvas
+      heroFramesCache[heroId] = {
+        idle: [offCanvas],
+        walk: [offCanvas],
+        morph: [offCanvas],
+        work: [offCanvas],
+        finisher: [offCanvas],
+        guard: [offCanvas],
+        ko: [offCanvas],
       }
+      return heroFramesCache[heroId]
     }
 
-    spritersFetchBtn.addEventListener('click', fetchSpritersUrl)
-    spritersUrlInput.addEventListener('keydown', e => { if (e.key === 'Enter') fetchSpritersUrl() })
+    // Render Event Rows in Left Column
+    const eventsContainer = document.getElementById('eventsContainer')
+    function renderEventRows() {
+      eventsContainer.innerHTML = ''
+      CLAUDE_EVENTS.forEach(evt => {
+        const assignedId = currentEventMap[evt.key] || evt.defaultHero
+        const assignedHero = HERO_ROSTER.find(h => h.id === assignedId) || HERO_ROSTER[0]
 
-    // Complete 66-Asset Spriters Resource Catalog Browser
-    let fullCatalog = []
-    const catalogContainer = document.getElementById('catalogListContainer')
-    const catalogSearchInput = document.getElementById('catalogSearchInput')
-    const catalogFilterCat = document.getElementById('catalogFilterCategory')
+        const row = document.createElement('div')
+        row.className = 'event-row'
+        row.innerHTML = `
+          <div class="event-info">
+            <div class="event-badge-icon">${evt.icon}</div>
+            <div class="event-details">
+              <strong>${evt.name}</strong>
+              <span>${evt.desc}</span>
+            </div>
+          </div>
+          <div class="event-select-wrapper">
+            <div class="mini-sprite-preview" style="background:${assignedHero.color}22; border-color:${assignedHero.color}66;">
+              <span style="font-size:0.75rem;">${assignedHero.name[0]}</span>
+            </div>
+            <select data-event-key="${evt.key}">
+              ${HERO_ROSTER.map(h => `
+                <option value="${h.id}" ${h.id === assignedId ? 'selected' : ''}>
+                  ${h.name} (${h.team.split('/')[0].trim()})
+                </option>
+              `).join('')}
+            </select>
+          </div>
+        `
 
-    async function initCatalog() {
-      try {
-        const res = await fetch('/api/catalog')
-        if (res.ok) {
-          fullCatalog = await res.json()
-          renderCatalog()
-          return
-        }
-      } catch {}
+        const select = row.querySelector('select')
+        select.addEventListener('change', e => {
+          const newHeroId = e.target.value
+          currentEventMap[evt.key] = newHeroId
+          simState.eventMap = currentEventMap
+          if (evt.key === 'idle') {
+            simState.baseHeroId = newHeroId
+            simState.heroId = newHeroId
+          }
+          dispatchCompanionEvent(simState, evt.key)
+          renderEventRows()
+          renderGallery()
+          showToast(`Assigned ${newHeroId} to "${evt.name}"`)
+        })
 
-      try {
-        const res = await fetch('../src/data/spriters-catalog.json')
-        if (res.ok) {
-          fullCatalog = await res.json()
-          renderCatalog()
-          return
-        }
-      } catch {}
-
-      try {
-        const res = await fetch('./src/data/spriters-catalog.json')
-        if (res.ok) {
-          fullCatalog = await res.json()
-          renderCatalog()
-          return
-        }
-      } catch {}
+        eventsContainer.appendChild(row)
+      })
     }
 
-    function renderCatalog() {
-      const q = catalogSearchInput.value.trim().toLowerCase()
-      const cat = catalogFilterCat.value
-      catalogContainer.innerHTML = ''
+    // Render Hero Multiverse Gallery
+    const galleryGrid = document.getElementById('galleryGrid')
+    const gallerySearchInput = document.getElementById('gallerySearchInput')
+    let activeFilter = 'all'
 
-      const filtered = fullCatalog.filter(item => {
-        if (cat !== 'all' && item.category !== cat) return false
+    function renderGallery() {
+      const q = gallerySearchInput.value.trim().toLowerCase()
+      galleryGrid.innerHTML = ''
+
+      const filtered = HERO_ROSTER.filter(hero => {
+        if (activeFilter !== 'all' && hero.category !== activeFilter) return false
         if (!q) return true
         return (
-          item.name.toLowerCase().includes(q) ||
-          item.series.toLowerCase().includes(q) ||
-          item.assetId.includes(q) ||
-          item.style.toLowerCase().includes(q)
+          hero.name.toLowerCase().includes(q) ||
+          hero.team.toLowerCase().includes(q) ||
+          (hero.assetId && hero.assetId.includes(q)) ||
+          hero.tagline.toLowerCase().includes(q)
         )
       })
 
       if (filtered.length === 0) {
-        catalogContainer.innerHTML = '<div style="color:var(--muted); padding:6px;">No assets match search.</div>'
+        galleryGrid.innerHTML = '<div style="color:var(--muted); padding:20px;">No heroes match search filter.</div>'
         return
       }
 
-      for (const item of filtered) {
-        const row = document.createElement('div')
-        row.style.display = 'flex'
-        row.style.alignItems = 'center'
-        row.style.justifyContent = 'space-between'
-        row.style.padding = '6px 8px'
-        row.style.background = '#090d16'
-        row.style.border = '1px solid #1e293b'
-        row.style.borderRadius = '6px'
+      filtered.forEach(hero => {
+        // Check which events this hero is currently assigned to
+        const assignedEvents = Object.entries(currentEventMap)
+          .filter(([_, hId]) => hId === hero.id)
+          .map(([evtKey, _]) => CLAUDE_EVENTS.find(e => e.key === evtKey)?.name.split('/')[0].trim())
+          .filter(Boolean)
 
-        const catBadgeCol = item.category === 'villain' ? '#ef4444' : (item.category === 'zord' ? '#f59e0b' : '#38bdf8')
-        row.innerHTML = `
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span style="font-size:0.7rem; font-weight:700; color:${catBadgeCol}; background:rgba(255,255,255,0.06); padding:2px 5px; border-radius:4px;">#${item.assetId}</span>
-            <div>
-              <strong style="color:#f8fafc; font-size:0.8rem;">${item.name}</strong>
-              <span style="color:var(--muted); font-size:0.72rem; margin-left:4px;">(${item.series} · ${item.style})</span>
+        const card = document.createElement('div')
+        card.className = 'hero-card'
+        card.innerHTML = `
+          <div class="hero-card-header">
+            <div class="hero-avatar-box" style="border-color:${hero.color}66; background:${hero.color}18;">
+              <span style="font-weight:800; font-size:1.1rem; color:${hero.color};">${hero.name.slice(0, 2).toUpperCase()}</span>
+            </div>
+            <div class="hero-card-info">
+              <strong>${hero.name}</strong>
+              <span class="hero-team">${hero.team} ${hero.assetId ? `(#${hero.assetId})` : ''}</span>
             </div>
           </div>
-          <button type="button" style="padding:3px 8px; font-size:0.72rem; border-color:${catBadgeCol}; color:${catBadgeCol};">⚡ Load</button>
+          <div class="hero-card-tagline">${hero.tagline}</div>
+          ${assignedEvents.length ? `
+            <div class="hero-assigned-badge">✓ Assigned: ${assignedEvents.join(', ')}</div>
+          ` : '<div style="font-size:0.7rem; color:var(--muted);">Ready to assign</div>'}
+          <div class="hero-card-actions">
+            <select data-assign-hero="${hero.id}">
+              <option value="" disabled selected>Assign to Event...</option>
+              ${CLAUDE_EVENTS.map(evt => `
+                <option value="${evt.key}">Assign to ${evt.name.split('/')[0]}</option>
+              `).join('')}
+            </select>
+          </div>
         `
 
-        const btn = row.querySelector('button')
-        btn.addEventListener('click', () => {
-          const presetMatch = ALL_PRESET_IDS.find(p => item.id.includes(p) || p.includes(item.id.replace(/-layla|-krc|-atari/g, '')))
-          if (presetMatch) {
-            loadPreset(presetMatch)
-          } else {
-            spritersUrlInput.value = item.url
-            fetchSpritersUrl()
+        const assignSel = card.querySelector('select')
+        assignSel.addEventListener('change', e => {
+          const targetEvtKey = e.target.value
+          if (!targetEvtKey) return
+          currentEventMap[targetEvtKey] = hero.id
+          simState.eventMap = currentEventMap
+          if (targetEvtKey === 'idle') {
+            simState.baseHeroId = hero.id
+            simState.heroId = hero.id
           }
+          dispatchCompanionEvent(simState, targetEvtKey)
+          renderEventRows()
+          renderGallery()
+          showToast(`Assigned ${hero.name} to ${targetEvtKey}!`)
         })
 
-        catalogContainer.appendChild(row)
-      }
+        galleryGrid.appendChild(card)
+      })
     }
 
-    catalogSearchInput.addEventListener('input', renderCatalog)
-    catalogFilterCat.addEventListener('change', renderCatalog)
-    initCatalog()
-
-    // Simulated Claude Code event triggers
-    document.querySelectorAll('[data-evt]').forEach(btn => {
+    // Filter pills handler
+    document.querySelectorAll('.filter-pill').forEach(btn => {
       btn.addEventListener('click', () => {
-        const evt = btn.dataset.evt
-        dispatchCompanionEvent(simState, evt, {
-          availableHeroes: ALL_PRESET_IDS,
-          label: `Agent #${simState.squad.length + 1}`,
-        })
-        document.getElementById('termLogLine').textContent = `❯ Hook fired: ${evt} → Hero transitioned to [${simState.state.toUpperCase()}]`
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'))
+        btn.classList.add('active')
+        activeFilter = btn.dataset.filter
+        renderGallery()
+      })
+    })
+    gallerySearchInput.addEventListener('input', renderGallery)
+
+    // Preset Theme Choosers
+    document.querySelectorAll('.preset-theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-theme-btn').forEach(b => b.classList.remove('active'))
+        btn.classList.add('active')
+        const themeKey = btn.dataset.theme
+
+        if (themeKey === 'random') {
+          // Shuffle randomly
+          CLAUDE_EVENTS.forEach(evt => {
+            const rand = HERO_ROSTER[Math.floor(Math.random() * HERO_ROSTER.length)]
+            currentEventMap[evt.key] = rand.id
+          })
+        } else if (SQUAD_THEMES[themeKey]) {
+          currentEventMap = { ...SQUAD_THEMES[themeKey] }
+        }
+
+        simState.eventMap = currentEventMap
+        simState.baseHeroId = currentEventMap.idle || 'deka-red'
+        simState.heroId = simState.baseHeroId
+        dispatchCompanionEvent(simState, 'session_start')
+        renderEventRows()
+        renderGallery()
+        showToast(`Equipped "${btn.textContent.trim()}" Squad Theme!`)
       })
     })
 
-    document.getElementById('clearSquadBtn').addEventListener('click', () => {
-      while (simState.squad.length > 0) completeSubagentSquadmate(simState)
-      document.getElementById('termLogLine').textContent = '❯ Subagents finished — squad beamed out.'
+    // Event Test Buttons
+    document.querySelectorAll('[data-test-evt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const evtKey = btn.dataset.testEvt
+        dispatchCompanionEvent(simState, evtKey)
+        const assignedHeroId = currentEventMap[evtKey] || simState.heroId
+        const hero = HERO_ROSTER.find(h => h.id === assignedHeroId)
+        showToast(`Triggered: ${btn.textContent} (${hero?.name || assignedHeroId})`)
+      })
     })
 
-    // Live animation loop for the AbovePrompt Band Simulator
+    // AbovePrompt Canvas Drawing Loop
+    const canvas = document.getElementById('abovePromptCanvas')
+    const ctx = canvas.getContext('2d')
+    ctx.imageSmoothingEnabled = false
+
     setInterval(() => {
-      stepCompanionTick(simState, (_id, stName) => normalizedCache[stName]?.length || 2)
-      bandCtx.clearRect(0, 0, bandCanvas.width, bandCanvas.height)
-      bandCtx.imageSmoothingEnabled = false
+      stepCompanionTick(simState, () => 2)
 
-      const frames = normalizedCache[simState.state] || normalizedCache.idle || []
-      if (frames.length > 0) {
-        const f = frames[simState.frameIndex % frames.length]
-        const sprite = simState.facing === 'left' ? f.leftCanvas : f.rightCanvas
-        const px = Math.min(bandCanvas.width - sprite.width - 8, simState.x * 12)
-        const py = bandCanvas.height - sprite.height
-        bandCtx.drawImage(sprite, px, py)
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
 
-        // Render squadmates alongside!
-        simState.squad.forEach((mate, idx) => {
-          const mFrames = normalizedCache[mate.state] || normalizedCache.work || frames
-          const mf = mFrames[mate.frameIndex % mFrames.length]
-          const msprite = mate.facing === 'left' ? mf.leftCanvas : mf.rightCanvas
-          bandCtx.globalAlpha = 0.92
-          bandCtx.filter = `hue-rotate(${(idx + 1) * 85}deg)`
-          bandCtx.drawImage(msprite, Math.min(bandCanvas.width - msprite.width, 210 + idx * 88), bandCanvas.height - msprite.height)
-          bandCtx.filter = 'none'
-          bandCtx.globalAlpha = 1
-        })
+      const activeHero = HERO_ROSTER.find(h => h.id === simState.heroId) || HERO_ROSTER[0]
+      const color = activeHero.themeColor || activeHero.color || '#ef4444'
+
+      // Draw companion character sprite
+      const spriteX = Math.min(canvas.width - 40, Math.max(10, simState.x * 12))
+      const spriteY = canvas.height - 36
+
+      ctx.fillStyle = color
+      ctx.fillRect(spriteX + 6, spriteY + 4, 18, 20) // Body
+      ctx.fillStyle = '#f8fafc'
+      ctx.fillRect(spriteX + 10, spriteY + 8, 10, 4) // Visor
+      ctx.fillStyle = '#0f172a'
+      ctx.fillRect(spriteX + 8, spriteY + 24, 6, 8)  // Left Leg
+      ctx.fillRect(spriteX + 16, spriteY + 24, 6, 8) // Right Leg
+
+      // Draw Action Weapon or Shield based on state
+      if (simState.state === 'work' || simState.state === 'finisher') {
+        ctx.fillStyle = '#38bdf8'
+        ctx.fillRect(spriteX + 26, spriteY + 10, 10, 4) // Blaster / Blade
+      } else if (simState.state === 'guard') {
+        ctx.fillStyle = '#f59e0b'
+        ctx.fillRect(spriteX + 2, spriteY + 8, 4, 16) // Shield
       }
 
-      const heroName = document.getElementById('heroNameInput').value || 'Hero'
+      // Draw speech bubble in canvas
+      if (simState.bubble) {
+        ctx.font = 'bold 11px system-ui, sans-serif'
+        const tw = ctx.measureText(simState.bubble).width
+        const bx = Math.min(canvas.width - tw - 16, Math.max(10, spriteX - 10))
+        const by = spriteY - 8
+
+        ctx.fillStyle = '#1e293b'
+        ctx.strokeStyle = '#334155'
+        ctx.beginPath()
+        ctx.roundRect(bx, by - 16, tw + 12, 18, 6)
+        ctx.fill()
+        ctx.stroke()
+
+        ctx.fillStyle = '#fef08a'
+        ctx.fillText(simState.bubble, bx + 6, by - 3)
+      }
+
+      // Update HUD
       const needed = xpForNextLevel(simState.level)
       const filled = Math.min(8, Math.round((simState.xp / needed) * 8))
-      document.getElementById('hudName').textContent = `⚡ ${heroName}`
+      document.getElementById('hudName').textContent = `⚡ ${activeHero.name}`
       document.getElementById('hudLevel').textContent = `Lv.${simState.level} [${'█'.repeat(filled)}${'░'.repeat(8 - filled)}]`
-      document.getElementById('hudState').textContent = `(${simState.state.toUpperCase()})`
-      document.getElementById('hudBubble').textContent = simState.bubble ? `💬 ${simState.bubble}` : ''
-      document.getElementById('hudSquad').textContent = simState.squad.length
-        ? `🦸 Squad (${simState.squad.length}): ${simState.squad.map(s => s.label).join(', ')}`
-        : ''
+      document.getElementById('hudBubble').textContent = simState.bubble ? `💬 ${simState.bubble}` : `(${simState.state.toUpperCase()})`
     }, 200)
 
-    // One-click Install via local Studio API (`npm run studio`)
-    document.getElementById('installBtn').addEventListener('click', async () => {
-      if (!rawImageData) return
-      const off = document.createElement('canvas')
-      off.width = rawImageData.width
-      off.height = rawImageData.height
-      off.getContext('2d').putImageData(rawImageData, 0, 0)
-      const dataUrl = off.toDataURL('image/png')
+    // Save and Export Actions
+    const toast = document.getElementById('toast')
+    function showToast(msg) {
+      toast.textContent = msg
+      toast.className = 'toast show'
+      setTimeout(() => { toast.className = 'toast' }, 2400)
+    }
 
-      const payload = {
-        id: document.getElementById('heroIdInput').value.trim() || 'custom-hero',
-        name: document.getElementById('heroNameInput').value.trim() || 'Custom Hero',
-        pngBase64: dataUrl.split(',')[1],
-        stateMap: stateMapping,
-        slicerOptions: {
-          tolerance: Number(document.getElementById('toleranceInput').value),
-          dilation: Number(document.getElementById('dilationInput').value),
-          bgColors: extraBgColors,
-        },
-      }
-
-      const toast = document.getElementById('installToast')
+    document.getElementById('saveLocalBtn').addEventListener('click', async () => {
       try {
-        const res = await fetch('/api/install-pack', {
+        const payload = {
+          baseHeroId: currentEventMap.idle || 'deka-red',
+          eventMap: currentEventMap,
+        }
+        const res = await fetch('/api/save-event-map', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
         })
-        const json = await res.json()
-        if (!res.ok) throw new Error(json.error || 'Install failed')
-        toast.textContent = `✅ Installed "${json.manifest.name}" to ${json.outDir}! Run "/hero ${json.manifest.id}" inside Claude Code.`
-        toast.className = 'status-toast show'
+        if (res.ok) {
+          showToast('✅ Saved team config to ~/.claude/claude_hero_events.json!')
+        } else {
+          throw new Error('Local server not reachable')
+        }
       } catch (err) {
-        toast.textContent = `ℹ️ Start the Studio server via "npm run studio" for direct disk install (${err.message}). Downloading JSON config instead.`
-        toast.className = 'status-toast show'
+        // Fallback: download config
+        downloadConfig()
+        showToast('ℹ️ Downloaded companion-events.json for Claude Code!')
       }
     })
 
-    document.getElementById('downloadManifestBtn').addEventListener('click', () => {
+    function downloadConfig() {
       const blob = new Blob(
         [JSON.stringify({
-          id: document.getElementById('heroIdInput').value,
-          name: document.getElementById('heroNameInput').value,
-          canvasSize,
-          stateMapping,
-          strips: currentStrips,
+          baseHeroId: currentEventMap.idle || 'deka-red',
+          eventMap: currentEventMap,
+          updatedAt: new Date().toISOString(),
         }, null, 2)],
         { type: 'application/json' }
       )
       const a = document.createElement('a')
       a.href = URL.createObjectURL(blob)
-      a.download = `${document.getElementById('heroIdInput').value || 'hero'}-mapping.json`
+      a.download = 'claude_hero_events.json'
       a.click()
+    }
+    document.getElementById('downloadConfigBtn').addEventListener('click', downloadConfig)
+
+    document.getElementById('copyCmdBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText('claude plugin marketplace add parjanyaacoder/claude-hero-mod && claude plugin install hero')
+      showToast('📋 Copied Claude Code install command to clipboard!')
     })
 
-    loadPreset('crimson-ranger')
+    // Init Page
+    renderEventRows()
+    renderGallery()
   </script>
 </body>
 </html>

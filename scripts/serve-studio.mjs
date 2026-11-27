@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { createServer } from 'node:http'
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join, extname, dirname, resolve } from 'node:path'
 import { homedir } from 'node:os'
 import { fileURLToPath } from 'node:url'
@@ -37,6 +37,18 @@ export function handleStudioRequest(req, res) {
     return
   }
 
+  if (req.method === 'GET' && url.pathname === '/api/heroes') {
+    const rosterPath = join(ROOT, 'src', 'data', 'hero-roster.json')
+    if (existsSync(rosterPath)) {
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      res.end(readFileSync(rosterPath))
+    } else {
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      res.end(JSON.stringify([]))
+    }
+    return
+  }
+
   if (req.method === 'GET' && url.pathname === '/api/catalog') {
     const catalogPath = join(ROOT, 'src', 'data', 'spriters-catalog.json')
     if (existsSync(catalogPath)) {
@@ -46,6 +58,52 @@ export function handleStudioRequest(req, res) {
       res.writeHead(200, { 'Content-Type': 'application/json' })
       res.end(JSON.stringify([]))
     }
+    return
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/event-map') {
+    const configPath = join(homedir(), '.claude', 'claude_hero_events.json')
+    if (existsSync(configPath)) {
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      res.end(readFileSync(configPath))
+    } else {
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      res.end(JSON.stringify({}))
+    }
+    return
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/save-event-map') {
+    let body = ''
+    req.on('data', chunk => { body += chunk })
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body)
+        const claudeDir = join(homedir(), '.claude')
+        mkdirSync(claudeDir, { recursive: true })
+        const configPath = join(claudeDir, 'claude_hero_events.json')
+        writeFileSync(configPath, JSON.stringify(payload, null, 2))
+
+        const statePath = join(claudeDir, '.claude_heroes_state.json')
+        if (existsSync(statePath)) {
+          try {
+            const st = JSON.parse(readFileSync(statePath, 'utf8'))
+            st.eventMap = payload.eventMap || payload
+            if (payload.baseHeroId) {
+              st.baseHeroId = payload.baseHeroId
+              st.heroId = payload.baseHeroId
+            }
+            writeFileSync(statePath, JSON.stringify(st, null, 2))
+          } catch {}
+        }
+
+        res.writeHead(200, { 'Content-Type': 'application/json' })
+        res.end(JSON.stringify({ ok: true, configPath }))
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json' })
+        res.end(JSON.stringify({ error: err.message }))
+      }
+    })
     return
   }
 

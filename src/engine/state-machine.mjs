@@ -152,8 +152,9 @@ export function dispatchCompanionEvent(st, eventKey, meta = {}, now = Date.now()
     return { changed: false, reason: 'lower_priority_dropped' }
   }
 
-  if (st.squadMode && EVENT_SPECIALIST_MAP[eventKey]) {
-    st.heroId = EVENT_SPECIALIST_MAP[eventKey]
+  const activeMap = st.eventMap || (st.squadMode ? EVENT_SPECIALIST_MAP : null)
+  if (activeMap && activeMap[eventKey]) {
+    st.heroId = activeMap[eventKey]
   }
 
   st.state = reaction.state
@@ -242,8 +243,8 @@ export function stepCompanionTick(st, getFrameCountForHeroState) {
       st.state = 'idle'
       st.frameIndex = 0
       st.bubble = ''
-      if (st.squadMode && st.baseHeroId) {
-        st.heroId = st.baseHeroId
+      if ((st.squadMode || st.eventMap) && (st.eventMap?.idle || st.baseHeroId)) {
+        st.heroId = st.eventMap?.idle || st.baseHeroId
       }
     }
   } else {

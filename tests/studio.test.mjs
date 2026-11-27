@@ -62,7 +62,7 @@ test('studio serves UI, modules, and installs a pack', async () => {
     // 1. Root HTML
     const page = await mockHttp('GET', '/')
     assert.equal(page.statusCode, 200)
-    assert.ok(page.body.includes('Sprite Studio'))
+    assert.ok(page.body.includes('Claude Hero Mod') || page.body.includes('Companion Portal'))
 
     // 2. Static module serving
     const mod = await mockHttp('GET', '/src/compiler/slicer.mjs')
@@ -83,6 +83,21 @@ test('studio serves UI, modules, and installs a pack', async () => {
     const json = JSON.parse(installRes.body)
     assert.equal(installRes.statusCode, 200, json.error)
     assert.ok(existsSync(join(json.outDir, 'manifest.json')))
+    // 5. API save & get event map
+    const saveRes = await mockHttp('POST', '/api/save-event-map', {
+      baseHeroId: 'deka-red',
+      eventMap: {
+        file_edit: 'iron-vanguard',
+        permission_request: 'lord-zedd',
+        git_commit: 'tyrannosaurus-dinozord',
+      },
+    })
+    assert.equal(saveRes.statusCode, 200)
+    const getMapRes = await mockHttp('GET', '/api/event-map')
+    assert.equal(getMapRes.statusCode, 200)
+    const savedMap = JSON.parse(getMapRes.body)
+    assert.equal(savedMap.baseHeroId, 'deka-red')
+    assert.equal(savedMap.eventMap.permission_request, 'lord-zedd')
   } finally {
     rmSync(join(homedir(), '.claude-heroes', 'packs', 'studio-test-hero'), { recursive: true, force: true })
   }
