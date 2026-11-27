@@ -601,6 +601,137 @@ function makeDinozordFrames() {
   ]
 }
 
+function makeJerryFrames() {
+  const ears = '..YY......YY..'
+  const inner = '..YP......PY..'
+  const head = '...YYYYYYYY...'
+  const face = '...YYPPWWYY...'
+  const body = '...YYSSYY.....'
+  const feet = '....PP..PP....'
+
+  const idle1 = [ears, inner, head, face, body, feet]
+  const idle2 = ['..............', ears, inner, head, face, body, feet]
+  const walk1 = [ears, inner, head, face, body, '...PPPP..PPPP.']
+  const morph1 = ['.Y.YYYYYYYY.Y.', ears, inner, head, face, body]
+  const work1 = [ears + '..', inner + '..', head + 'YY', face + 'YY', body, feet]
+  const finisher1 = [
+    ears + '............',
+    inner + '..YYYYYYYY..',
+    head + '.YYYYYYYYYY.',
+    face + 'YYYYYYYYYYYY',
+    body + '..YYYYYYYY..',
+  ]
+  const ko1 = ['...YYYYYYYY...', face, body]
+
+  return [
+    [idle1, idle2],
+    [walk1, idle1, walk1, idle2],
+    [morph1, idle1],
+    [work1, work1],
+    [finisher1, finisher1],
+    [ko1, idle2],
+  ]
+}
+
+function makeTomFrames() {
+  const ears = '..GG......GG..'
+  const head = '..GGWWWWWWGG..'
+  const face = '..GGYYWWYYGG..'
+  const body1 = '..GGGGWWGGGG..'
+  const body2 = '..GGGGWWGGGG.G'
+  const paws = '...WW....WW...'
+
+  const idle1 = [ears, head, face, body1, body2, paws]
+  const idle2 = ['..............', ears, head, face, body1, body2, paws]
+  const walk1 = [ears, head, face, body1, body2, '..WWWW..WWWW..']
+  const morph1 = ['.Y.YYYYYYYY.Y.', ears, head, face, body1, paws]
+  const work1 = [ears + '..', head + '..', face + 'MM', body1 + 'MM', body2, paws]
+  const finisher1 = [
+    ears + '............',
+    head + '..MMMMMMMM..',
+    face + '.MMMMMMMMMM.',
+    body1 + 'MMMMMMMMMMMM',
+    body2 + '..MMMMMMMM..',
+  ]
+  const ko1 = ['...GGGGGGGG...', face, body1]
+
+  return [
+    [idle1, idle2],
+    [walk1, idle1, walk1, idle2],
+    [morph1, idle1],
+    [work1, work1],
+    [finisher1, finisher1],
+    [ko1, idle2],
+  ]
+}
+
+function makeDoraemonFrames() {
+  const earless = '....BBBBBBBB....'
+  const head = '...BBWWWWWWBB...'
+  const face = '...BBWRRWWWRR...'
+  const bell = '.....YYYYYY.....'
+  const body1 = '...BBWWWWWWBB...'
+  const body2 = '...BBWWPWWWWBB...'
+  const feet = '....WW....WW....'
+
+  const idle1 = [earless, head, face, bell, body1, body2, feet]
+  const idle2 = ['................', earless, head, face, bell, body1, feet]
+  const walk1 = [earless, head, face, bell, body1, '...WWW....WWW...']
+  const morph1 = ['.Y.YYYYYYYYYY.Y.', earless, head, face, bell, body1, feet]
+  const work1 = [earless + '..', head + '..', face + 'YY', bell + 'YY', body1, feet]
+  const finisher1 = [
+    earless + '............',
+    head + '..YYYYYYYY..',
+    face + '.YYYYYYYYYY.',
+    bell + 'YYYYYYYYYYYY',
+    body1 + '..YYYYYYYY..',
+  ]
+  const ko1 = ['...BBBBBBBBBB...', face, body1]
+
+  return [
+    [idle1, idle2],
+    [walk1, idle1, walk1, idle2],
+    [morph1, idle1],
+    [work1, work1],
+    [finisher1, finisher1],
+    [ko1, idle2],
+  ]
+}
+
+function makeGokuFrames() {
+  const hair1 = '...KK..KKKK..KK...'
+  const hair2 = '..KKKKKKKKKKKKK..'
+  const face = '...SSSKKSSKKSSS...'
+  const gi1 = '....RRRBBRRR.....'
+  const gi2 = '...RRRRBBBBRRRR...'
+  const belt = '....BBBBBBBB.....'
+  const pants = '....RRR....RRR....'
+  const boots = '...BBBB....BBBB...'
+
+  const idle1 = [hair1, hair2, face, gi1, gi2, belt, pants, boots]
+  const idle2 = ['..................', hair1, hair2, face, gi1, gi2, pants, boots]
+  const walk1 = [hair1, hair2, face, gi1, gi2, belt, '...RRRR....RRRR...', boots]
+  const morph1 = ['.Y.YYYYYYYYYYYY.Y.', hair1, hair2, face, gi1, gi2, boots]
+  const work1 = [hair1, hair2, face, gi1 + '..', gi2 + 'CC', belt + 'CC', boots]
+  const finisher1 = [
+    hair1 + '............',
+    hair2 + '..CCCCCCCC..',
+    face + 'CCCCCCCCCCCC',
+    gi1 + 'CCCCCCCCCCCC',
+    gi2 + '..CCCCCCCC..',
+  ]
+  const ko1 = ['...KKKKKKKKKKK...', face, gi1, gi2]
+
+  return [
+    [idle1, idle2],
+    [walk1, idle1, walk1, idle2],
+    [morph1, idle1],
+    [work1, work1],
+    [finisher1, finisher1],
+    [ko1, idle2],
+  ]
+}
+
 function makeVoltBeastFrames() {
   const idle1 = [
     '..OO......OO..',
@@ -1240,6 +1371,56 @@ export const HERO_CATALOG = [
       O: '#0f172a', R: '#dc2626', W: '#f8fafc', Y: '#facc15', C: '#38bdf8',
     },
     strips: makeDinozordFrames(),
+  },
+
+  // --- 7. ANIME & POPULAR SPRITERS LEGENDS (Goku, Doraemon, Tom & Jerry) ---
+  {
+    id: 'goku',
+    name: 'Son Goku',
+    team: 'Dragon Ball Z Archive',
+    tagline: 'Legendary Saiyan warrior (Spriters Resource Arcade/SNES) — Kamehameha finisher & Super Saiyan aura',
+    themeColor: '#ea580c',
+    bgHex: '#ff00ff',
+    palette: {
+      O: '#0f172a', K: '#09090b', S: '#fcd34d', R: '#ea580c', B: '#1d4ed8', Y: '#facc15', C: '#38bdf8',
+    },
+    strips: makeGokuFrames(),
+  },
+  {
+    id: 'doraemon',
+    name: 'Doraemon',
+    team: 'Anime Legends Archive',
+    tagline: '22nd-century robotic cat (Spriters Resource SNES) — 4D gadget pocket & bamboo copter patrol',
+    themeColor: '#0284c7',
+    bgHex: '#ff00ff',
+    palette: {
+      O: '#0f172a', B: '#0284c7', W: '#f8fafc', R: '#ef4444', Y: '#facc15', P: '#cbd5e1',
+    },
+    strips: makeDoraemonFrames(),
+  },
+  {
+    id: 'tom-cat',
+    name: 'Tom Cat',
+    team: 'Animation Classics',
+    tagline: 'MGM classic cat (Spriters Resource Genesis/SNES) — giant frying pan & mallet build clearing',
+    themeColor: '#64748b',
+    bgHex: '#ff00ff',
+    palette: {
+      O: '#0f172a', G: '#64748b', W: '#f8fafc', Y: '#facc15', M: '#334155', P: '#f472b6',
+    },
+    strips: makeTomFrames(),
+  },
+  {
+    id: 'jerry-mouse',
+    name: 'Jerry Mouse',
+    team: 'Animation Classics',
+    tagline: 'Clever brown mouse (Spriters Resource Genesis/SNES) — cheese wedge trap & dynamite finisher',
+    themeColor: '#b45309',
+    bgHex: '#ff00ff',
+    palette: {
+      O: '#0f172a', Y: '#b45309', P: '#f472b6', W: '#f8fafc', S: '#fcd34d',
+    },
+    strips: makeJerryFrames(),
   },
 ]
 

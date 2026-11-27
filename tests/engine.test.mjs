@@ -79,7 +79,7 @@ test('wandering stays within band bounds', () => {
   }
 })
 
-test('all 31 built-in hero packs load and ANSI strip renders', () => {
+test('all 35 built-in hero packs load and ANSI strip renders', () => {
   const ids = listHeroPacks().map(p => p.id)
   const expectedPacks = [
     'super-mario', 'luigi', 'sonic-speed', 'tails-flyer', 'mega-man', 'pyro-dragon',
@@ -89,6 +89,7 @@ test('all 31 built-in hero packs load and ANSI strip renders', () => {
     'akaranger', 'bun-red', 'ginga-red', 'zyuoh-eagle', 'lupin-red',
     'iron-vanguard', 'star-sentinel', 'thunder-god', 'arachnid-hero',
     'lord-zedd', 'rita-repulsa', 'ivan-ooze', 'tyrannosaurus-dinozord',
+    'goku', 'doraemon', 'tom-cat', 'jerry-mouse',
     'volt-beast',
   ]
   for (const id of expectedPacks) {

@@ -63,6 +63,12 @@ test('studio serves UI, modules, and installs a pack', async () => {
     const page = await mockHttp('GET', '/')
     assert.equal(page.statusCode, 200)
     assert.ok(page.body.includes('Claude Hero Mod') || page.body.includes('Companion Portal'))
+    assert.ok(page.body.includes('Son Goku'), 'Page should include Son Goku')
+    assert.ok(page.body.includes('Doraemon'), 'Page should include Doraemon')
+    assert.ok(page.body.includes('Tom Cat'), 'Page should include Tom Cat')
+    assert.ok(page.body.includes('Jerry Mouse'), 'Page should include Jerry Mouse')
+    assert.ok(page.body.includes('★ Featured Legends'), 'Page should have Featured Legends filter')
+    assert.ok(!page.body.includes('<rect x="5" y="2" width="6" height="4" fill="${hero.color}">'), 'Should not use generic 6-rectangle dummy robot')
 
     // 2. Static module serving
     const mod = await mockHttp('GET', '/src/compiler/slicer.mjs')
