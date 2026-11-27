@@ -37,6 +37,18 @@ export function handleStudioRequest(req, res) {
     return
   }
 
+  if (req.method === 'GET' && url.pathname === '/api/catalog') {
+    const catalogPath = join(ROOT, 'src', 'data', 'spriters-catalog.json')
+    if (existsSync(catalogPath)) {
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      res.end(readFileSync(catalogPath))
+    } else {
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      res.end(JSON.stringify([]))
+    }
+    return
+  }
+
   if (req.method === 'POST' && url.pathname === '/api/spriters-fetch') {
     let body = ''
     req.on('data', chunk => { body += chunk })

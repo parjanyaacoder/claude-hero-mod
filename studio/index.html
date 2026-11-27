@@ -289,6 +289,26 @@
         <div id="spritersFeedback" style="font-size:0.78rem; margin-top:7px; display:none;"></div>
       </div>
 
+      <!-- 📚 Full Spriters Resource Archive Browser (66 Assets across 36 Series) -->
+      <details open style="background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px;">
+        <summary style="cursor:pointer; font-weight:700; font-size:0.84rem; color:#f8fafc; display:flex; align-items:center; justify-content:space-between;">
+          <span>📚 Complete Spriters Resource Catalog (All 66 Assets across 36 Series)</span>
+          <span style="font-size:0.74rem; color:#38bdf8;">66 assets found ▾</span>
+        </summary>
+        <div style="margin-top:10px;">
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <input id="catalogSearchInput" type="text" placeholder="Search 66 assets: e.g. Deka, 577612, Zedd, Rita, Gao, Gokai..." style="flex:1; background:#0b1120; border:1px solid #334155; color:#f8fafc; padding:6px 10px; border-radius:6px; font-size:0.8rem;" />
+            <select id="catalogFilterCategory" style="background:#0b1120; border:1px solid #334155; color:#f8fafc; border-radius:6px; font-size:0.8rem;">
+              <option value="all">All Categories (66)</option>
+              <option value="hero">Heroes / Rangers</option>
+              <option value="villain">Villains</option>
+              <option value="zord">Zords &amp; Megazords</option>
+            </select>
+          </div>
+          <div id="catalogListContainer" style="max-height: 200px; overflow-y:auto; display:flex; flex-direction:column; gap:4px; font-size:0.78rem;"></div>
+        </div>
+      </details>
+
       <div id="dropzone" class="dropzone">
         <strong>📂 Or drag &amp; drop any PNG sprite sheet here</strong> (from Spriters Resource, DeviantArt, etc.) or <u>click to browse</u>
         <input id="fileInput" type="file" accept="image/png,image/gif,image/webp" style="display:none" />
@@ -336,6 +356,14 @@
           <button type="button" data-preset="ginga-red">🦁 Ginga Red</button>
           <button type="button" data-preset="zyuoh-eagle">🦅 Zyuoh Eagle</button>
           <button type="button" data-preset="lupin-red">🎩 Lupin Red</button>
+        </div>
+
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-top:4px;">🦹 Spriters Resource Villains &amp; Megazords:</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" data-preset="lord-zedd" style="border-color:#ef4444;">🦹 Lord Zedd (#577096)</button>
+          <button type="button" data-preset="rita-repulsa" style="border-color:#10b981;">🧙 Rita Repulsa (#577106)</button>
+          <button type="button" data-preset="ivan-ooze" style="border-color:#a855f7;">🟣 Ivan Ooze (#577088)</button>
+          <button type="button" data-preset="tyrannosaurus-dinozord" style="border-color:#f59e0b;">🦖 Tyrannosaurus Dinozord (#597278)</button>
         </div>
 
         <div style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-top:4px;">🛡️ Armored Avengers:</div>
@@ -688,6 +716,10 @@
         'star-sentinel': 'Star Sentinel',
         'thunder-god': 'Thunder God',
         'arachnid-hero': 'Arachnid Hero',
+        'lord-zedd': 'Lord Zedd (#577096)',
+        'rita-repulsa': 'Rita Repulsa (#577106)',
+        'ivan-ooze': 'Ivan Ooze (#577088)',
+        'tyrannosaurus-dinozord': 'Tyrannosaurus Dinozord (#597278)',
         'volt-beast': 'Volt Striker',
       }
       const img = new Image()
@@ -702,6 +734,7 @@
       'deka-red', 'deka-blue', 'gokai-red', 'shinken-red',
       'akaranger', 'bun-red', 'ginga-red', 'zyuoh-eagle', 'lupin-red',
       'iron-vanguard', 'star-sentinel', 'thunder-god', 'arachnid-hero',
+      'lord-zedd', 'rita-repulsa', 'ivan-ooze', 'tyrannosaurus-dinozord',
       'volt-beast',
     ]
 
@@ -746,6 +779,84 @@
 
     spritersFetchBtn.addEventListener('click', fetchSpritersUrl)
     spritersUrlInput.addEventListener('keydown', e => { if (e.key === 'Enter') fetchSpritersUrl() })
+
+    // Complete 66-Asset Spriters Resource Catalog Browser
+    let fullCatalog = []
+    const catalogContainer = document.getElementById('catalogListContainer')
+    const catalogSearchInput = document.getElementById('catalogSearchInput')
+    const catalogFilterCat = document.getElementById('catalogFilterCategory')
+
+    async function initCatalog() {
+      try {
+        const res = await fetch('/api/catalog')
+        if (res.ok) {
+          fullCatalog = await res.json()
+          renderCatalog()
+        }
+      } catch {}
+    }
+
+    function renderCatalog() {
+      const q = catalogSearchInput.value.trim().toLowerCase()
+      const cat = catalogFilterCat.value
+      catalogContainer.innerHTML = ''
+
+      const filtered = fullCatalog.filter(item => {
+        if (cat !== 'all' && item.category !== cat) return false
+        if (!q) return true
+        return (
+          item.name.toLowerCase().includes(q) ||
+          item.series.toLowerCase().includes(q) ||
+          item.assetId.includes(q) ||
+          item.style.toLowerCase().includes(q)
+        )
+      })
+
+      if (filtered.length === 0) {
+        catalogContainer.innerHTML = '<div style="color:var(--muted); padding:6px;">No assets match search.</div>'
+        return
+      }
+
+      for (const item of filtered) {
+        const row = document.createElement('div')
+        row.style.display = 'flex'
+        row.style.alignItems = 'center'
+        row.style.justifyContent = 'space-between'
+        row.style.padding = '6px 8px'
+        row.style.background = '#090d16'
+        row.style.border = '1px solid #1e293b'
+        row.style.borderRadius = '6px'
+
+        const catBadgeCol = item.category === 'villain' ? '#ef4444' : (item.category === 'zord' ? '#f59e0b' : '#38bdf8')
+        row.innerHTML = `
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:0.7rem; font-weight:700; color:${catBadgeCol}; background:rgba(255,255,255,0.06); padding:2px 5px; border-radius:4px;">#${item.assetId}</span>
+            <div>
+              <strong style="color:#f8fafc; font-size:0.8rem;">${item.name}</strong>
+              <span style="color:var(--muted); font-size:0.72rem; margin-left:4px;">(${item.series} · ${item.style})</span>
+            </div>
+          </div>
+          <button type="button" style="padding:3px 8px; font-size:0.72rem; border-color:${catBadgeCol}; color:${catBadgeCol};">⚡ Load</button>
+        `
+
+        const btn = row.querySelector('button')
+        btn.addEventListener('click', () => {
+          const presetMatch = ALL_PRESET_IDS.find(p => item.id.includes(p) || p.includes(item.id.replace(/-layla|-krc|-atari/g, '')))
+          if (presetMatch) {
+            loadPreset(presetMatch)
+          } else {
+            spritersUrlInput.value = item.url
+            fetchSpritersUrl()
+          }
+        })
+
+        catalogContainer.appendChild(row)
+      }
+    }
+
+    catalogSearchInput.addEventListener('input', renderCatalog)
+    catalogFilterCat.addEventListener('change', renderCatalog)
+    initCatalog()
 
     // Simulated Claude Code event triggers
     document.querySelectorAll('[data-evt]').forEach(btn => {

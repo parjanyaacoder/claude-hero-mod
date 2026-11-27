@@ -474,6 +474,133 @@ function makeDragonFrames() {
   ]
 }
 
+function makeLordZeddFrames() {
+  const staff = '..ZZ'
+  const head1 = '...SSSSSSSS...'
+  const head2 = '..SSRRRRRRSS..' // Red visor
+  const rib1 = '...SSRRRRSS...'
+  const rib2 = '..SSSRRRRSSS..'
+  const legs = '...SS....SS...'
+
+  const idle1 = [head1, head2, '..SSSSSSSSSS..', rib1, rib2, '..SSSSSSSSSS..', legs, '..OOOO..OOOO..']
+  const idle2 = ['..............', head1, head2, '..SSSSSSSSSS..', rib1, rib2, legs, '..OOOO..OOOO..']
+  const walk1 = [head1, head2, '..SSSSSSSSSS..', rib1, rib2, '...SSSS..SSSS.']
+  const morph1 = ['.R.RRRRRRRR.R.', head1, head2, rib1, rib2, legs]
+  const work1 = [head1 + staff, head2 + staff, rib1 + staff, rib2 + staff, legs + staff]
+  const finisher1 = [
+    head1 + '............',
+    head2 + '..RRRRRR....',
+    rib1 + '.RRRRRRRRR..',
+    rib2 + 'RRRRRRRRRRRR',
+    legs + '..RRRRRR....',
+  ]
+  const ko1 = ['...SSSSSSSS...', head2, rib1, rib2]
+
+  return [
+    [idle1, idle2],
+    [walk1, idle1, walk1, idle2],
+    [morph1, idle1],
+    [work1, work1],
+    [finisher1, finisher1],
+    [ko1, idle2],
+  ]
+}
+
+function makeRitaRepulsaFrames() {
+  const horns = 'O...OOOOOO...O'
+  const horns2 = '.O..OOOOOO..O.'
+  const face = '...GGSSGGSS...'
+  const gown1 = '..GGGGGGGGGG..'
+  const gown2 = '.GGGGGGGGGGGG.'
+  const staff = '..YY'
+
+  const idle1 = [horns, horns2, face, '..GGGGGGGGGG..', gown1, gown2, '..OOOOOOOOOO..']
+  const idle2 = ['..............', horns, horns2, face, gown1, gown2, '..OOOOOOOOOO..']
+  const walk1 = [horns, horns2, face, gown1, gown2, '.OOOOOOOOOOOO.']
+  const morph1 = ['.Y.YYYYYYYY.Y.', horns, horns2, face, gown1, gown2]
+  const work1 = [horns + staff, horns2 + staff, face + staff, gown1 + staff, gown2 + staff]
+  const finisher1 = [
+    horns + '............',
+    horns2 + '..YYYYYY....',
+    face + '.YCCCCCCY...',
+    gown1 + 'YCCCCCCCCCCY',
+    gown2 + '..YYYYYY....',
+  ]
+  const ko1 = ['...OOOOOOOO...', face, gown1, gown2]
+
+  return [
+    [idle1, idle2],
+    [walk1, idle1, walk1, idle2],
+    [morph1, idle1],
+    [work1, work1],
+    [finisher1, finisher1],
+    [ko1, idle2],
+  ]
+}
+
+function makeIvanOozeFrames() {
+  const crown = '...YYYYYYYY...'
+  const head = '...PPPPPPPP...'
+  const eyes = '..PPCCOOCCPP..'
+  const ooze1 = '.PPPPPPPPPPPP.'
+  const ooze2 = 'PPPPPPPPPPPPPP'
+
+  const idle1 = [crown, head, eyes, '..PPPPPPPPPP..', ooze1, ooze2, '..PPPP..PPPP..']
+  const idle2 = ['..............', crown, head, eyes, '..PPPPPPPPPP..', ooze1, ooze2]
+  const walk1 = [crown, head, eyes, ooze1, ooze2, 'PPPPPP..PPPPPP']
+  const morph1 = ['.C.CCCCCCCC.C.', crown, head, eyes, ooze1, ooze2]
+  const work1 = [crown + '..', head + '..', eyes + 'CC', ooze1 + 'CC', ooze2 + '..']
+  const finisher1 = [
+    crown + '............',
+    head + '............',
+    eyes + '..CCCCCC....',
+    ooze1 + '.CCCCCCCCCC.',
+    ooze2 + 'CCCCCCCCCCCC',
+  ]
+  const ko1 = ['...PPPPPPPP...', eyes, ooze1]
+
+  return [
+    [idle1, idle2],
+    [walk1, idle1, walk1, idle2],
+    [morph1, idle1],
+    [work1, work1],
+    [finisher1, finisher1],
+    [ko1, idle2],
+  ]
+}
+
+function makeDinozordFrames() {
+  const snout = '..OOOOOOOO....'
+  const teeth = '..OOWWWWWW....'
+  const neck = '...OORRRRO....'
+  const body = '.OORRRRRRRROO.'
+  const legs = '..OORR..RROO..'
+  const tail = '...OO....OO.Y.'
+
+  const idle1 = [snout, teeth, neck, body, legs, tail]
+  const idle2 = ['..............', snout, teeth, neck, body, legs, tail]
+  const walk1 = [snout, teeth, neck, body, '..OORRRROO..OO']
+  const morph1 = ['.Y.YYYYYYYY.Y.', snout, teeth, body, legs]
+  const work1 = [snout + '..', teeth + 'WW', body + '..', legs + '..']
+  const finisher1 = [
+    snout + '............',
+    teeth + '..YYYYYY....',
+    neck + '.YCCCCCCY...',
+    body + 'YCCCCCCCCCCY',
+    legs + '..YYYYYY....',
+  ]
+  const ko1 = ['...OOOOOOOO...', teeth, body]
+
+  return [
+    [idle1, idle2],
+    [walk1, idle1, walk1, idle2],
+    [morph1, idle1],
+    [work1, work1],
+    [finisher1, finisher1],
+    [ko1, idle2],
+  ]
+}
+
 function makeVoltBeastFrames() {
   const idle1 = [
     '..OO......OO..',
@@ -1063,6 +1190,56 @@ export const HERO_CATALOG = [
       C: '#fdba74',
     },
     strips: makeDragonFrames(),
+  },
+
+  // --- 6. SPRITERS RESOURCE VILLAINS & ZORDS ---
+  {
+    id: 'lord-zedd',
+    name: 'Lord Zedd',
+    team: 'Spriters Resource Villains',
+    tagline: 'Emperor of Evil (Asset #577096) — silver ribbed exoskeleton & lightning staff finisher',
+    themeColor: '#dc2626',
+    bgHex: '#ff00ff',
+    palette: {
+      O: '#0f172a', S: '#e2e8f0', R: '#dc2626', Z: '#facc15',
+    },
+    strips: makeLordZeddFrames(),
+  },
+  {
+    id: 'rita-repulsa',
+    name: 'Rita Repulsa',
+    team: 'Spriters Resource Villains',
+    tagline: 'Empress of Darkness (Asset #577106) — horned lunar headdress & magic staff growth wave',
+    themeColor: '#a855f7',
+    bgHex: '#ff00ff',
+    palette: {
+      O: '#18181b', G: '#ca8a04', S: '#fed7aa', Y: '#facc15', C: '#eab308',
+    },
+    strips: makeRitaRepulsaFrames(),
+  },
+  {
+    id: 'ivan-ooze',
+    name: 'Ivan Ooze',
+    team: 'Spriters Resource Villains',
+    tagline: 'Morphin Movie Villain (Asset #577088) — purple ectoplasm wave & horned crown',
+    themeColor: '#9333ea',
+    bgHex: '#ff00ff',
+    palette: {
+      O: '#0f172a', P: '#9333ea', Y: '#facc15', C: '#a855f7',
+    },
+    strips: makeIvanOozeFrames(),
+  },
+  {
+    id: 'tyrannosaurus-dinozord',
+    name: 'Tyrannosaurus Dinozord',
+    team: 'Spriters Resource Zords',
+    tagline: 'Original Dinozord (Asset #597278) — mechanical T-Rex roar & seismic tail slam',
+    themeColor: '#b91c1c',
+    bgHex: '#ff00ff',
+    palette: {
+      O: '#0f172a', R: '#dc2626', W: '#f8fafc', Y: '#facc15', C: '#38bdf8',
+    },
+    strips: makeDinozordFrames(),
   },
 ]
 
