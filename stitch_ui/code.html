@@ -1,0 +1,1092 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Hero Mod — Companion Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#151311',
+        'on-surface': '#e7e1de',
+        'on-surface-variant': '#dbc1b9',
+        'surface-container-lowest': '#100e0c',
+        'surface-container-low': '#1d1b19',
+        'surface-container': '#211f1d',
+        'surface-container-high': '#2c2a27',
+        'surface-container-highest': '#373432',
+        'surface-bright': '#3b3936',
+        'primary': '#ffb59e',
+        'on-primary': '#5c1902',
+        'primary-container': '#d97757',
+        'on-primary-container': '#2b0800',
+        'tertiary': '#cdc5bb',
+        'on-tertiary': '#34302a',
+        'outline': '#a38c85',
+        'outline-variant': '#55433d',
+        'success': '#7dd3a8',
+        'on-success': '#073b22',
+        'warning': '#f5c26b',
+        'on-warning': '#3d2800',
+        'error': '#ffb4ab',
+        'on-error': '#690005',
+        'error-container': '#93000a',
+        'on-error-container': '#ffdad6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .pixel-art {
+      shape-rendering: crispEdges;
+      image-rendering: pixelated;
+    }
+    @keyframes sprite-bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes sprite-patrol {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(24px); }
+    }
+    .animate-sprite-bob {
+      animation: sprite-bob 0.7s steps(2, end) infinite;
+    }
+    .animate-sprite-patrol {
+      animation: sprite-patrol 3.2s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <a href="#top" class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">stadia_controller</span>
+            </span>
+            <span class="font-display text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">claude hero</span>
+          </a>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-primary whitespace-nowrap" data-design-text-token="mono-sm">
+            66+ Spriters
+          </span>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Primary navigation">
+          <a href="#claude-desktop-demo" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Live Demo</a>
+          <a href="#sprite-gallery" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Sprite Gallery</a>
+          <a href="../claude-hero-cart/ClaudeHeroCart.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_bag</span>
+            <span>Pack Cart (<span id="header-cart-count">4</span>)</span>
+          </a>
+          <a href="#slash-commands" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Slash Commands</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#slash-commands" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-highest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">code</span>
+            <span data-design-text-token="label-lg">GitHub</span>
+          </a>
+          <a href="#claude-desktop-demo" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Live Demo</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section (Claudetones Editorial Style) -->
+    <section id="top" class="border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-page-margin py-section text-center flex flex-col items-center gap-gutter-lg">
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">v1.0 Plugin Release</span>
+          <span class="text-outline">•</span>
+          <span class="font-mono text-mono-sm text-primary">100% Free &amp; Open Source</span>
+        </div>
+
+        <h1 class="font-display text-display-lg text-on-surface text-balance max-w-3xl" data-design-text-token="display-lg">
+          Give your Claude Code a pixel companion on every <span class="text-primary italic">tool call.</span>
+        </h1>
+
+        <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-2xl" data-design-text-token="body-md">
+          Choose your favorite spriters from 66+ characters across 36 classic series and assign them to Claude Code lifecycle events — morph on session start, patrol while thinking, summon subagents, and fire victory finishers.
+        </p>
+
+        <!-- CLI Install Command Bar -->
+        <div class="w-full max-w-2xl bg-surface-container border border-outline-variant rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="font-mono text-mono-sm text-primary">$</span>
+            <code class="font-mono text-mono-sm text-on-surface truncate" data-design-text-token="mono-sm">claude plugin marketplace add parjanyaacoder/claude-hero-mod &amp;&amp; claude plugin install claude-hero</code>
+          </div>
+          <button type="button" onclick="copyInstallCmd()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+            <span id="copy-hero-label">Copy</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="#claude-desktop-demo" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_circle</span>
+            <span data-design-text-token="label-lg">Audition Live Demo</span>
+          </a>
+          <a href="#sprite-gallery" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-highest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-lg">Browse 66+ Spriters</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col">
+
+      <!-- SECTION 1: LIVING DESKTOP ENVIRONMENT SIMULATION (Exact Claudetones #claude-desktop-demo pattern) -->
+      <section id="claude-desktop-demo" class="max-w-7xl w-full mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
+        <div class="text-center flex flex-col items-center gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-primary uppercase tracking-wider">Living Desktop Environment Simulation</span>
+          <h2 class="font-display text-headline-lg text-on-surface" data-design-text-token="headline-lg">Claude Code in Live Companion Flow</h2>
+          <p class="font-body text-body-md text-on-surface-variant max-w-xl" data-design-text-token="body-md">
+            Watch your chosen pixel companions react synchronously with every Claude Code agent event across Desktop GUI and Terminal CLI.
+          </p>
+
+          <!-- Desktop GUI / Terminal CLI Toggle -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="mt-gutter-xs">
+            <div role="tablist" aria-label="Claude Code environment" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-md bg-surface-container-lowest border border-outline-variant">
+              <button role="tab" id="tab-desktop" aria-selected="true" aria-controls="panel-desktop" tabindex="0" onclick="switchEnv(&#39;desktop&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+                <span data-design-text-token="label-lg">Desktop GUI</span>
+              </button>
+              <button role="tab" id="tab-terminal" aria-selected="false" aria-controls="panel-terminal" tabindex="-1" onclick="switchEnv(&#39;terminal&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">terminal</span>
+                <span data-design-text-token="label-lg">Terminal CLI</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulator Split: Left Event Sequence + Right Claude Desktop / Terminal -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Left: Event Sequence Choreography (4 cols) -->
+          <div class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <span class="font-mono text-mono-sm text-outline uppercase">Event Sequence</span>
+                <button type="button" onclick="selectSequenceStep(0, &#39;session.start&#39;, &#39;MORPH&#39;, &#39;It\&#39;s morphin time!&#39;, &#39;Crimson Ranger&#39;, &#39;#d97757&#39;, false)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">replay</span>
+                  <span>Replay</span>
+                </button>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs" id="event-sequence-list">
+                <button type="button" onclick="selectSequenceStep(0, &#39;session.start&#39;, &#39;MORPH&#39;, &#39;It\&#39;s morphin time!&#39;, &#39;Crimson Ranger&#39;, &#39;#d97757&#39;, false)" class="seq-step text-left p-gutter-sm rounded-md bg-surface-container-high border border-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-on-surface">1. Prompt Dispatched</span>
+                    <span class="font-mono text-mono-sm text-primary">session.start</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">Crimson Ranger</span>
+                </button>
+
+                <button type="button" onclick="selectSequenceStep(1, &#39;turn.start&#39;, &#39;PATROL&#39;, &#39;Scanning component tree...&#39;, &#39;Akaranger&#39;, &#39;#e05a47&#39;, false)" class="seq-step text-left p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-on-surface">2. Reasoning &amp; Planning</span>
+                    <span class="font-mono text-mono-sm text-outline">turn.start</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">Akaranger</span>
+                </button>
+
+                <button type="button" onclick="selectSequenceStep(2, &#39;turn.start &gt; 8s&#39;, &#39;THINK&#39;, &#39;Deep pondering layout...&#39;, &#39;Dragon Ranger&#39;, &#39;#7dd3a8&#39;, false)" class="seq-step text-left p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-on-surface">3. Deep Pondering</span>
+                    <span class="font-mono text-mono-sm text-outline">turn.start &gt; 8s</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">Dragon Ranger</span>
+                </button>
+
+                <button type="button" onclick="selectSequenceStep(3, &#39;tool.call: Bash&#39;, &#39;WORK&#39;, &#39;Running npm test suite&#39;, &#39;Sonic Speedster&#39;, &#39;#f5c26b&#39;, false)" class="seq-step text-left p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-on-surface">4. Tool Call (Bash)</span>
+                    <span class="font-mono text-mono-sm text-outline">tool.call: Bash</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">Sonic Speedster</span>
+                </button>
+
+                <button type="button" onclick="selectSequenceStep(4, &#39;tool.call: Edit&#39;, &#39;CRAFT&#39;, &#39;Patching ProductCard.tsx&#39;, &#39;Super Mario&#39;, &#39;#ffb59e&#39;, false)" class="seq-step text-left p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-on-surface">5. File Mutation (Edit)</span>
+                    <span class="font-mono text-mono-sm text-outline">tool.call: Edit</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">Super Mario</span>
+                </button>
+
+                <button type="button" onclick="selectSequenceStep(5, &#39;subagent.spawn&#39;, &#39;SQUAD&#39;, &#39;Subagents deployed! (+2)&#39;, &#39;Deka Red + Squad&#39;, &#39;#d97757&#39;, true)" class="seq-step text-left p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-on-surface">6. Subagent Squad</span>
+                    <span class="font-mono text-mono-sm text-outline">subagent.spawn</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">Deka Red +2</span>
+                </button>
+
+                <button type="button" onclick="selectSequenceStep(6, &#39;turn.complete&#39;, &#39;FINISHER&#39;, &#39;Victory Finisher! +25 XP&#39;, &#39;Dinozord&#39;, &#39;#f5c26b&#39;, false)" class="seq-step text-left p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-on-surface">7. Victory Finisher</span>
+                    <span class="font-mono text-mono-sm text-outline">turn.complete</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">Dinozord</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-lowest border border-outline-variant rounded px-gutter-md py-gutter-sm flex items-center justify-between">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">smart_toy</span>
+                <span class="font-mono text-mono-sm text-outline">Active:</span>
+                <span id="seq-active-name" class="font-mono text-mono-sm text-primary">Crimson Ranger</span>
+              </div>
+              <span id="seq-active-event" class="font-mono text-mono-sm text-on-surface-variant">session.start</span>
+            </div>
+          </div>
+
+          <!-- Right: Claude Desktop GUI & Terminal CLI (8 cols) -->
+          <div class="lg:col-span-8 flex flex-col">
+
+            <!-- PANEL 1: CLAUDE DESKTOP GUI -->
+            <div id="panel-desktop" role="tabpanel" aria-labelledby="tab-desktop" class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+              <!-- macOS Window Chrome -->
+              <div class="bg-surface-container-low border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-warning"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+                  </div>
+                  <span class="font-body text-body-sm text-on-surface ml-gutter-sm font-medium">Fix product grid layout shift</span>
+                </div>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-primary">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                  <span>claude-hero active</span>
+                </span>
+              </div>
+
+              <!-- Desktop Split: Sidebar + Chat -->
+              <div class="flex-1 grid grid-cols-1 sm:grid-cols-12">
+                <!-- Left Sidebar -->
+                <aside class="sm:col-span-4 bg-surface-container-low border-r border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-md">
+                    <div>
+                      <p class="font-label text-label-sm text-outline px-gutter-xs mb-gutter-xs">Needs input</p>
+                      <div class="px-gutter-sm py-gutter-xs rounded flex items-center justify-between gap-gutter-xs text-on-surface-variant hover:bg-surface-container-high">
+                        <span class="font-body text-body-sm truncate">Rotate staging certificates</span>
+                        <span class="material-symbols-outlined text-body-sm text-warning" aria-hidden="true">warning</span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <p class="font-label text-label-sm text-outline px-gutter-xs mb-gutter-xs">Working</p>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <div class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface font-body text-body-sm truncate">
+                          Fix product grid layout shift
+                        </div>
+                        <div class="px-gutter-sm py-gutter-xs rounded text-on-surface-variant font-body text-body-sm truncate">
+                          Label checkout form fields
+                        </div>
+                        <div class="px-gutter-sm py-gutter-xs rounded text-on-surface-variant font-body text-body-sm truncate">
+                          Retry failed webhook delivery
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <p class="font-label text-label-sm text-outline px-gutter-xs mb-gutter-xs">Completed</p>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <div class="px-gutter-sm py-gutter-xs rounded text-outline font-body text-body-sm flex items-center justify-between gap-gutter-xs">
+                          <span class="truncate">Lazy-load product images</span>
+                          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">laptop_mac</span>
+                        </div>
+                        <div class="px-gutter-sm py-gutter-xs rounded text-outline font-body text-body-sm flex items-center justify-between gap-gutter-xs">
+                          <span class="truncate">Upgrade the Stripe SDK</span>
+                          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">cloud</span>
+                        </div>
+                        <div class="px-gutter-sm py-gutter-xs rounded text-outline font-body text-body-sm flex items-center justify-between gap-gutter-xs">
+                          <span class="truncate">Add dark mode color tokens</span>
+                          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">laptop_mac</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="border-t border-outline-variant pt-gutter-sm px-gutter-xs flex items-center justify-between">
+                    <div class="flex items-center gap-gutter-xs">
+                      <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm flex items-center justify-center">L</span>
+                      <span class="font-body text-body-sm text-on-surface">Lydia · Max</span>
+                    </div>
+                    <span class="material-symbols-outlined text-body-md text-outline" aria-hidden="true">notifications</span>
+                  </div>
+                </aside>
+
+                <!-- Main Chat Area + AbovePrompt Hero Band -->
+                <div class="sm:col-span-8 bg-surface flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+                  <div class="flex flex-col gap-gutter-md">
+                    <div class="self-end bg-primary-container text-on-primary-container rounded-lg px-gutter-md py-gutter-sm max-w-sm">
+                      <p class="font-body text-body-sm">Fix the layout shift on the product grid</p>
+                    </div>
+
+                    <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md">
+                      <p class="font-body text-body-sm text-on-surface-variant">
+                        The grid shifts because product images load without a width and height. I&#39;ll add dimensions in <code class="font-mono text-mono-sm text-primary">ProductCard</code>, then reserve space in the grid with an aspect-ratio fallback.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- AbovePrompt Companion Band + Composer -->
+                  <div class="flex flex-col gap-gutter-sm">
+                    <div class="bg-surface-container-low border border-outline-variant rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                      <div class="flex items-center gap-gutter-md">
+                        <div class="animate-sprite-patrol flex items-center gap-gutter-xs">
+                          <svg id="desktop-hero-sprite" class="w-8 h-8 pixel-art animate-sprite-bob" viewBox="0 0 16 16" aria-label="Active Companion Sprite">
+                            <rect x="5" y="2" width="6" height="4" fill="#d97757"></rect>
+                            <rect x="6" y="3" width="4" height="2" fill="#151311"></rect>
+                            <rect x="4" y="6" width="8" height="5" fill="#d97757"></rect>
+                            <rect x="6" y="6" width="4" height="5" fill="#e7e1de"></rect>
+                            <rect x="5" y="11" width="2" height="3" fill="#d97757"></rect>
+                            <rect x="9" y="11" width="2" height="3" fill="#d97757"></rect>
+                            <rect x="4" y="14" width="3" height="1" fill="#e7e1de"></rect>
+                            <rect x="9" y="14" width="3" height="1" fill="#e7e1de"></rect>
+                          </svg>
+                          <svg id="desktop-squad-sprite" class="hidden w-6 h-6 pixel-art animate-sprite-bob" viewBox="0 0 16 16" aria-label="Subagent Squadmate">
+                            <rect x="5" y="2" width="6" height="4" fill="#7dd3a8"></rect>
+                            <rect x="6" y="3" width="4" height="2" fill="#151311"></rect>
+                            <rect x="4" y="6" width="8" height="5" fill="#7dd3a8"></rect>
+                            <rect x="5" y="11" width="2" height="3" fill="#7dd3a8"></rect>
+                            <rect x="9" y="11" width="2" height="3" fill="#7dd3a8"></rect>
+                          </svg>
+                        </div>
+                        <div class="flex flex-col">
+                          <div class="flex items-center gap-gutter-xs">
+                            <span id="desktop-hero-name" class="font-mono text-mono-sm text-primary font-medium">Crimson Ranger</span>
+                            <span class="font-mono text-mono-sm text-outline">Lv.1</span>
+                            <span id="desktop-state-badge" class="px-gutter-xs rounded-sm bg-surface-container-high font-mono text-mono-sm text-on-surface">(MORPH)</span>
+                          </div>
+                          <span id="desktop-speech" class="font-body text-body-sm text-on-surface-variant">It&#39;s morphin time!</span>
+                        </div>
+                      </div>
+                      <span id="desktop-event-tag" class="font-mono text-mono-sm text-outline">session.start</span>
+                    </div>
+
+                    <!-- Composer -->
+                    <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-sm">
+                      <div class="px-gutter-xs py-gutter-xs font-body text-body-sm text-outline">
+                        ↵ to send, ⌘↵ to queue for later
+                      </div>
+                      <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+                        <div class="flex items-center gap-gutter-sm text-outline">
+                          <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                          <span class="material-symbols-outlined text-body-md" aria-hidden="true">mic</span>
+                          <span class="font-mono text-mono-sm text-on-surface-variant">Opus 4.5 · Fast</span>
+                        </div>
+                        <span class="w-7 h-7 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_upward</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 2: CLAUDE TERMINAL CLI (Ghostty) -->
+            <div id="panel-terminal" role="tabpanel" aria-labelledby="tab-terminal" class="hidden flex-1 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+              <div class="bg-surface-container-low border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-warning"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant ml-gutter-sm">claude — Ghostty (AbovePrompt Band)</span>
+                </div>
+                <span class="font-mono text-mono-sm text-outline">zsh · 120×34</span>
+              </div>
+
+              <div class="flex-1 p-gutter-lg font-mono text-mono-sm flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <p class="text-primary">⏺ Claude Code v2.1+ session initialized</p>
+                  <p class="text-outline">Companion Pack: ~/.claude-heroes/packs/crimson-ranger</p>
+                  <div class="mt-gutter-md flex flex-col gap-gutter-xs text-on-surface-variant">
+                    <p><span class="text-success">✓</span> Read(src/components/ProductCard.tsx)</p>
+                    <p><span class="text-success">✓</span> Edit(src/components/ProductGrid.tsx) <span class="text-outline">+12 -4</span></p>
+                    <p id="terminal-live-log" class="text-primary">→ Event [session.start] → Crimson Ranger morphed in!</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="border-t border-b border-outline-variant py-gutter-sm flex flex-col gap-gutter-xs">
+                    <div class="animate-sprite-patrol flex items-center gap-gutter-xs">
+                      <svg id="term-hero-sprite" class="w-8 h-8 pixel-art animate-sprite-bob" viewBox="0 0 16 16" aria-label="Terminal Hero Sprite">
+                        <rect x="5" y="2" width="6" height="4" fill="#d97757"></rect>
+                        <rect x="6" y="3" width="4" height="2" fill="#151311"></rect>
+                        <rect x="4" y="6" width="8" height="5" fill="#d97757"></rect>
+                        <rect x="6" y="6" width="4" height="5" fill="#e7e1de"></rect>
+                        <rect x="5" y="11" width="2" height="3" fill="#d97757"></rect>
+                        <rect x="9" y="11" width="2" height="3" fill="#d97757"></rect>
+                        <rect x="4" y="14" width="3" height="1" fill="#e7e1de"></rect>
+                        <rect x="9" y="14" width="3" height="1" fill="#e7e1de"></rect>
+                      </svg>
+                      <svg id="term-squad-sprite" class="hidden w-6 h-6 pixel-art animate-sprite-bob" viewBox="0 0 16 16" aria-label="Terminal Subagent">
+                        <rect x="5" y="2" width="6" height="4" fill="#7dd3a8"></rect>
+                        <rect x="6" y="3" width="4" height="2" fill="#151311"></rect>
+                        <rect x="4" y="6" width="8" height="5" fill="#7dd3a8"></rect>
+                        <rect x="5" y="11" width="2" height="3" fill="#7dd3a8"></rect>
+                        <rect x="9" y="11" width="2" height="3" fill="#7dd3a8"></rect>
+                      </svg>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span id="term-hero-name" class="text-primary font-semibold">⚡ Crimson Ranger</span>
+                      <span class="text-on-surface-variant">Lv.1 [████░░░░]</span>
+                      <span id="term-state-badge" class="text-warning">(MORPH)</span>
+                      <span id="term-speech" class="text-on-surface">💬 It&#39;s morphin time!</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-gutter-sm text-on-surface">
+                    <span class="text-primary font-bold">❯</span>
+                    <span id="term-prompt-cmd">/hero crimson-ranger</span>
+                    <span class="w-2 h-4 bg-primary inline-block"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: THE 7 LIFECYCLE COMPANION EVENTS (Assign a Sprite per Event!) -->
+      <section id="event-loadout" class="border-t border-outline-variant bg-surface-container-lowest">
+        <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-primary uppercase tracking-wider">Event Companion Loadout</span>
+              <h2 class="font-display text-headline-lg text-on-surface" data-design-text-token="headline-lg">Assign Spriters to Every Claude Event</h2>
+              <p class="font-body text-body-md text-on-surface-variant max-w-2xl" data-design-text-token="body-md">
+                Click any lifecycle event below, then pick a spriter from the gallery to customize your team — or equip a full series pack.
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-xs bg-surface-container border border-outline-variant rounded-md px-gutter-md py-gutter-sm">
+              <span class="font-label text-label-sm text-outline">Target Event:</span>
+              <span id="target-event-label" class="font-mono text-mono-sm text-primary">session.start</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <!-- Event 1 -->
+            <article class="bg-surface-container border border-primary rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-primary">session.start</span>
+                <span class="font-label text-label-sm text-outline">Morph In</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">1. Session Start</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Hero morphs onto the AbovePrompt band when Claude boots.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span id="slot-session-start" class="font-mono text-mono-sm text-on-surface">Crimson Ranger</span>
+                <button type="button" onclick="setTargetEvent(&#39;session.start&#39;, &#39;slot-session-start&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-primary hover:border-primary">Select</button>
+              </div>
+            </article>
+
+            <!-- Event 2 -->
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-primary">turn.start</span>
+                <span class="font-label text-label-sm text-outline">Patrol</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">2. Reasoning Start</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Companion patrols above the prompt as Claude plans.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span id="slot-turn-start" class="font-mono text-mono-sm text-on-surface">Akaranger</span>
+                <button type="button" onclick="setTargetEvent(&#39;turn.start&#39;, &#39;slot-turn-start&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface-variant hover:border-primary hover:text-primary">Select</button>
+              </div>
+            </article>
+
+            <!-- Event 3 -->
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-primary">turn.start &gt; 8s</span>
+                <span class="font-label text-label-sm text-outline">Think</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">3. Deep Pondering</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Focused meditation pose during extended reasoning.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span id="slot-deep-ponder" class="font-mono text-mono-sm text-on-surface">Dragon Ranger</span>
+                <button type="button" onclick="setTargetEvent(&#39;turn.start &gt; 8s&#39;, &#39;slot-deep-ponder&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface-variant hover:border-primary hover:text-primary">Select</button>
+              </div>
+            </article>
+
+            <!-- Event 4 -->
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-primary">tool.call: Bash</span>
+                <span class="font-label text-label-sm text-outline">Work</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">4. Shell Execution</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">High-speed dash animation when running bash commands.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span id="slot-bash" class="font-mono text-mono-sm text-on-surface">Sonic Speedster</span>
+                <button type="button" onclick="setTargetEvent(&#39;tool.call: Bash&#39;, &#39;slot-bash&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface-variant hover:border-primary hover:text-primary">Select</button>
+              </div>
+            </article>
+
+            <!-- Event 5 -->
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-primary">tool.call: Edit</span>
+                <span class="font-label text-label-sm text-outline">Craft</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">5. File Modification</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Hammer &amp; wrench action on every file patch or write.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span id="slot-edit" class="font-mono text-mono-sm text-on-surface">Super Mario</span>
+                <button type="button" onclick="setTargetEvent(&#39;tool.call: Edit&#39;, &#39;slot-edit&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface-variant hover:border-primary hover:text-primary">Select</button>
+              </div>
+            </article>
+
+            <!-- Event 6 -->
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-error">isError: true</span>
+                <span class="font-label text-label-sm text-outline">KO / Guard</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">6. Command Failed</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Dramatic stumble &amp; recovery pose on non-zero exit.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span id="slot-error" class="font-mono text-mono-sm text-on-surface">Lord Zedd</span>
+                <button type="button" onclick="setTargetEvent(&#39;isError: true&#39;, &#39;slot-error&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface-variant hover:border-primary hover:text-primary">Select</button>
+              </div>
+            </article>
+
+            <!-- Event 7 (Full-width Victory Finisher) -->
+            <article class="md:col-span-3 bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-primary">turn.complete</span>
+                  <span class="font-label text-label-sm text-outline">• Victory Milestone</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-on-surface">7. Task Complete • Victory Finisher</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Fires your companion&#39;s signature finisher move and awards XP when Claude finishes a task.</p>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span id="slot-complete" class="font-mono text-mono-sm text-primary">Tyrannosaurus Dinozord</span>
+                <button type="button" onclick="selectSequenceStep(6, &#39;turn.complete&#39;, &#39;FINISHER&#39;, &#39;Victory Finisher! +25 XP&#39;, &#39;Dinozord&#39;, &#39;#f5c26b&#39;, false)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary transition-colors duration-state-change whitespace-nowrap">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">celebration</span>
+                  <span>Preview Finisher</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: SPRITE COMPANION GALLERY (66+ Choices across 36 Series) -->
+      <section id="sprite-gallery" class="max-w-7xl w-full mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-primary uppercase tracking-wider">Spriters Resource Catalog</span>
+            <h2 class="font-display text-headline-lg text-on-surface" data-design-text-token="headline-lg">Choose Your Claude Code Companions</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              66 curated sprites across 36 series. Click any character to preview them in the Claude Desktop &amp; Terminal simulator or assign them to an event.
+            </p>
+          </div>
+
+          <div class="relative w-full md:w-72">
+            <span class="material-symbols-outlined text-body-md text-outline absolute left-3 top-2.5" aria-hidden="true">search</span>
+            <input type="text" oninput="filterGallerySearch(this.value)" placeholder="Search Deka, Mario, Zedd, Gokai..." class="w-full bg-surface-container-lowest border border-outline-variant rounded pl-9 pr-gutter-md py-gutter-sm font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" onclick="filterGallery(&#39;all&#39;, this)" class="gallery-tab px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">All Sprites (66)</button>
+          <button type="button" onclick="filterGallery(&#39;sentai&#39;, this)" class="gallery-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface">Sentai &amp; Rangers</button>
+          <button type="button" onclick="filterGallery(&#39;classics&#39;, this)" class="gallery-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface">Nintendo &amp; Sega</button>
+          <button type="button" onclick="filterGallery(&#39;villains&#39;, this)" class="gallery-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface">Villains</button>
+          <button type="button" onclick="filterGallery(&#39;zords&#39;, this)" class="gallery-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface">Zords &amp; Mecha</button>
+        </div>
+
+        <!-- Sprite Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md" id="gallery-grid">
+
+          <!-- Card 1: Deka Red -->
+          <article class="gallery-card bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="sentai">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#577612</span>
+              <span class="font-label text-label-sm text-outline">Dekaranger</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Deka Red">
+                <rect x="5" y="2" width="6" height="4" fill="#d97757"></rect><rect x="6" y="3" width="4" height="2" fill="#151311"></rect>
+                <rect x="4" y="6" width="8" height="5" fill="#d97757"></rect><rect x="6" y="6" width="4" height="5" fill="#e7e1de"></rect>
+                <rect x="5" y="11" width="2" height="3" fill="#d97757"></rect><rect x="9" y="11" width="2" height="3" fill="#d97757"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Deka Red / SPD Red</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Layla-Style · 16 frames</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Deka Red&#39;)" class="w-full py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-primary" data-in-cart="true">In Pack ✓</button>
+          </article>
+
+          <!-- Card 2: Akaranger -->
+          <article class="gallery-card bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="sentai">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#161680</span>
+              <span class="font-label text-label-sm text-outline">Goranger (1975)</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Akaranger">
+                <rect x="5" y="2" width="6" height="4" fill="#e05a47"></rect><rect x="6" y="3" width="4" height="2" fill="#e7e1de"></rect>
+                <rect x="4" y="6" width="8" height="5" fill="#e05a47"></rect><rect x="5" y="11" width="2" height="3" fill="#e05a47"></rect><rect x="9" y="11" width="2" height="3" fill="#e05a47"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Akaranger</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Kamen Rider Club-Style</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Akaranger&#39;)" class="w-full py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary" data-in-cart="false">+ Add to Pack</button>
+          </article>
+
+          <!-- Card 3: Green Ranger -->
+          <article class="gallery-card bg-surface-container border border-primary rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="sentai">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#114582</span>
+              <span class="font-label text-label-sm text-outline">Zyuranger</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Green Ranger">
+                <rect x="5" y="2" width="6" height="4" fill="#7dd3a8"></rect><rect x="6" y="3" width="4" height="2" fill="#151311"></rect>
+                <rect x="4" y="6" width="8" height="5" fill="#7dd3a8"></rect><rect x="6" y="6" width="4" height="3" fill="#f5c26b"></rect>
+                <rect x="5" y="11" width="2" height="3" fill="#7dd3a8"></rect><rect x="9" y="11" width="2" height="3" fill="#7dd3a8"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Dragon / Green Ranger</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Power Rangers Genesis-Style</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Dragon Ranger&#39;)" class="w-full py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-primary" data-in-cart="true">In Pack ✓</button>
+          </article>
+
+          <!-- Card 4: Super Mario -->
+          <article class="gallery-card bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="classics">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#001042</span>
+              <span class="font-label text-label-sm text-outline">Nintendo NES</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Super Mario">
+                <rect x="5" y="2" width="6" height="2" fill="#d97757"></rect><rect x="5" y="4" width="6" height="3" fill="#ffb59e"></rect>
+                <rect x="4" y="7" width="8" height="4" fill="#d97757"></rect><rect x="5" y="11" width="2" height="3" fill="#ffb59e"></rect><rect x="9" y="11" width="2" height="3" fill="#ffb59e"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Super Mario (NES)</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Classic 8-Bit Platformer</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Super Mario&#39;)" class="w-full py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary" data-in-cart="false">+ Add to Pack</button>
+          </article>
+
+          <!-- Card 5: Sonic Speedster -->
+          <article class="gallery-card bg-surface-container border border-primary rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="classics">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#008814</span>
+              <span class="font-label text-label-sm text-outline">Sega Genesis</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Sonic Speedster">
+                <rect x="4" y="2" width="7" height="5" fill="#f5c26b"></rect><rect x="5" y="7" width="6" height="4" fill="#e7e1de"></rect>
+                <rect x="5" y="11" width="2" height="3" fill="#d97757"></rect><rect x="9" y="11" width="2" height="3" fill="#d97757"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Sonic Speedster</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">16-Bit Dash &amp; Spin</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Sonic Speedster&#39;)" class="w-full py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-primary" data-in-cart="true">In Pack ✓</button>
+          </article>
+
+          <!-- Card 6: Lord Zedd -->
+          <article class="gallery-card bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="villains">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#577096</span>
+              <span class="font-label text-label-sm text-outline">MMPR Villain</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Lord Zedd">
+                <rect x="5" y="1" width="6" height="5" fill="#cdc5bb"></rect><rect x="6" y="3" width="4" height="1" fill="#ffb4ab"></rect>
+                <rect x="4" y="6" width="8" height="5" fill="#ffb4ab"></rect><rect x="5" y="11" width="2" height="3" fill="#cdc5bb"></rect><rect x="9" y="11" width="2" height="3" fill="#cdc5bb"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Lord Zedd</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Custom Boss Sprite</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Lord Zedd&#39;)" class="w-full py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary" data-in-cart="false">+ Add to Pack</button>
+          </article>
+
+          <!-- Card 7: Tyrannosaurus Dinozord -->
+          <article class="gallery-card bg-surface-container border border-primary rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="zords">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#597278</span>
+              <span class="font-label text-label-sm text-outline">MMPR Zord</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Tyrannosaurus Dinozord">
+                <rect x="4" y="2" width="8" height="4" fill="#d97757"></rect><rect x="9" y="3" width="3" height="2" fill="#f5c26b"></rect>
+                <rect x="3" y="6" width="9" height="5" fill="#d97757"></rect><rect x="4" y="11" width="3" height="3" fill="#cdc5bb"></rect><rect x="9" y="11" width="3" height="3" fill="#cdc5bb"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Tyrannosaurus Dinozord</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Finisher Specialist</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Dinozord&#39;)" class="w-full py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-primary" data-in-cart="true">In Pack ✓</button>
+          </article>
+
+          <!-- Card 8: Gokai Red -->
+          <article class="gallery-card bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="sentai">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#228407</span>
+              <span class="font-label text-label-sm text-outline">Gokaiger</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Gokai Red">
+                <rect x="4" y="2" width="8" height="4" fill="#d97757"></rect><rect x="6" y="3" width="4" height="2" fill="#151311"></rect>
+                <rect x="4" y="6" width="8" height="5" fill="#d97757"></rect><rect x="6" y="6" width="4" height="5" fill="#f5c26b"></rect>
+                <rect x="5" y="11" width="2" height="3" fill="#151311"></rect><rect x="9" y="11" width="2" height="3" fill="#151311"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Gokai Red</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Layla-Style · Pirate Squad</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Gokai Red&#39;)" class="w-full py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary" data-in-cart="false">+ Add to Pack</button>
+          </article>
+
+        </div>
+
+        <!-- Infinite Scroll Loader + Sticky Pack Cart Bar -->
+        <div class="flex flex-col items-center gap-gutter-md pt-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-mono text-mono-sm text-outline">
+            <span>Showing 8 of 66+ sprites • Scroll for more</span>
+          </div>
+
+          <div class="w-full bg-surface-container-high border border-primary rounded-lg p-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-on-surface"><span id="cart-bar-count">4</span> Sprites Selected in Your Pack</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Ready to map sprites to Claude events and generate your pack code.</span>
+              </div>
+            </div>
+            <a href="../claude-hero-cart/ClaudeHeroCart.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change whitespace-nowrap">
+              <span>Go to Pack Cart &amp; Map Events</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: INTEGRATED SLASH COMMANDS (Matching Claudetones CLI table) -->
+      <section id="slash-commands" class="border-t border-outline-variant bg-surface-container-lowest">
+        <div class="max-w-5xl mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
+          <div class="text-center flex flex-col items-center gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-primary uppercase tracking-wider">CLI Command Palette</span>
+            <h2 class="font-display text-headline-lg text-on-surface" data-design-text-token="headline-lg">Integrated Slash Commands</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Swap companions, assign sprites to specific events, or summon your squad without leaving Claude Code.
+            </p>
+          </div>
+
+          <div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface-container-low">
+                    <th class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">COMMAND</th>
+                    <th class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">PARAMETERS</th>
+                    <th class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">BEHAVIOR DESCRIPTION</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant font-body text-body-sm">
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-primary">/hero &lt;id&gt;</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">[slug]</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Equips the chosen sprite companion on the AbovePrompt band immediately.</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-primary">/hero event</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">&lt;event&gt; &lt;id&gt;</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Assigns a specific spriter to a lifecycle event (e.g. Bash, Edit, Finisher).</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-primary">/hero squad</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">[auto|off]</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Spawns matching squadmate sprites alongside your hero when subagents run.</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-primary">/hero random</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">[series]</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Rotates companions from the 66-asset catalog on every new session.</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-primary">/hero pause</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">[none]</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Pauses companion animations while keeping session telemetry active.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-display text-headline-md text-on-surface">claude hero</span>
+          <span class="font-body text-body-sm text-outline">100% Free &amp; Open-Source Claude Code Companion Portal</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg font-label text-label-sm text-outline">
+          <a href="#claude-desktop-demo" class="hover:text-on-surface">Live Demo</a>
+          <a href="#event-loadout" class="hover:text-on-surface">Event Loadout</a>
+          <a href="#sprite-gallery" class="hover:text-on-surface">Sprite Gallery</a>
+          <span>MIT Licensed</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    let activeTargetEvent = 'session.start';
+    let activeTargetSlotId = 'slot-session-start';
+
+    function switchEnv(env) {
+      const tabDesktop = document.getElementById('tab-desktop');
+      const tabTerminal = document.getElementById('tab-terminal');
+      const panelDesktop = document.getElementById('panel-desktop');
+      const panelTerminal = document.getElementById('panel-terminal');
+
+      if (env === 'desktop') {
+        tabDesktop.setAttribute('aria-selected', 'true');
+        tabDesktop.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change';
+        tabTerminal.setAttribute('aria-selected', 'false');
+        tabTerminal.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+        panelDesktop.classList.remove('hidden');
+        panelTerminal.classList.add('hidden');
+      } else {
+        tabTerminal.setAttribute('aria-selected', 'true');
+        tabTerminal.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change';
+        tabDesktop.setAttribute('aria-selected', 'false');
+        tabDesktop.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+        panelTerminal.classList.remove('hidden');
+        panelDesktop.classList.add('hidden');
+      }
+    }
+
+    function selectSequenceStep(index, eventTag, badge, speech, heroName, color, showSquad) {
+      const steps = document.querySelectorAll('.seq-step');
+      steps.forEach((s, i) => {
+        if (i === index) {
+          s.classList.add('bg-surface-container-high', 'border-primary');
+          s.classList.remove('bg-surface-container-low', 'border-outline-variant');
+        } else {
+          s.classList.remove('bg-surface-container-high', 'border-primary');
+          s.classList.add('bg-surface-container-low', 'border-outline-variant');
+        }
+      });
+
+      document.getElementById('seq-active-name').textContent = heroName;
+      document.getElementById('seq-active-event').textContent = eventTag;
+
+      document.getElementById('desktop-hero-name').textContent = heroName;
+      document.getElementById('desktop-state-badge').textContent = '(' + badge + ')';
+      document.getElementById('desktop-speech').textContent = speech;
+      document.getElementById('desktop-event-tag').textContent = eventTag;
+
+      document.getElementById('term-hero-name').textContent = '⚡ ' + heroName;
+      document.getElementById('term-state-badge').textContent = '(' + badge + ')';
+      document.getElementById('term-speech').textContent = '💬 ' + speech;
+      document.getElementById('terminal-live-log').textContent = '→ Event [' + eventTag + '] → ' + heroName + ': ' + speech;
+
+      const dSquad = document.getElementById('desktop-squad-sprite');
+      const tSquad = document.getElementById('term-squad-sprite');
+      if (showSquad) {
+        dSquad.classList.remove('hidden');
+        tSquad.classList.remove('hidden');
+      } else {
+        dSquad.classList.add('hidden');
+        tSquad.classList.add('hidden');
+      }
+    }
+
+    function setTargetEvent(eventTag, slotId) {
+      activeTargetEvent = eventTag;
+      activeTargetSlotId = slotId;
+      document.getElementById('target-event-label').textContent = eventTag;
+    }
+
+    function assignCompanion(name, color, slug) {
+      const slot = document.getElementById(activeTargetSlotId);
+      if (slot) slot.textContent = name;
+      document.getElementById('term-prompt-cmd').textContent = '/hero event ' + activeTargetEvent + ' ' + slug;
+      selectSequenceStep(0, activeTargetEvent, 'EQUIPPED', name + ' assigned to ' + activeTargetEvent, name, color, false);
+    }
+
+    function filterGallery(cat, btn) {
+      document.querySelectorAll('.gallery-tab').forEach(t => {
+        t.className = 'gallery-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface';
+      });
+      btn.className = 'gallery-tab px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm';
+
+      document.querySelectorAll('.gallery-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function filterGallerySearch(query) {
+      const q = query.toLowerCase();
+      document.querySelectorAll('.gallery-card').forEach(card => {
+        if (card.textContent.toLowerCase().includes(q)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function copyInstallCmd() {
+      const lbl = document.getElementById('copy-hero-label');
+      lbl.textContent = 'Copied!';
+      setTimeout(() => { lbl.textContent = 'Copy'; }, 1500);
+    }
+
+    function toggleCartItem(btn, name) {
+      const inCart = btn.getAttribute('data-in-cart') === 'true';
+      const card = btn.closest('.gallery-card');
+      if (inCart) {
+        btn.setAttribute('data-in-cart', 'false');
+        btn.textContent = '+ Add to Pack';
+        btn.className = 'w-full py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary';
+        card.classList.remove('border-primary');
+        card.classList.add('border-outline-variant');
+      } else {
+        btn.setAttribute('data-in-cart', 'true');
+        btn.textContent = 'In Pack ✓';
+        btn.className = 'w-full py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-primary';
+        card.classList.add('border-primary');
+        card.classList.remove('border-outline-variant');
+      }
+      const count = document.querySelectorAll('[data-in-cart="true"]').length;
+      const hCount = document.getElementById('header-cart-count');
+      const bCount = document.getElementById('cart-bar-count');
+      if (hCount) hCount.textContent = count;
+      if (bCount) bCount.textContent = count;
+    }
+  </script>
+
+
+</body></html>

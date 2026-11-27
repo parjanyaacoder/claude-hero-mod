@@ -1,69 +1,2122 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Claude Hero Mod — Sprite Sheet Studio & AbovePrompt Simulator</title>
-  <meta http-equiv="refresh" content="0; url=./studio/" />
-  <script>
-    // Instant seamless redirect to the full interactive Studio
-    window.location.replace("./studio/");
-  </script>
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Hero Mod — Companion Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#151311',
+        'on-surface': '#e7e1de',
+        'on-surface-variant': '#dbc1b9',
+        'surface-container-lowest': '#100e0c',
+        'surface-container-low': '#1d1b19',
+        'surface-container': '#211f1d',
+        'surface-container-high': '#2c2a27',
+        'surface-container-highest': '#373432',
+        'surface-bright': '#3b3936',
+        'primary': '#ffb59e',
+        'on-primary': '#5c1902',
+        'primary-container': '#d97757',
+        'on-primary-container': '#2b0800',
+        'tertiary': '#cdc5bb',
+        'on-tertiary': '#34302a',
+        'outline': '#a38c85',
+        'outline-variant': '#55433d',
+        'success': '#7dd3a8',
+        'on-success': '#073b22',
+        'warning': '#f5c26b',
+        'on-warning': '#3d2800',
+        'error': '#ffb4ab',
+        'on-error': '#690005',
+        'error-container': '#93000a',
+        'on-error-container': '#ffdad6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    body {
-      margin: 0;
-      background: #090d16;
-      color: #f1f5f9;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      text-align: center;
-      padding: 24px;
-    }
-    .card {
-      background: #111827;
-      border: 1px solid #26334d;
-      border-radius: 16px;
-      padding: 32px;
-      max-width: 520px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
-    }
-    h1 {
-      margin: 0 0 12px 0;
-      font-size: 1.5rem;
-      color: #f8fafc;
-    }
-    p {
-      color: #94a3b8;
-      font-size: 0.95rem;
-      line-height: 1.5;
-      margin: 0 0 20px 0;
-    }
-    a.btn {
+    .material-symbols-outlined {
       display: inline-block;
-      background: #ef4444;
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: background 0.15s;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
     }
-    a.btn:hover {
-      background: #dc2626;
+    .pixel-art {
+      shape-rendering: crispEdges;
+      image-rendering: pixelated;
+    }
+    @keyframes sprite-bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes sprite-patrol {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(24px); }
+    }
+    .animate-sprite-bob {
+      animation: sprite-bob 0.7s steps(2, end) infinite;
+    }
+    .animate-sprite-patrol {
+      animation: sprite-patrol 3.2s linear infinite;
     }
   </style>
 </head>
-<body>
-  <div class="card">
-    <div style="font-size: 3rem; margin-bottom: 12px;">🦸</div>
-    <h1>Claude Hero Mod — Sprite Studio</h1>
-    <p>Universal Spriters Resource Ingestion Engine, 31 Pre-Compiled Hero &amp; Villain Packs, and Live AbovePrompt Simulator for Claude Code.</p>
-    <a class="btn" href="./studio/">⚡ Launch Sprite Studio</a>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <a href="#top" class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">stadia_controller</span>
+            </span>
+            <span class="font-display text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">claude hero</span>
+          </a>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-primary whitespace-nowrap" data-design-text-token="mono-sm">
+            66+ Spriters
+          </span>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Primary navigation">
+          <a href="#claude-desktop-demo" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Live Demo</a>
+          <a href="#sprite-gallery" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Sprite Gallery</a>
+          <a href="../claude-hero-cart/ClaudeHeroCart.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_bag</span>
+            <span>Pack Cart (<span id="header-cart-count">4</span>)</span>
+          </a>
+          <a href="#slash-commands" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Slash Commands</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#slash-commands" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-highest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">code</span>
+            <span data-design-text-token="label-lg">GitHub</span>
+          </a>
+          <a href="#claude-desktop-demo" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Live Demo</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section (Claudetones Editorial Style) -->
+    <section id="top" class="border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-page-margin py-section text-center flex flex-col items-center gap-gutter-lg">
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">v1.0 Plugin Release</span>
+          <span class="text-outline">•</span>
+          <span class="font-mono text-mono-sm text-primary">100% Free &amp; Open Source</span>
+        </div>
+
+        <h1 class="font-display text-display-lg text-on-surface text-balance max-w-3xl" data-design-text-token="display-lg">
+          Give your Claude Code a pixel companion on every <span class="text-primary italic">tool call.</span>
+        </h1>
+
+        <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-2xl" data-design-text-token="body-md">
+          Choose your favorite spriters from 66+ characters across 36 classic series and assign them to Claude Code lifecycle events — morph on session start, patrol while thinking, summon subagents, and fire victory finishers.
+        </p>
+
+        <!-- CLI Install Command Bar -->
+        <div class="w-full max-w-2xl bg-surface-container border border-outline-variant rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="font-mono text-mono-sm text-primary">$</span>
+            <code class="font-mono text-mono-sm text-on-surface truncate" data-design-text-token="mono-sm">claude plugin marketplace add parjanyaacoder/claude-hero-mod &amp;&amp; claude plugin install claude-hero</code>
+          </div>
+          <button type="button" onclick="copyInstallCmd()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+            <span id="copy-hero-label">Copy</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="#claude-desktop-demo" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_circle</span>
+            <span data-design-text-token="label-lg">Audition Live Demo</span>
+          </a>
+          <a href="#sprite-gallery" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-highest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-lg">Browse 66+ Spriters</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col">
+
+      <!-- SECTION 1: LIVING DESKTOP ENVIRONMENT SIMULATION (Exact Claudetones #claude-desktop-demo pattern) -->
+      <section id="claude-desktop-demo" class="max-w-7xl w-full mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
+        <div class="text-center flex flex-col items-center gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-primary uppercase tracking-wider">Living Desktop Environment Simulation</span>
+          <h2 class="font-display text-headline-lg text-on-surface" data-design-text-token="headline-lg">Claude Code in Live Companion Flow</h2>
+          <p class="font-body text-body-md text-on-surface-variant max-w-xl" data-design-text-token="body-md">
+            Watch your chosen pixel companions react synchronously with every Claude Code agent event across Desktop GUI and Terminal CLI.
+          </p>
+
+          <!-- Desktop GUI / Terminal CLI Toggle -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="mt-gutter-xs">
+            <div role="tablist" aria-label="Claude Code environment" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-md bg-surface-container-lowest border border-outline-variant">
+              <button role="tab" id="tab-desktop" aria-selected="true" aria-controls="panel-desktop" tabindex="0" onclick="switchEnv(&#39;desktop&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+                <span data-design-text-token="label-lg">Desktop GUI</span>
+              </button>
+              <button role="tab" id="tab-terminal" aria-selected="false" aria-controls="panel-terminal" tabindex="-1" onclick="switchEnv(&#39;terminal&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">terminal</span>
+                <span data-design-text-token="label-lg">Terminal CLI</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulator Split: Left Event Sequence + Right Claude Desktop / Terminal -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Left: Event Sequence Choreography (4 cols) -->
+          <div class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <span class="font-mono text-mono-sm text-outline uppercase">Event Sequence</span>
+                <button type="button" onclick="selectSequenceStep(0, &#39;session.start&#39;, &#39;MORPH&#39;, &#39;It\&#39;s morphin time!&#39;, &#39;Crimson Ranger&#39;, &#39;#d97757&#39;, false)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">replay</span>
+                  <span>Replay</span>
+                </button>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs" id="event-sequence-list">
+                <button type="button" onclick="selectSequenceStep(0, &#39;session.start&#39;, &#39;MORPH&#39;, &#39;It\&#39;s morphin time!&#39;, &#39;Crimson Ranger&#39;, &#39;#d97757&#39;, false)" class="seq-step text-left p-gutter-sm rounded-md bg-surface-container-high border border-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-on-surface">1. Prompt Dispatched</span>
+                    <span class="font-mono text-mono-sm text-primary">session.start</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">Crimson Ranger</span>
+                </button>
+
+                <button type="button" onclick="selectSequenceStep(1, &#39;turn.start&#39;, &#39;PATROL&#39;, &#39;Scanning component tree...&#39;, &#39;Akaranger&#39;, &#39;#e05a47&#39;, false)" class="seq-step text-left p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-on-surface">2. Reasoning &amp; Planning</span>
+                    <span class="font-mono text-mono-sm text-outline">turn.start</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">Akaranger</span>
+                </button>
+
+                <button type="button" onclick="selectSequenceStep(2, &#39;turn.start &gt; 8s&#39;, &#39;THINK&#39;, &#39;Deep pondering layout...&#39;, &#39;Dragon Ranger&#39;, &#39;#7dd3a8&#39;, false)" class="seq-step text-left p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-on-surface">3. Deep Pondering</span>
+                    <span class="font-mono text-mono-sm text-outline">turn.start &gt; 8s</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">Dragon Ranger</span>
+                </button>
+
+                <button type="button" onclick="selectSequenceStep(3, &#39;tool.call: Bash&#39;, &#39;WORK&#39;, &#39;Running npm test suite&#39;, &#39;Sonic Speedster&#39;, &#39;#f5c26b&#39;, false)" class="seq-step text-left p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-on-surface">4. Tool Call (Bash)</span>
+                    <span class="font-mono text-mono-sm text-outline">tool.call: Bash</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">Sonic Speedster</span>
+                </button>
+
+                <button type="button" onclick="selectSequenceStep(4, &#39;tool.call: Edit&#39;, &#39;CRAFT&#39;, &#39;Patching ProductCard.tsx&#39;, &#39;Super Mario&#39;, &#39;#ffb59e&#39;, false)" class="seq-step text-left p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-on-surface">5. File Mutation (Edit)</span>
+                    <span class="font-mono text-mono-sm text-outline">tool.call: Edit</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">Super Mario</span>
+                </button>
+
+                <button type="button" onclick="selectSequenceStep(5, &#39;subagent.spawn&#39;, &#39;SQUAD&#39;, &#39;Subagents deployed! (+2)&#39;, &#39;Deka Red + Squad&#39;, &#39;#d97757&#39;, true)" class="seq-step text-left p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-on-surface">6. Subagent Squad</span>
+                    <span class="font-mono text-mono-sm text-outline">subagent.spawn</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">Deka Red +2</span>
+                </button>
+
+                <button type="button" onclick="selectSequenceStep(6, &#39;turn.complete&#39;, &#39;FINISHER&#39;, &#39;Victory Finisher! +25 XP&#39;, &#39;Dinozord&#39;, &#39;#f5c26b&#39;, false)" class="seq-step text-left p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-on-surface">7. Victory Finisher</span>
+                    <span class="font-mono text-mono-sm text-outline">turn.complete</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">Dinozord</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-lowest border border-outline-variant rounded px-gutter-md py-gutter-sm flex items-center justify-between">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">smart_toy</span>
+                <span class="font-mono text-mono-sm text-outline">Active:</span>
+                <span id="seq-active-name" class="font-mono text-mono-sm text-primary">Crimson Ranger</span>
+              </div>
+              <span id="seq-active-event" class="font-mono text-mono-sm text-on-surface-variant">session.start</span>
+            </div>
+          </div>
+
+          <!-- Right: Claude Desktop GUI & Terminal CLI (8 cols) -->
+          <div class="lg:col-span-8 flex flex-col">
+
+            <!-- PANEL 1: CLAUDE DESKTOP GUI -->
+            <div id="panel-desktop" role="tabpanel" aria-labelledby="tab-desktop" class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+              <!-- macOS Window Chrome -->
+              <div class="bg-surface-container-low border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-warning"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+                  </div>
+                  <span class="font-body text-body-sm text-on-surface ml-gutter-sm font-medium">Fix product grid layout shift</span>
+                </div>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-primary">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                  <span>claude-hero active</span>
+                </span>
+              </div>
+
+              <!-- Desktop Split: Sidebar + Chat -->
+              <div class="flex-1 grid grid-cols-1 sm:grid-cols-12">
+                <!-- Left Sidebar -->
+                <aside class="sm:col-span-4 bg-surface-container-low border-r border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-md">
+                    <div>
+                      <p class="font-label text-label-sm text-outline px-gutter-xs mb-gutter-xs">Needs input</p>
+                      <div class="px-gutter-sm py-gutter-xs rounded flex items-center justify-between gap-gutter-xs text-on-surface-variant hover:bg-surface-container-high">
+                        <span class="font-body text-body-sm truncate">Rotate staging certificates</span>
+                        <span class="material-symbols-outlined text-body-sm text-warning" aria-hidden="true">warning</span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <p class="font-label text-label-sm text-outline px-gutter-xs mb-gutter-xs">Working</p>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <div class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface font-body text-body-sm truncate">
+                          Fix product grid layout shift
+                        </div>
+                        <div class="px-gutter-sm py-gutter-xs rounded text-on-surface-variant font-body text-body-sm truncate">
+                          Label checkout form fields
+                        </div>
+                        <div class="px-gutter-sm py-gutter-xs rounded text-on-surface-variant font-body text-body-sm truncate">
+                          Retry failed webhook delivery
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <p class="font-label text-label-sm text-outline px-gutter-xs mb-gutter-xs">Completed</p>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <div class="px-gutter-sm py-gutter-xs rounded text-outline font-body text-body-sm flex items-center justify-between gap-gutter-xs">
+                          <span class="truncate">Lazy-load product images</span>
+                          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">laptop_mac</span>
+                        </div>
+                        <div class="px-gutter-sm py-gutter-xs rounded text-outline font-body text-body-sm flex items-center justify-between gap-gutter-xs">
+                          <span class="truncate">Upgrade the Stripe SDK</span>
+                          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">cloud</span>
+                        </div>
+                        <div class="px-gutter-sm py-gutter-xs rounded text-outline font-body text-body-sm flex items-center justify-between gap-gutter-xs">
+                          <span class="truncate">Add dark mode color tokens</span>
+                          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">laptop_mac</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="border-t border-outline-variant pt-gutter-sm px-gutter-xs flex items-center justify-between">
+                    <div class="flex items-center gap-gutter-xs">
+                      <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm flex items-center justify-center">L</span>
+                      <span class="font-body text-body-sm text-on-surface">Lydia · Max</span>
+                    </div>
+                    <span class="material-symbols-outlined text-body-md text-outline" aria-hidden="true">notifications</span>
+                  </div>
+                </aside>
+
+                <!-- Main Chat Area + AbovePrompt Hero Band -->
+                <div class="sm:col-span-8 bg-surface flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+                  <div class="flex flex-col gap-gutter-md">
+                    <div class="self-end bg-primary-container text-on-primary-container rounded-lg px-gutter-md py-gutter-sm max-w-sm">
+                      <p class="font-body text-body-sm">Fix the layout shift on the product grid</p>
+                    </div>
+
+                    <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md">
+                      <p class="font-body text-body-sm text-on-surface-variant">
+                        The grid shifts because product images load without a width and height. I&#39;ll add dimensions in <code class="font-mono text-mono-sm text-primary">ProductCard</code>, then reserve space in the grid with an aspect-ratio fallback.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- AbovePrompt Companion Band + Composer -->
+                  <div class="flex flex-col gap-gutter-sm">
+                    <div class="bg-surface-container-low border border-outline-variant rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                      <div class="flex items-center gap-gutter-md">
+                        <div class="animate-sprite-patrol flex items-center gap-gutter-xs">
+                          <svg id="desktop-hero-sprite" class="w-8 h-8 pixel-art animate-sprite-bob" viewBox="0 0 16 16" aria-label="Active Companion Sprite">
+                            <rect x="5" y="2" width="6" height="4" fill="#d97757"></rect>
+                            <rect x="6" y="3" width="4" height="2" fill="#151311"></rect>
+                            <rect x="4" y="6" width="8" height="5" fill="#d97757"></rect>
+                            <rect x="6" y="6" width="4" height="5" fill="#e7e1de"></rect>
+                            <rect x="5" y="11" width="2" height="3" fill="#d97757"></rect>
+                            <rect x="9" y="11" width="2" height="3" fill="#d97757"></rect>
+                            <rect x="4" y="14" width="3" height="1" fill="#e7e1de"></rect>
+                            <rect x="9" y="14" width="3" height="1" fill="#e7e1de"></rect>
+                          </svg>
+                          <svg id="desktop-squad-sprite" class="hidden w-6 h-6 pixel-art animate-sprite-bob" viewBox="0 0 16 16" aria-label="Subagent Squadmate">
+                            <rect x="5" y="2" width="6" height="4" fill="#7dd3a8"></rect>
+                            <rect x="6" y="3" width="4" height="2" fill="#151311"></rect>
+                            <rect x="4" y="6" width="8" height="5" fill="#7dd3a8"></rect>
+                            <rect x="5" y="11" width="2" height="3" fill="#7dd3a8"></rect>
+                            <rect x="9" y="11" width="2" height="3" fill="#7dd3a8"></rect>
+                          </svg>
+                        </div>
+                        <div class="flex flex-col">
+                          <div class="flex items-center gap-gutter-xs">
+                            <span id="desktop-hero-name" class="font-mono text-mono-sm text-primary font-medium">Crimson Ranger</span>
+                            <span class="font-mono text-mono-sm text-outline">Lv.1</span>
+                            <span id="desktop-state-badge" class="px-gutter-xs rounded-sm bg-surface-container-high font-mono text-mono-sm text-on-surface">(MORPH)</span>
+                          </div>
+                          <span id="desktop-speech" class="font-body text-body-sm text-on-surface-variant">It&#39;s morphin time!</span>
+                        </div>
+                      </div>
+                      <span id="desktop-event-tag" class="font-mono text-mono-sm text-outline">session.start</span>
+                    </div>
+
+                    <!-- Composer -->
+                    <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-sm">
+                      <div class="px-gutter-xs py-gutter-xs font-body text-body-sm text-outline">
+                        ↵ to send, ⌘↵ to queue for later
+                      </div>
+                      <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+                        <div class="flex items-center gap-gutter-sm text-outline">
+                          <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                          <span class="material-symbols-outlined text-body-md" aria-hidden="true">mic</span>
+                          <span class="font-mono text-mono-sm text-on-surface-variant">Opus 4.5 · Fast</span>
+                        </div>
+                        <span class="w-7 h-7 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_upward</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 2: CLAUDE TERMINAL CLI (Ghostty) -->
+            <div id="panel-terminal" role="tabpanel" aria-labelledby="tab-terminal" class="hidden flex-1 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+              <div class="bg-surface-container-low border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-warning"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant ml-gutter-sm">claude — Ghostty (AbovePrompt Band)</span>
+                </div>
+                <span class="font-mono text-mono-sm text-outline">zsh · 120×34</span>
+              </div>
+
+              <div class="flex-1 p-gutter-lg font-mono text-mono-sm flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <p class="text-primary">⏺ Claude Code v2.1+ session initialized</p>
+                  <p class="text-outline">Companion Pack: ~/.claude-heroes/packs/crimson-ranger</p>
+                  <div class="mt-gutter-md flex flex-col gap-gutter-xs text-on-surface-variant">
+                    <p><span class="text-success">✓</span> Read(src/components/ProductCard.tsx)</p>
+                    <p><span class="text-success">✓</span> Edit(src/components/ProductGrid.tsx) <span class="text-outline">+12 -4</span></p>
+                    <p id="terminal-live-log" class="text-primary">→ Event [session.start] → Crimson Ranger morphed in!</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="border-t border-b border-outline-variant py-gutter-sm flex flex-col gap-gutter-xs">
+                    <div class="animate-sprite-patrol flex items-center gap-gutter-xs">
+                      <svg id="term-hero-sprite" class="w-8 h-8 pixel-art animate-sprite-bob" viewBox="0 0 16 16" aria-label="Terminal Hero Sprite">
+                        <rect x="5" y="2" width="6" height="4" fill="#d97757"></rect>
+                        <rect x="6" y="3" width="4" height="2" fill="#151311"></rect>
+                        <rect x="4" y="6" width="8" height="5" fill="#d97757"></rect>
+                        <rect x="6" y="6" width="4" height="5" fill="#e7e1de"></rect>
+                        <rect x="5" y="11" width="2" height="3" fill="#d97757"></rect>
+                        <rect x="9" y="11" width="2" height="3" fill="#d97757"></rect>
+                        <rect x="4" y="14" width="3" height="1" fill="#e7e1de"></rect>
+                        <rect x="9" y="14" width="3" height="1" fill="#e7e1de"></rect>
+                      </svg>
+                      <svg id="term-squad-sprite" class="hidden w-6 h-6 pixel-art animate-sprite-bob" viewBox="0 0 16 16" aria-label="Terminal Subagent">
+                        <rect x="5" y="2" width="6" height="4" fill="#7dd3a8"></rect>
+                        <rect x="6" y="3" width="4" height="2" fill="#151311"></rect>
+                        <rect x="4" y="6" width="8" height="5" fill="#7dd3a8"></rect>
+                        <rect x="5" y="11" width="2" height="3" fill="#7dd3a8"></rect>
+                        <rect x="9" y="11" width="2" height="3" fill="#7dd3a8"></rect>
+                      </svg>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span id="term-hero-name" class="text-primary font-semibold">⚡ Crimson Ranger</span>
+                      <span class="text-on-surface-variant">Lv.1 [████░░░░]</span>
+                      <span id="term-state-badge" class="text-warning">(MORPH)</span>
+                      <span id="term-speech" class="text-on-surface">💬 It&#39;s morphin time!</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-gutter-sm text-on-surface">
+                    <span class="text-primary font-bold">❯</span>
+                    <span id="term-prompt-cmd">/hero crimson-ranger</span>
+                    <span class="w-2 h-4 bg-primary inline-block"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: THE 7 LIFECYCLE COMPANION EVENTS (Assign a Sprite per Event!) -->
+      <section id="event-loadout" class="border-t border-outline-variant bg-surface-container-lowest">
+        <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-primary uppercase tracking-wider">Event Companion Loadout</span>
+              <h2 class="font-display text-headline-lg text-on-surface" data-design-text-token="headline-lg">Assign Spriters to Every Claude Event</h2>
+              <p class="font-body text-body-md text-on-surface-variant max-w-2xl" data-design-text-token="body-md">
+                Click any lifecycle event below, then pick a spriter from the gallery to customize your team — or equip a full series pack.
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-xs bg-surface-container border border-outline-variant rounded-md px-gutter-md py-gutter-sm">
+              <span class="font-label text-label-sm text-outline">Target Event:</span>
+              <span id="target-event-label" class="font-mono text-mono-sm text-primary">session.start</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <!-- Event 1 -->
+            <article class="bg-surface-container border border-primary rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-primary">session.start</span>
+                <span class="font-label text-label-sm text-outline">Morph In</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">1. Session Start</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Hero morphs onto the AbovePrompt band when Claude boots.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span id="slot-session-start" class="font-mono text-mono-sm text-on-surface">Crimson Ranger</span>
+                <button type="button" onclick="setTargetEvent(&#39;session.start&#39;, &#39;slot-session-start&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-primary hover:border-primary">Select</button>
+              </div>
+            </article>
+
+            <!-- Event 2 -->
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-primary">turn.start</span>
+                <span class="font-label text-label-sm text-outline">Patrol</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">2. Reasoning Start</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Companion patrols above the prompt as Claude plans.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span id="slot-turn-start" class="font-mono text-mono-sm text-on-surface">Akaranger</span>
+                <button type="button" onclick="setTargetEvent(&#39;turn.start&#39;, &#39;slot-turn-start&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface-variant hover:border-primary hover:text-primary">Select</button>
+              </div>
+            </article>
+
+            <!-- Event 3 -->
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-primary">turn.start &gt; 8s</span>
+                <span class="font-label text-label-sm text-outline">Think</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">3. Deep Pondering</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Focused meditation pose during extended reasoning.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span id="slot-deep-ponder" class="font-mono text-mono-sm text-on-surface">Dragon Ranger</span>
+                <button type="button" onclick="setTargetEvent(&#39;turn.start &gt; 8s&#39;, &#39;slot-deep-ponder&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface-variant hover:border-primary hover:text-primary">Select</button>
+              </div>
+            </article>
+
+            <!-- Event 4 -->
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-primary">tool.call: Bash</span>
+                <span class="font-label text-label-sm text-outline">Work</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">4. Shell Execution</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">High-speed dash animation when running bash commands.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span id="slot-bash" class="font-mono text-mono-sm text-on-surface">Sonic Speedster</span>
+                <button type="button" onclick="setTargetEvent(&#39;tool.call: Bash&#39;, &#39;slot-bash&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface-variant hover:border-primary hover:text-primary">Select</button>
+              </div>
+            </article>
+
+            <!-- Event 5 -->
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-primary">tool.call: Edit</span>
+                <span class="font-label text-label-sm text-outline">Craft</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">5. File Modification</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Hammer &amp; wrench action on every file patch or write.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span id="slot-edit" class="font-mono text-mono-sm text-on-surface">Super Mario</span>
+                <button type="button" onclick="setTargetEvent(&#39;tool.call: Edit&#39;, &#39;slot-edit&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface-variant hover:border-primary hover:text-primary">Select</button>
+              </div>
+            </article>
+
+            <!-- Event 6 -->
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-error">isError: true</span>
+                <span class="font-label text-label-sm text-outline">KO / Guard</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">6. Command Failed</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Dramatic stumble &amp; recovery pose on non-zero exit.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span id="slot-error" class="font-mono text-mono-sm text-on-surface">Lord Zedd</span>
+                <button type="button" onclick="setTargetEvent(&#39;isError: true&#39;, &#39;slot-error&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface-variant hover:border-primary hover:text-primary">Select</button>
+              </div>
+            </article>
+
+            <!-- Event 7 (Full-width Victory Finisher) -->
+            <article class="md:col-span-3 bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-primary">turn.complete</span>
+                  <span class="font-label text-label-sm text-outline">• Victory Milestone</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-on-surface">7. Task Complete • Victory Finisher</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Fires your companion&#39;s signature finisher move and awards XP when Claude finishes a task.</p>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span id="slot-complete" class="font-mono text-mono-sm text-primary">Tyrannosaurus Dinozord</span>
+                <button type="button" onclick="selectSequenceStep(6, &#39;turn.complete&#39;, &#39;FINISHER&#39;, &#39;Victory Finisher! +25 XP&#39;, &#39;Dinozord&#39;, &#39;#f5c26b&#39;, false)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary transition-colors duration-state-change whitespace-nowrap">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">celebration</span>
+                  <span>Preview Finisher</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: SPRITE COMPANION GALLERY (66+ Choices across 36 Series) -->
+      <section id="sprite-gallery" class="max-w-7xl w-full mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-primary uppercase tracking-wider">Spriters Resource Catalog</span>
+            <h2 class="font-display text-headline-lg text-on-surface" data-design-text-token="headline-lg">Choose Your Claude Code Companions</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              66 curated sprites across 36 series. Click any character to preview them in the Claude Desktop &amp; Terminal simulator or assign them to an event.
+            </p>
+          </div>
+
+          <div class="relative w-full md:w-72">
+            <span class="material-symbols-outlined text-body-md text-outline absolute left-3 top-2.5" aria-hidden="true">search</span>
+            <input type="text" oninput="filterGallerySearch(this.value)" placeholder="Search Deka, Mario, Zedd, Gokai..." class="w-full bg-surface-container-lowest border border-outline-variant rounded pl-9 pr-gutter-md py-gutter-sm font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" onclick="filterGallery(&#39;all&#39;, this)" class="gallery-tab px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">All Sprites (66)</button>
+          <button type="button" onclick="filterGallery(&#39;sentai&#39;, this)" class="gallery-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface">Sentai &amp; Rangers</button>
+          <button type="button" onclick="filterGallery(&#39;classics&#39;, this)" class="gallery-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface">Nintendo &amp; Sega</button>
+          <button type="button" onclick="filterGallery(&#39;villains&#39;, this)" class="gallery-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface">Villains</button>
+          <button type="button" onclick="filterGallery(&#39;zords&#39;, this)" class="gallery-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface">Zords &amp; Mecha</button>
+        </div>
+
+        <!-- Sprite Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md" id="gallery-grid">
+
+          <!-- Card 1: Deka Red -->
+          <article class="gallery-card bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="sentai">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#577612</span>
+              <span class="font-label text-label-sm text-outline">Dekaranger</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Deka Red">
+                <rect x="5" y="2" width="6" height="4" fill="#d97757"></rect><rect x="6" y="3" width="4" height="2" fill="#151311"></rect>
+                <rect x="4" y="6" width="8" height="5" fill="#d97757"></rect><rect x="6" y="6" width="4" height="5" fill="#e7e1de"></rect>
+                <rect x="5" y="11" width="2" height="3" fill="#d97757"></rect><rect x="9" y="11" width="2" height="3" fill="#d97757"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Deka Red / SPD Red</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Layla-Style · 16 frames</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Deka Red&#39;)" class="w-full py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-primary" data-in-cart="true">In Pack ✓</button>
+          </article>
+
+          <!-- Card 2: Akaranger -->
+          <article class="gallery-card bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="sentai">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#161680</span>
+              <span class="font-label text-label-sm text-outline">Goranger (1975)</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Akaranger">
+                <rect x="5" y="2" width="6" height="4" fill="#e05a47"></rect><rect x="6" y="3" width="4" height="2" fill="#e7e1de"></rect>
+                <rect x="4" y="6" width="8" height="5" fill="#e05a47"></rect><rect x="5" y="11" width="2" height="3" fill="#e05a47"></rect><rect x="9" y="11" width="2" height="3" fill="#e05a47"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Akaranger</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Kamen Rider Club-Style</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Akaranger&#39;)" class="w-full py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary" data-in-cart="false">+ Add to Pack</button>
+          </article>
+
+          <!-- Card 3: Green Ranger -->
+          <article class="gallery-card bg-surface-container border border-primary rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="sentai">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#114582</span>
+              <span class="font-label text-label-sm text-outline">Zyuranger</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Green Ranger">
+                <rect x="5" y="2" width="6" height="4" fill="#7dd3a8"></rect><rect x="6" y="3" width="4" height="2" fill="#151311"></rect>
+                <rect x="4" y="6" width="8" height="5" fill="#7dd3a8"></rect><rect x="6" y="6" width="4" height="3" fill="#f5c26b"></rect>
+                <rect x="5" y="11" width="2" height="3" fill="#7dd3a8"></rect><rect x="9" y="11" width="2" height="3" fill="#7dd3a8"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Dragon / Green Ranger</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Power Rangers Genesis-Style</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Dragon Ranger&#39;)" class="w-full py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-primary" data-in-cart="true">In Pack ✓</button>
+          </article>
+
+          <!-- Card 4: Super Mario -->
+          <article class="gallery-card bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="classics">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#001042</span>
+              <span class="font-label text-label-sm text-outline">Nintendo NES</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Super Mario">
+                <rect x="5" y="2" width="6" height="2" fill="#d97757"></rect><rect x="5" y="4" width="6" height="3" fill="#ffb59e"></rect>
+                <rect x="4" y="7" width="8" height="4" fill="#d97757"></rect><rect x="5" y="11" width="2" height="3" fill="#ffb59e"></rect><rect x="9" y="11" width="2" height="3" fill="#ffb59e"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Super Mario (NES)</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Classic 8-Bit Platformer</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Super Mario&#39;)" class="w-full py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary" data-in-cart="false">+ Add to Pack</button>
+          </article>
+
+          <!-- Card 5: Sonic Speedster -->
+          <article class="gallery-card bg-surface-container border border-primary rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="classics">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#008814</span>
+              <span class="font-label text-label-sm text-outline">Sega Genesis</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Sonic Speedster">
+                <rect x="4" y="2" width="7" height="5" fill="#f5c26b"></rect><rect x="5" y="7" width="6" height="4" fill="#e7e1de"></rect>
+                <rect x="5" y="11" width="2" height="3" fill="#d97757"></rect><rect x="9" y="11" width="2" height="3" fill="#d97757"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Sonic Speedster</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">16-Bit Dash &amp; Spin</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Sonic Speedster&#39;)" class="w-full py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-primary" data-in-cart="true">In Pack ✓</button>
+          </article>
+
+          <!-- Card 6: Lord Zedd -->
+          <article class="gallery-card bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="villains">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#577096</span>
+              <span class="font-label text-label-sm text-outline">MMPR Villain</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Lord Zedd">
+                <rect x="5" y="1" width="6" height="5" fill="#cdc5bb"></rect><rect x="6" y="3" width="4" height="1" fill="#ffb4ab"></rect>
+                <rect x="4" y="6" width="8" height="5" fill="#ffb4ab"></rect><rect x="5" y="11" width="2" height="3" fill="#cdc5bb"></rect><rect x="9" y="11" width="2" height="3" fill="#cdc5bb"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Lord Zedd</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Custom Boss Sprite</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Lord Zedd&#39;)" class="w-full py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary" data-in-cart="false">+ Add to Pack</button>
+          </article>
+
+          <!-- Card 7: Tyrannosaurus Dinozord -->
+          <article class="gallery-card bg-surface-container border border-primary rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="zords">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#597278</span>
+              <span class="font-label text-label-sm text-outline">MMPR Zord</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Tyrannosaurus Dinozord">
+                <rect x="4" y="2" width="8" height="4" fill="#d97757"></rect><rect x="9" y="3" width="3" height="2" fill="#f5c26b"></rect>
+                <rect x="3" y="6" width="9" height="5" fill="#d97757"></rect><rect x="4" y="11" width="3" height="3" fill="#cdc5bb"></rect><rect x="9" y="11" width="3" height="3" fill="#cdc5bb"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Tyrannosaurus Dinozord</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Finisher Specialist</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Dinozord&#39;)" class="w-full py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-primary" data-in-cart="true">In Pack ✓</button>
+          </article>
+
+          <!-- Card 8: Gokai Red -->
+          <article class="gallery-card bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change" data-cat="sentai">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">#228407</span>
+              <span class="font-label text-label-sm text-outline">Gokaiger</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+              <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="Gokai Red">
+                <rect x="4" y="2" width="8" height="4" fill="#d97757"></rect><rect x="6" y="3" width="4" height="2" fill="#151311"></rect>
+                <rect x="4" y="6" width="8" height="5" fill="#d97757"></rect><rect x="6" y="6" width="4" height="5" fill="#f5c26b"></rect>
+                <rect x="5" y="11" width="2" height="3" fill="#151311"></rect><rect x="9" y="11" width="2" height="3" fill="#151311"></rect>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Gokai Red</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Layla-Style · Pirate Squad</p>
+            </div>
+            <button type="button" onclick="toggleCartItem(this, &#39;Gokai Red&#39;)" class="w-full py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary" data-in-cart="false">+ Add to Pack</button>
+          </article>
+
+        </div>
+
+        <!-- Infinite Scroll Loader + Sticky Pack Cart Bar -->
+        <div class="flex flex-col items-center gap-gutter-md pt-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-mono text-mono-sm text-outline">
+            <span>Showing 8 of 66+ sprites • Scroll for more</span>
+          </div>
+
+          <div class="w-full bg-surface-container-high border border-primary rounded-lg p-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-on-surface"><span id="cart-bar-count">4</span> Sprites Selected in Your Pack</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Ready to map sprites to Claude events and generate your pack code.</span>
+              </div>
+            </div>
+            <a href="../claude-hero-cart/ClaudeHeroCart.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change whitespace-nowrap">
+              <span>Go to Pack Cart &amp; Map Events</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: INTEGRATED SLASH COMMANDS (Matching Claudetones CLI table) -->
+      <section id="slash-commands" class="border-t border-outline-variant bg-surface-container-lowest">
+        <div class="max-w-5xl mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
+          <div class="text-center flex flex-col items-center gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-primary uppercase tracking-wider">CLI Command Palette</span>
+            <h2 class="font-display text-headline-lg text-on-surface" data-design-text-token="headline-lg">Integrated Slash Commands</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Swap companions, assign sprites to specific events, or summon your squad without leaving Claude Code.
+            </p>
+          </div>
+
+          <div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface-container-low">
+                    <th class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">COMMAND</th>
+                    <th class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">PARAMETERS</th>
+                    <th class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">BEHAVIOR DESCRIPTION</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant font-body text-body-sm">
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-primary">/hero &lt;id&gt;</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">[slug]</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Equips the chosen sprite companion on the AbovePrompt band immediately.</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-primary">/hero event</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">&lt;event&gt; &lt;id&gt;</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Assigns a specific spriter to a lifecycle event (e.g. Bash, Edit, Finisher).</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-primary">/hero squad</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">[auto|off]</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Spawns matching squadmate sprites alongside your hero when subagents run.</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-primary">/hero random</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">[series]</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Rotates companions from the 66-asset catalog on every new session.</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-primary">/hero pause</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-outline">[none]</td>
+                    <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Pauses companion animations while keeping session telemetry active.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-display text-headline-md text-on-surface">claude hero</span>
+          <span class="font-body text-body-sm text-outline">100% Free &amp; Open-Source Claude Code Companion Portal</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg font-label text-label-sm text-outline">
+          <a href="#claude-desktop-demo" class="hover:text-on-surface">Live Demo</a>
+          <a href="#event-loadout" class="hover:text-on-surface">Event Loadout</a>
+          <a href="#sprite-gallery" class="hover:text-on-surface">Sprite Gallery</a>
+          <span>MIT Licensed</span>
+        </div>
+      </div>
+    </footer>
+
   </div>
-</body>
-</html>
+
+  
+  <script>
+    const FULL_CATALOG = [
+  {
+    "id": "super-mario",
+    "assetId": "001042",
+    "name": "Super Mario",
+    "style": "Classic 8-Bit Platformer",
+    "section": "Super Mario Bros.",
+    "series": "Nintendo Classics",
+    "year": 1985,
+    "category": "classics",
+    "color": "#d97757",
+    "url": "https://www.spriters-resource.com/nes/supermariobros/"
+  },
+  {
+    "id": "luigi",
+    "assetId": "002048",
+    "name": "Luigi",
+    "style": "16-Bit Plumber Platformer",
+    "section": "Super Mario World",
+    "series": "Nintendo Classics",
+    "year": 1990,
+    "category": "classics",
+    "color": "#7dd3a8",
+    "url": "https://www.spriters-resource.com/snes/supermarioworld/"
+  },
+  {
+    "id": "sonic-speed",
+    "assetId": "008814",
+    "name": "Sonic Speedster",
+    "style": "16-Bit Dash & Spin",
+    "section": "Sonic The Hedgehog",
+    "series": "Sega Genesis Archive",
+    "year": 1991,
+    "category": "classics",
+    "color": "#38bdf8",
+    "url": "https://www.spriters-resource.com/genesis/sonic1/"
+  },
+  {
+    "id": "tails-flyer",
+    "assetId": "008815",
+    "name": "Tails Flyer",
+    "style": "Two-Tailed Tech Prodigy",
+    "section": "Sonic The Hedgehog 2",
+    "series": "Sega Genesis Archive",
+    "year": 1992,
+    "category": "classics",
+    "color": "#f5c26b",
+    "url": "https://www.spriters-resource.com/genesis/sonic2/"
+  },
+  {
+    "id": "mega-man",
+    "assetId": "003310",
+    "name": "Mega Buster",
+    "style": "Capcom Blue Bomber",
+    "section": "Mega Man 2",
+    "series": "Capcom Classics",
+    "year": 1988,
+    "category": "classics",
+    "color": "#60a5fa",
+    "url": "https://www.spriters-resource.com/nes/megaman2/"
+  },
+  {
+    "id": "akaranger-krc",
+    "assetId": "161680",
+    "name": "Akaranger",
+    "style": "Kamen Rider Club-Style",
+    "section": "Star Rangers / Himitsu Sentai Goranger",
+    "series": "Himitsu Sentai Goranger",
+    "year": 1975,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/161680/",
+    "color": "#d97757"
+  },
+  {
+    "id": "akaranger-layla",
+    "assetId": "226693",
+    "name": "Akaranger",
+    "style": "Layla-Style",
+    "section": "Star Rangers / Himitsu Sentai Goranger",
+    "series": "Himitsu Sentai Goranger",
+    "year": 1975,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/226693/",
+    "color": "#d97757"
+  },
+  {
+    "id": "aoranger-krc",
+    "assetId": "162067",
+    "name": "Aoranger",
+    "style": "Kamen Rider Club-Style",
+    "section": "Star Rangers / Himitsu Sentai Goranger",
+    "series": "Himitsu Sentai Goranger",
+    "year": 1975,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/162067/",
+    "color": "#3b82f6"
+  },
+  {
+    "id": "gorenger-atari",
+    "assetId": "242793",
+    "name": "Himitsu Sentai Gorenger",
+    "style": "Atari-Style",
+    "section": "Star Rangers / Himitsu Sentai Goranger",
+    "series": "Himitsu Sentai Goranger",
+    "year": 1975,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/242793/",
+    "color": "#d97757"
+  },
+  {
+    "id": "gorenger-karaoke",
+    "assetId": "246332",
+    "name": "Himitsu Sentai Gorenger",
+    "style": "Karaoke Studio-Style",
+    "section": "Star Rangers / Himitsu Sentai Goranger",
+    "series": "Himitsu Sentai Goranger",
+    "year": 1975,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/246332/",
+    "color": "#d97757"
+  },
+  {
+    "id": "kiranger-krc",
+    "assetId": "162068",
+    "name": "Kiranger",
+    "style": "Kamen Rider Club-Style",
+    "section": "Star Rangers / Himitsu Sentai Goranger",
+    "series": "Himitsu Sentai Goranger",
+    "year": 1975,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/162068/",
+    "color": "#facc15"
+  },
+  {
+    "id": "midoranger-krc",
+    "assetId": "162070",
+    "name": "Midoranger",
+    "style": "Kamen Rider Club-Style",
+    "section": "Star Rangers / Himitsu Sentai Goranger",
+    "series": "Himitsu Sentai Goranger",
+    "year": 1975,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/162070/",
+    "color": "#7dd3a8"
+  },
+  {
+    "id": "momoranger-krc",
+    "assetId": "162069",
+    "name": "Momoranger",
+    "style": "Kamen Rider Club-Style",
+    "section": "Star Rangers / Himitsu Sentai Goranger",
+    "series": "Himitsu Sentai Goranger",
+    "year": 1975,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/162069/",
+    "color": "#f472b6"
+  },
+  {
+    "id": "battle-japan-layla",
+    "assetId": "578512",
+    "name": "Battle Japan",
+    "style": "Layla-Style",
+    "section": "Battle Fever J",
+    "series": "Battle Fever J",
+    "year": 1979,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/578512/",
+    "color": "#d97757"
+  },
+  {
+    "id": "vul-eagle-layla",
+    "assetId": "503634",
+    "name": "Vul Eagle",
+    "style": "Layla-Style",
+    "section": "Sunvulcan / Taiyou Sentai Sun Vulcan",
+    "series": "Taiyou Sentai Sun Vulcan",
+    "year": 1981,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/503634/",
+    "color": "#d97757"
+  },
+  {
+    "id": "red-mask-layla",
+    "assetId": "227223",
+    "name": "Red Mask",
+    "style": "Layla-Style",
+    "section": "Maskman / Hikari Sentai Maskman",
+    "series": "Hikari Sentai Maskman",
+    "year": 1987,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/227223/",
+    "color": "#d97757"
+  },
+  {
+    "id": "x1-mask-karaoke",
+    "assetId": "245148",
+    "name": "X1 Mask",
+    "style": "Karaoke Studio-Style",
+    "section": "Maskman / Hikari Sentai Maskman",
+    "series": "Hikari Sentai Maskman",
+    "year": 1987,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/245148/",
+    "color": "#d97757"
+  },
+  {
+    "id": "red-hawk-layla",
+    "assetId": "227046",
+    "name": "Red Hawk",
+    "style": "Layla-Style",
+    "section": "Jetman / Choujin Sentai Jetman",
+    "series": "Choujin Sentai Jetman",
+    "year": 1991,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/227046/",
+    "color": "#d97757"
+  },
+  {
+    "id": "tyranno-ranger-layla",
+    "assetId": "227132",
+    "name": "Tyranno Ranger / Red Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers / Kyouryuu Sentai Zyuranger",
+    "series": "Kyouryuu Sentai Zyuranger",
+    "year": 1992,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/227132/",
+    "color": "#d97757"
+  },
+  {
+    "id": "green-ranger-genesis",
+    "assetId": "114582",
+    "name": "Green Ranger",
+    "style": "Power Rangers Genesis-Style",
+    "section": "Power Rangers / Kyouryuu Sentai Zyuranger",
+    "series": "Kyouryuu Sentai Zyuranger",
+    "year": 1992,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/114582/",
+    "color": "#7dd3a8"
+  },
+  {
+    "id": "green-ranger-smm",
+    "assetId": "112358",
+    "name": "Green Ranger",
+    "style": "Super Mario Maker-Style",
+    "section": "Power Rangers / Kyouryuu Sentai Zyuranger",
+    "series": "Kyouryuu Sentai Zyuranger",
+    "year": 1992,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/112358/",
+    "color": "#7dd3a8"
+  },
+  {
+    "id": "lord-zedd",
+    "assetId": "577096",
+    "name": "Lord Zedd",
+    "style": "Custom",
+    "section": "Power Rangers / Kyouryuu Sentai Zyuranger",
+    "series": "Mighty Morphin Power Rangers",
+    "year": 1993,
+    "category": "villains",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577096/",
+    "color": "#ffb4ab"
+  },
+  {
+    "id": "rita-repulsa",
+    "assetId": "577106",
+    "name": "Rita Repulsa",
+    "style": "Custom",
+    "section": "Power Rangers / Kyouryuu Sentai Zyuranger",
+    "series": "Mighty Morphin Power Rangers",
+    "year": 1993,
+    "category": "villains",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577106/",
+    "color": "#10b981"
+  },
+  {
+    "id": "ivan-ooze",
+    "assetId": "577088",
+    "name": "Ivan Ooze",
+    "style": "Custom",
+    "section": "Power Rangers / Kyouryuu Sentai Zyuranger",
+    "series": "MMPR The Movie",
+    "year": 1995,
+    "category": "villains",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577088/",
+    "color": "#a855f7"
+  },
+  {
+    "id": "madam-woe",
+    "assetId": "577098",
+    "name": "Madam Woe",
+    "style": "Custom",
+    "section": "Power Rangers / Kyouryuu Sentai Zyuranger",
+    "series": "Mighty Morphin Power Rangers",
+    "year": 1993,
+    "category": "villains",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577098/",
+    "color": "#ffb4ab"
+  },
+  {
+    "id": "cyclopsis-phase2",
+    "assetId": "577086",
+    "name": "Cyclopsis Phase 2",
+    "style": "Custom",
+    "section": "Power Rangers / Kyouryuu Sentai Zyuranger",
+    "series": "Mighty Morphin Power Rangers",
+    "year": 1993,
+    "category": "villains",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577086/",
+    "color": "#ffb4ab"
+  },
+  {
+    "id": "dark-warrior",
+    "assetId": "577085",
+    "name": "Dark Warrior",
+    "style": "Custom",
+    "section": "Power Rangers / Kyouryuu Sentai Zyuranger",
+    "series": "Mighty Morphin Power Rangers",
+    "year": 1993,
+    "category": "villains",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577085/",
+    "color": "#ffb4ab"
+  },
+  {
+    "id": "dulcea",
+    "assetId": "577087",
+    "name": "Dulcea",
+    "style": "Custom",
+    "section": "Power Rangers / Kyouryuu Sentai Zyuranger",
+    "series": "MMPR The Movie",
+    "year": 1995,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577087/",
+    "color": "#d97757"
+  },
+  {
+    "id": "minotaur",
+    "assetId": "577101",
+    "name": "Minotaur",
+    "style": "Custom",
+    "section": "Power Rangers / Kyouryuu Sentai Zyuranger",
+    "series": "Mighty Morphin Power Rangers",
+    "year": 1993,
+    "category": "villains",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577101/",
+    "color": "#ffb4ab"
+  },
+  {
+    "id": "mutitus",
+    "assetId": "577102",
+    "name": "Mutitus",
+    "style": "Custom",
+    "section": "Power Rangers / Kyouryuu Sentai Zyuranger",
+    "series": "Mighty Morphin Power Rangers",
+    "year": 1993,
+    "category": "villains",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577102/",
+    "color": "#ffb4ab"
+  },
+  {
+    "id": "scorpitron",
+    "assetId": "577112",
+    "name": "Scorpitron",
+    "style": "Custom",
+    "section": "Power Rangers / Kyouryuu Sentai Zyuranger",
+    "series": "MMPR The Movie",
+    "year": 1995,
+    "category": "villains",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577112/",
+    "color": "#ffb4ab"
+  },
+  {
+    "id": "tyrannosaurus-dinozord",
+    "assetId": "597278",
+    "name": "Tyrannosaurus Dinozord",
+    "style": "Custom",
+    "section": "Power Rangers / Kyouryuu Sentai Zyuranger",
+    "series": "Mighty Morphin Power Rangers",
+    "year": 1993,
+    "category": "zords",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/597278/",
+    "color": "#f5c26b"
+  },
+  {
+    "id": "ryuu-ranger-layla",
+    "assetId": "586651",
+    "name": "Ryuu Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers / Gosei Sentai Dairanger",
+    "series": "Gosei Sentai Dairanger",
+    "year": 1993,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/586651/",
+    "color": "#d97757"
+  },
+  {
+    "id": "mega-tigerzord-gg",
+    "assetId": "577099",
+    "name": "Mega Tigerzord",
+    "style": "Game Gear-Style",
+    "section": "Power Rangers / Gosei Sentai Dairanger",
+    "series": "Mighty Morphin Power Rangers Season 2",
+    "year": 1994,
+    "category": "zords",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577099/",
+    "color": "#f5c26b"
+  },
+  {
+    "id": "tigerzord-nexus",
+    "assetId": "577115",
+    "name": "Tigerzord",
+    "style": "Power Nexus style",
+    "section": "Power Rangers / Gosei Sentai Dairanger",
+    "series": "Mighty Morphin Power Rangers Season 2",
+    "year": 1994,
+    "category": "zords",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577115/",
+    "color": "#f5c26b"
+  },
+  {
+    "id": "lipsyncher-nexus",
+    "assetId": "577094",
+    "name": "Lipsyncher",
+    "style": "Power Nexus style",
+    "section": "Power Rangers / Gosei Sentai Dairanger",
+    "series": "MMPR Season 2",
+    "year": 1994,
+    "category": "villains",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577094/",
+    "color": "#ffb4ab"
+  },
+  {
+    "id": "silver-horns-nexus",
+    "assetId": "577114",
+    "name": "Silver Horns",
+    "style": "Power Nexus style",
+    "section": "Power Rangers / Gosei Sentai Dairanger",
+    "series": "MMPR Season 2",
+    "year": 1994,
+    "category": "villains",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577114/",
+    "color": "#ffb4ab"
+  },
+  {
+    "id": "ninja-red-layla",
+    "assetId": "577607",
+    "name": "Ninja Red",
+    "style": "Layla-Style",
+    "section": "Mighty Morphin Alien Rangers / Ninja Sentai Kakuranger",
+    "series": "Ninja Sentai Kakuranger",
+    "year": 1994,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577607/",
+    "color": "#d97757"
+  },
+  {
+    "id": "ninja-megazord-gg",
+    "assetId": "577104",
+    "name": "Ninja Megazord",
+    "style": "Game Gear style",
+    "section": "Power Rangers / Ninja Sentai Kakuranger",
+    "series": "MMPR Season 3",
+    "year": 1995,
+    "category": "zords",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577104/",
+    "color": "#f5c26b"
+  },
+  {
+    "id": "shogun-nexus",
+    "assetId": "577113",
+    "name": "Shogun Megazord",
+    "style": "Power Nexus style",
+    "section": "Power Rangers / Ninja Sentai Kakuranger",
+    "series": "MMPR Season 3",
+    "year": 1995,
+    "category": "zords",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577113/",
+    "color": "#f5c26b"
+  },
+  {
+    "id": "oh-red-layla",
+    "assetId": "257674",
+    "name": "Oh Red / Zeo Ranger V Red",
+    "style": "Layla-Style",
+    "section": "Power Rangers Zeo / Chouriki Sentai Ohranger",
+    "series": "Chouriki Sentai Ohranger",
+    "year": 1995,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/257674/",
+    "color": "#d97757"
+  },
+  {
+    "id": "red-racer-layla",
+    "assetId": "555379",
+    "name": "Red Racer / Red Turbo Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers Turbo / Gekisou Sentai Carranger",
+    "series": "Gekisou Sentai Carranger",
+    "year": 1996,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/555379/",
+    "color": "#d97757"
+  },
+  {
+    "id": "mega-red-layla",
+    "assetId": "577608",
+    "name": "Mega Red / Red Space Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers in Space / Denji Sentai Megaranger",
+    "series": "Denji Sentai Megaranger",
+    "year": 1997,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577608/",
+    "color": "#d97757"
+  },
+  {
+    "id": "ginga-red-layla",
+    "assetId": "577609",
+    "name": "Ginga Red / Red Galaxy Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers Lost Galaxy / Seijuu Sentai Gingaman",
+    "series": "Seijuu Sentai Gingaman",
+    "year": 1998,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577609/",
+    "color": "#d97757"
+  },
+  {
+    "id": "go-red-layla",
+    "assetId": "555380",
+    "name": "Go Red / Red Lightspeed Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers Lightspeed Rescue / Kyuukyuu Sentai GoGoFive",
+    "series": "Kyuukyuu Sentai GoGoFive",
+    "year": 1999,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/555380/",
+    "color": "#d97757"
+  },
+  {
+    "id": "time-red-layla",
+    "assetId": "555381",
+    "name": "Time Red / Red Time Force Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers Time Force / Mirai Sentai Timeranger",
+    "series": "Mirai Sentai Timeranger",
+    "year": 2000,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/555381/",
+    "color": "#d97757"
+  },
+  {
+    "id": "gao-red-layla",
+    "assetId": "227181",
+    "name": "Gao Red / Red Wild Force Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers Wild Force / Hyakujuu Sentai Gaoranger",
+    "series": "Hyakujuu Sentai Gaoranger",
+    "year": 2001,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/227181/",
+    "color": "#3b82f6"
+  },
+  {
+    "id": "hurricane-red-layla",
+    "assetId": "577610",
+    "name": "Hurricane Red / Red Wind Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers Ninja Storm / Ninpuu Sentai Hurricaneger",
+    "series": "Ninpuu Sentai Hurricaneger",
+    "year": 2002,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577610/",
+    "color": "#d97757"
+  },
+  {
+    "id": "aba-red-layla",
+    "assetId": "577611",
+    "name": "Aba Red / Red Dino Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers Dino Thunder / Bakuryuu Sentai Abaranger",
+    "series": "Bakuryuu Sentai Abaranger",
+    "year": 2003,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577611/",
+    "color": "#d97757"
+  },
+  {
+    "id": "deka-red-layla",
+    "assetId": "577612",
+    "name": "Deka Red / SPD Red Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers S.P.D. / Tokusou Sentai Dekaranger",
+    "series": "Tokusou Sentai Dekaranger",
+    "year": 2004,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577612/",
+    "color": "#d97757"
+  },
+  {
+    "id": "magi-red-layla",
+    "assetId": "228304",
+    "name": "Magi Red / Red Mystic Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers Mystic Force / Mahou Sentai Magiranger",
+    "series": "Mahou Sentai Magiranger",
+    "year": 2005,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/228304/",
+    "color": "#d97757"
+  },
+  {
+    "id": "bouken-red-layla",
+    "assetId": "228379",
+    "name": "Bouken Red / Red Overdrive Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers Operation Overdrive / GoGo Sentai Boukenger",
+    "series": "GoGo Sentai Boukenger",
+    "year": 2006,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/228379/",
+    "color": "#d97757"
+  },
+  {
+    "id": "geki-red-layla",
+    "assetId": "577613",
+    "name": "Geki Red / Red Jungle Fury Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers Jungle Fury / Juken Sentai Gekiranger",
+    "series": "Juken Sentai Gekiranger",
+    "year": 2007,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577613/",
+    "color": "#facc15"
+  },
+  {
+    "id": "go-on-red-layla",
+    "assetId": "577614",
+    "name": "Go-on Red / Ranger Operator Red",
+    "style": "Layla-Style",
+    "section": "Power Rangers RPM / Engine Sentai Go-onger",
+    "series": "Engine Sentai Go-onger",
+    "year": 2008,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577614/",
+    "color": "#d97757"
+  },
+  {
+    "id": "shinken-red-famicom",
+    "assetId": "223274",
+    "name": "Shinken Red",
+    "style": "Jetman Famicom-Style",
+    "section": "Power Rangers (Super) Samurai / Samurai Sentai Shinkenger",
+    "series": "Samurai Sentai Shinkenger",
+    "year": 2009,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/223274/",
+    "color": "#d97757"
+  },
+  {
+    "id": "shinken-red-layla",
+    "assetId": "227233",
+    "name": "Shinken Red / Red Samurai Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers (Super) Samurai / Samurai Sentai Shinkenger",
+    "series": "Samurai Sentai Shinkenger",
+    "year": 2009,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/227233/",
+    "color": "#d97757"
+  },
+  {
+    "id": "gosei-red-layla",
+    "assetId": "577615",
+    "name": "Gosei Red / Red Megaforce Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers Megaforce / Tensou Sentai Goseiger",
+    "series": "Tensou Sentai Goseiger",
+    "year": 2010,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577615/",
+    "color": "#d97757"
+  },
+  {
+    "id": "gokai-red-gbc",
+    "assetId": "488032",
+    "name": "Gokai Red",
+    "style": "GameBoy Color Style",
+    "section": "Power Rangers Super Megaforce / Kaizoku Sentai Gokaiger",
+    "series": "Kaizoku Sentai Gokaiger",
+    "year": 2011,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/488032/",
+    "color": "#d97757"
+  },
+  {
+    "id": "gokai-red-layla",
+    "assetId": "228407",
+    "name": "Gokai Red / Red Super Megaforce Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers Super Megaforce / Kaizoku Sentai Gokaiger",
+    "series": "Kaizoku Sentai Gokaiger",
+    "year": 2011,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/228407/",
+    "color": "#d97757"
+  },
+  {
+    "id": "red-buster-layla",
+    "assetId": "586656",
+    "name": "Red Buster / Red Beast Morphers Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers Beast Morphers / Tokumei Sentai Go-Busters",
+    "series": "Tokumei Sentai Go-Busters",
+    "year": 2012,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/586656/",
+    "color": "#d97757"
+  },
+  {
+    "id": "akaninger-layla",
+    "assetId": "586663",
+    "name": "Akaninger / Red Ninja Steel Ranger",
+    "style": "Layla-Style",
+    "section": "Power Rangers (Super) Ninja Steel / Shuriken Sentai Ninninger",
+    "series": "Shuriken Sentai Ninninger",
+    "year": 2015,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/586663/",
+    "color": "#d97757"
+  },
+  {
+    "id": "zyuoh-eagle-layla",
+    "assetId": "230878",
+    "name": "Zyuoh Eagle",
+    "style": "Layla-Style",
+    "section": "Doubutsu Sentai Zyuohger",
+    "series": "Doubutsu Sentai Zyuohger",
+    "year": 2016,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/230878/",
+    "color": "#d97757"
+  },
+  {
+    "id": "lupin-red-layla",
+    "assetId": "227921",
+    "name": "Lupin Red",
+    "style": "Layla-Style",
+    "section": "Kaitou Sentai Lupinranger VS Keisatsu Sentai Patranger",
+    "series": "Lupinranger VS Patranger",
+    "year": 2018,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/227921/",
+    "color": "#d97757"
+  },
+  {
+    "id": "patren-1gou-layla",
+    "assetId": "228154",
+    "name": "Patren 1gou",
+    "style": "Layla-Style",
+    "section": "Kaitou Sentai Lupinranger VS Keisatsu Sentai Patranger",
+    "series": "Lupinranger VS Patranger",
+    "year": 2018,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/228154/",
+    "color": "#d97757"
+  },
+  {
+    "id": "kiramai-red-layla",
+    "assetId": "577620",
+    "name": "Kiramai Red",
+    "style": "Layla-Style",
+    "section": "Mashin Sentai Kiramager",
+    "series": "Mashin Sentai Kiramager",
+    "year": 2020,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/577620/",
+    "color": "#facc15"
+  },
+  {
+    "id": "zenkaiser-layla",
+    "assetId": "229071",
+    "name": "Zenkaiser",
+    "style": "Layla-Style",
+    "section": "Kikai Sentai Zenkaiger",
+    "series": "Kikai Sentai Zenkaiger",
+    "year": 2021,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/229071/",
+    "color": "#d97757"
+  },
+  {
+    "id": "don-momotaro-layla",
+    "assetId": "555136",
+    "name": "Don Momotaro",
+    "style": "Layla-Style",
+    "section": "Avataro Sentai Donbrothers",
+    "series": "Avataro Sentai Donbrothers",
+    "year": 2022,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/555136/",
+    "color": "#f472b6"
+  },
+  {
+    "id": "kuwagata-ohger-layla",
+    "assetId": "555137",
+    "name": "Kuwagata Ohger",
+    "style": "Layla-Style",
+    "section": "Ohsama Sentai King-Ohger",
+    "series": "Ohsama Sentai King-Ohger",
+    "year": 2023,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/555137/",
+    "color": "#d97757"
+  },
+  {
+    "id": "boonboomger-team-layla",
+    "assetId": "227769",
+    "name": "Bakuage Sentai Boonboomger Team",
+    "style": "Layla-Style",
+    "section": "Bakuage Sentai Boonboomger",
+    "series": "Bakuage Sentai Boonboomger",
+    "year": 2024,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/227769/",
+    "color": "#d97757"
+  },
+  {
+    "id": "bun-red-layla",
+    "assetId": "578536",
+    "name": "Bun Red",
+    "style": "Layla-Style",
+    "section": "Bakuage Sentai Boonboomger",
+    "series": "Bakuage Sentai Boonboomger",
+    "year": 2024,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/578536/",
+    "color": "#d97757"
+  },
+  {
+    "id": "gozyu-wolf-layla",
+    "assetId": "494255",
+    "name": "Gozyu Wolf",
+    "style": "Layla-Style",
+    "section": "Number 1 Sentai Gozyuger",
+    "series": "Number 1 Sentai Gozyuger",
+    "year": 2025,
+    "category": "sentai",
+    "url": "https://www.spriters-resource.com/custom_edited/powerrangerssupersentaicustoms/asset/494255/",
+    "color": "#d97757"
+  }
+];
+
+    let activeTargetEvent = 'session.start';
+    let activeTargetSlotId = 'slot-session-start';
+
+    // Current event assignments
+    const currentAssignments = {
+      'session.start': 'Crimson Ranger',
+      'turn.start': 'Akaranger',
+      'turn.start > 8s': 'Dragon Ranger',
+      'tool.call: Bash': 'Sonic Speedster',
+      'tool.call: Edit': 'Super Mario',
+      'isError: true': 'Lord Zedd',
+      'turn.complete': 'Tyrannosaurus Dinozord',
+    };
+
+    function switchEnv(env) {
+      const tabDesktop = document.getElementById('tab-desktop');
+      const tabTerminal = document.getElementById('tab-terminal');
+      const panelDesktop = document.getElementById('panel-desktop');
+      const panelTerminal = document.getElementById('panel-terminal');
+
+      if (env === 'desktop') {
+        tabDesktop.setAttribute('aria-selected', 'true');
+        tabDesktop.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change';
+        tabTerminal.setAttribute('aria-selected', 'false');
+        tabTerminal.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+        panelDesktop.classList.remove('hidden');
+        panelTerminal.classList.add('hidden');
+      } else {
+        tabTerminal.setAttribute('aria-selected', 'true');
+        tabTerminal.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change';
+        tabDesktop.setAttribute('aria-selected', 'false');
+        tabDesktop.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+        panelTerminal.classList.remove('hidden');
+        panelDesktop.classList.add('hidden');
+      }
+    }
+
+    function selectSequenceStep(index, eventTag, badge, speech, heroName, color, showSquad) {
+      const steps = document.querySelectorAll('.seq-step');
+      steps.forEach((s, i) => {
+        if (i === index) {
+          s.classList.add('bg-surface-container-high', 'border-primary');
+          s.classList.remove('bg-surface-container-low', 'border-outline-variant');
+        } else {
+          s.classList.remove('bg-surface-container-high', 'border-primary');
+          s.classList.add('bg-surface-container-low', 'border-outline-variant');
+        }
+      });
+
+      document.getElementById('seq-active-name').textContent = heroName;
+      document.getElementById('seq-active-event').textContent = eventTag;
+
+      document.getElementById('desktop-hero-name').textContent = heroName;
+      document.getElementById('desktop-state-badge').textContent = '(' + badge + ')';
+      document.getElementById('desktop-speech').textContent = speech;
+      document.getElementById('desktop-event-tag').textContent = eventTag;
+
+      document.getElementById('term-hero-name').textContent = '⚡ ' + heroName;
+      document.getElementById('term-state-badge').textContent = '(' + badge + ')';
+      document.getElementById('term-speech').textContent = '💬 ' + speech;
+      document.getElementById('terminal-live-log').textContent = '→ Event [' + eventTag + '] → ' + heroName + ': ' + speech;
+
+      // Recolor animated SVG sprites in both surfaces
+      if (color) {
+        const dHero = document.getElementById('desktop-hero-sprite');
+        const tHero = document.getElementById('term-hero-sprite');
+        if (dHero) {
+          dHero.querySelectorAll('rect:not([fill="#151311"]):not([fill="#e7e1de"])').forEach(r => r.setAttribute('fill', color));
+        }
+        if (tHero) {
+          tHero.querySelectorAll('rect:not([fill="#151311"]):not([fill="#e7e1de"])').forEach(r => r.setAttribute('fill', color));
+        }
+      }
+
+      const dSquad = document.getElementById('desktop-squad-sprite');
+      const tSquad = document.getElementById('term-squad-sprite');
+      if (showSquad) {
+        if (dSquad) dSquad.classList.remove('hidden');
+        if (tSquad) tSquad.classList.remove('hidden');
+      } else {
+        if (dSquad) dSquad.classList.add('hidden');
+        if (tSquad) tSquad.classList.add('hidden');
+      }
+    }
+
+    function setTargetEvent(eventTag, slotId) {
+      activeTargetEvent = eventTag;
+      activeTargetSlotId = slotId;
+      document.getElementById('target-event-label').textContent = eventTag;
+      // Scroll gently to gallery so user can pick
+      document.getElementById('sprite-gallery').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function assignCompanion(name, color, slug) {
+      currentAssignments[activeTargetEvent] = name;
+      const slot = document.getElementById(activeTargetSlotId);
+      if (slot) slot.textContent = name;
+      document.getElementById('term-prompt-cmd').textContent = '/hero event ' + activeTargetEvent + ' ' + (slug || name.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+      selectSequenceStep(0, activeTargetEvent, 'EQUIPPED', name + ' assigned to ' + activeTargetEvent, name, color, false);
+      showToast('Assigned ' + name + ' to [' + activeTargetEvent + ']!');
+    }
+
+    function renderDynamicGallery(items) {
+      const grid = document.getElementById('gallery-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      if (items.length === 0) {
+        grid.innerHTML = '<div class="col-span-4 p-8 text-center text-on-surface-variant font-mono">No matching sprites found in Spriters Resource catalog.</div>';
+        return;
+      }
+
+      items.forEach(hero => {
+        const card = document.createElement('article');
+        card.className = 'gallery-card bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change cursor-pointer';
+        card.setAttribute('data-cat', hero.category);
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-primary">#${hero.assetId || 'SPRITE'}</span>
+            <span class="font-label text-label-sm text-outline truncate max-w-[130px]">${hero.series || 'Custom'}</span>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-center">
+            <svg class="w-12 h-12 pixel-art" viewBox="0 0 16 16" aria-label="${hero.name}">
+              <rect x="5" y="2" width="6" height="4" fill="${hero.color}"></rect>
+              <rect x="6" y="3" width="4" height="2" fill="#151311"></rect>
+              <rect x="4" y="6" width="8" height="5" fill="${hero.color}"></rect>
+              <rect x="6" y="6" width="4" height="4" fill="#e7e1de"></rect>
+              <rect x="5" y="11" width="2" height="3" fill="${hero.color}"></rect>
+              <rect x="9" y="11" width="2" height="3" fill="${hero.color}"></rect>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-title text-title-sm text-on-surface truncate">${hero.name}</h3>
+            <p class="font-body text-body-sm text-on-surface-variant truncate">${hero.style || hero.section || 'Spriters Resource'}</p>
+          </div>
+          <div class="flex gap-gutter-xs">
+            <button type="button" class="btn-assign flex-1 py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary">
+              Assign Event
+            </button>
+            <button type="button" class="btn-cart px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary" data-in-cart="false">
+              +
+            </button>
+          </div>
+        `;
+
+        // Assign Event on click
+        const assignBtn = card.querySelector('.btn-assign');
+        assignBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          assignCompanion(hero.name, hero.color, hero.id || hero.assetId);
+        });
+
+        // Click whole card to preview
+        card.addEventListener('click', () => {
+          selectSequenceStep(0, activeTargetEvent, 'PREVIEW', 'Auditioning ' + hero.name, hero.name, hero.color, false);
+        });
+
+        // Cart toggle
+        const cartBtn = card.querySelector('.btn-cart');
+        cartBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleCartItem(cartBtn, hero.name);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    let activeFilterCat = 'all';
+    function filterGallery(cat, btn) {
+      activeFilterCat = cat;
+      document.querySelectorAll('.gallery-tab').forEach(t => {
+        t.className = 'gallery-tab px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-on-surface';
+      });
+      btn.className = 'gallery-tab px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm';
+
+      applyFilters();
+    }
+
+    let searchQuery = '';
+    function filterGallerySearch(query) {
+      searchQuery = query.toLowerCase().trim();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const filtered = FULL_CATALOG.filter(hero => {
+        if (activeFilterCat !== 'all' && hero.category !== activeFilterCat) return false;
+        if (!searchQuery) return true;
+        return (
+          hero.name.toLowerCase().includes(searchQuery) ||
+          (hero.series && hero.series.toLowerCase().includes(searchQuery)) ||
+          (hero.assetId && hero.assetId.includes(searchQuery)) ||
+          (hero.style && hero.style.toLowerCase().includes(searchQuery))
+        );
+      });
+      renderDynamicGallery(filtered);
+    }
+
+    function copyInstallCmd() {
+      const cmd = 'claude plugin marketplace add parjanyaacoder/claude-hero-mod && claude plugin install claude-hero';
+      navigator.clipboard.writeText(cmd).catch(() => {});
+      const lbl = document.getElementById('copy-hero-label');
+      if (lbl) {
+        lbl.textContent = 'Copied!';
+        setTimeout(() => { lbl.textContent = 'Copy'; }, 1500);
+      }
+      showToast('Copied CLI install command to clipboard!');
+    }
+
+    function toggleCartItem(btn, name) {
+      const inCart = btn.getAttribute('data-in-cart') === 'true';
+      const card = btn.closest('.gallery-card');
+      if (inCart) {
+        btn.setAttribute('data-in-cart', 'false');
+        btn.textContent = '+';
+        btn.className = 'btn-cart px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary';
+        if (card) {
+          card.classList.remove('border-primary');
+          card.classList.add('border-outline-variant');
+        }
+      } else {
+        btn.setAttribute('data-in-cart', 'true');
+        btn.textContent = '✓';
+        btn.className = 'btn-cart px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-primary';
+        if (card) {
+          card.classList.add('border-primary');
+          card.classList.remove('border-outline-variant');
+        }
+      }
+      const count = document.querySelectorAll('[data-in-cart="true"]').length;
+      const hCount = document.getElementById('header-cart-count');
+      const bCount = document.getElementById('cart-bar-count');
+      if (hCount) hCount.textContent = count;
+      if (bCount) bCount.textContent = count;
+    }
+
+    function showToast(msg) {
+      let toast = document.getElementById('app-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'app-toast';
+        toast.className = 'fixed bottom-6 right-6 bg-primary-container text-on-primary-container px-4 py-2 rounded-lg font-mono text-mono-sm shadow-xl z-50 transition-opacity duration-200 opacity-0 pointer-events-none';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2500);
+    }
+
+    // Save configuration directly to Claude Code (~/.claude/claude_hero_events.json) or download JSON
+    async function savePackConfig() {
+      const payload = {
+        assignments: currentAssignments,
+        updatedAt: new Date().toISOString(),
+      };
+      try {
+        const res = await fetch('/api/save-event-map', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (res.ok) {
+          showToast('✅ Saved event loadout to ~/.claude/claude_hero_events.json!');
+          return;
+        }
+      } catch {}
+
+      // Fallback: download JSON
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'claude_hero_events.json';
+      a.click();
+      showToast('⬇️ Downloaded claude_hero_events.json for Claude Code!');
+    }
+
+    // Initialize gallery with all 66+ Spriters Resource assets on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDynamicGallery(FULL_CATALOG);
+
+      // Make cart bar button trigger smooth scroll to event loadout
+      const cartLink = document.querySelector('a[href="../claude-hero-cart/ClaudeHeroCart.html"]');
+      if (cartLink) {
+        cartLink.href = '#event-loadout';
+        cartLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          document.getElementById('event-loadout').scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+      const bCartLink = document.querySelector('a[href*="claude-hero-cart"]');
+      if (bCartLink) {
+        bCartLink.href = '#event-loadout';
+        bCartLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          document.getElementById('event-loadout').scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+
+</body></html>
