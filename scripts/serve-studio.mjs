@@ -143,7 +143,9 @@ export function handleStudioRequest(req, res) {
     return
   }
 
-  let relPath = url.pathname === '/' ? '/studio/index.html' : url.pathname
+  let relPath = url.pathname === '/' || url.pathname === '/studio' || url.pathname === '/studio/'
+    ? '/studio/index.html'
+    : url.pathname
   const safePath = resolve(ROOT, '.' + relPath)
   if (!safePath.startsWith(ROOT) || !existsSync(safePath)) {
     res.writeHead(404, { 'Content-Type': 'text/plain' })

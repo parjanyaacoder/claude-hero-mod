@@ -792,6 +792,25 @@
         if (res.ok) {
           fullCatalog = await res.json()
           renderCatalog()
+          return
+        }
+      } catch {}
+
+      try {
+        const res = await fetch('../src/data/spriters-catalog.json')
+        if (res.ok) {
+          fullCatalog = await res.json()
+          renderCatalog()
+          return
+        }
+      } catch {}
+
+      try {
+        const res = await fetch('./src/data/spriters-catalog.json')
+        if (res.ok) {
+          fullCatalog = await res.json()
+          renderCatalog()
+          return
         }
       } catch {}
     }
